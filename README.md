@@ -7,11 +7,11 @@ controls to contest it. It describes the debate, not whether the claim is true.
 ## Run it
 
 Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22+ with pnpm, and
-a Claude API key.
+Claude API credentials.
 
     # 1. Server (listens on 127.0.0.1:8765 only)
     cd server
-    export ANTHROPIC_API_KEY=...     # stays in the server, never in the extension
+    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
     uv run python app.py
 
     # 2. Extension

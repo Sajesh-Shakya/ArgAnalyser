@@ -15,7 +15,7 @@ Extension (run in `extension/`):
 Server (run in `server/`):
 
     uv run pytest
-    uv run python app.py # 127.0.0.1:8765, needs ANTHROPIC_API_KEY
+    uv run python app.py # 127.0.0.1:8765, needs `ant auth login` or ANTHROPIC_API_KEY
     uv run python ../eval/scripts/record_replies.py   # calls the API
 
 Regenerate solver test values (run at the repository root):

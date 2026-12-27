@@ -52,7 +52,8 @@ class AnthropicProvider:
             if "auth" not in str(error).lower():
                 raise
             raise LLMUnavailable(
-                "No Claude API credentials. Set ANTHROPIC_API_KEY in the server's environment."
+                "No Claude API credentials. Run `ant auth login` or set ANTHROPIC_API_KEY, "
+                "then restart the server."
             ) from error
         if response.stop_reason != "end_turn" or response.parsed_output is None:
             raise LLMReplyError(f"no usable output (stop_reason: {response.stop_reason})")
