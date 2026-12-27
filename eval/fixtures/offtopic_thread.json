@@ -1,0 +1,25 @@
+{
+ "source": "test",
+ "title": "Tabs or spaces",
+ "truncated": false,
+ "comments": [
+  {
+   "id": "1",
+   "parentId": null,
+   "author": "user1",
+   "text": "first"
+  },
+  {
+   "id": "2",
+   "parentId": "1",
+   "author": "user2",
+   "text": "lol nice username"
+  },
+  {
+   "id": "3",
+   "parentId": null,
+   "author": "user3",
+   "text": "unrelated, but has anyone tried the new coffee place?"
+  }
+ ]
+}

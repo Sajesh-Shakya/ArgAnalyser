@@ -1,0 +1,27 @@
+{
+ "claimId": "claim",
+ "nodes": [
+  {
+   "id": "claim",
+   "kind": "claim",
+   "text": "It is so.",
+   "tau": 0.5,
+   "enabled": true
+  }
+ ],
+ "edges": [],
+ "dropped": [
+  {
+   "id": "1",
+   "reason": "neither supports nor attacks its parent or the claim"
+  },
+  {
+   "id": "2",
+   "reason": "neither supports nor attacks its parent or the claim"
+  },
+  {
+   "id": "3",
+   "reason": "neither supports nor attacks its parent or the claim"
+  }
+ ]
+}

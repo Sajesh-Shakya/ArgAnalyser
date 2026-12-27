@@ -1,0 +1,98 @@
+{
+ "source": "hackernews",
+ "url": "https://news.ycombinator.com/item?id=47410870",
+ "title": "Reddit User Uncovers Who Is Behind Meta's $2B Lobbying for Age Verification Tech",
+ "comments": [
+  {
+   "id": "47411314",
+   "parentId": null,
+   "author": "user1",
+   "text": "Discussed a few days ago, 554 comments: https://news.ycombinator.com/item?id=47362528\n\n(But it's a big enough story that I'm glad to see it on front page again.)"
+  },
+  {
+   "id": "47414385",
+   "parentId": "47411314",
+   "author": "user2",
+   "text": "Comments moved thither. Thanks (and, er, sorry)!"
+  },
+  {
+   "id": "47417534",
+   "parentId": "47414385",
+   "author": "user1",
+   "text": "I don't think that apology was needed... at least I can't figure out a reason for it. But thanks anyway (and sorry)."
+  },
+  {
+   "id": "47417677",
+   "parentId": "47417534",
+   "author": "user2",
+   "text": "Well, merging the threads meant the story was off the frontpage again"
+  },
+  {
+   "id": "47417914",
+   "parentId": "47417677",
+   "author": "user1",
+   "text": "Ahh, haha no worries!"
+  },
+  {
+   "id": "47413576",
+   "parentId": null,
+   "author": "user3",
+   "text": "[dupe] Discussion 4 days ago: https://news.ycombinator.com/item?id=47362528"
+  },
+  {
+   "id": "47417379",
+   "parentId": "47413576",
+   "author": "user1",
+   "text": "Ironic to post \"[dupe]\" as a dupe itself."
+  },
+  {
+   "id": "47417836",
+   "parentId": "47417379",
+   "author": "user4",
+   "text": "For some reason, this account posts little else. I don\u2019t really get it."
+  },
+  {
+   "id": "47417952",
+   "parentId": "47417836",
+   "author": "user1",
+   "text": "Yeah, I've wondered about that before, but since it seems to more often than not be helpful I figured that even if the motivation was something lame like karma farming it does no harm.\n\nI was just surprised this time since it seemed too pointless for human judgement to have been involved, yet too slow (4 hours later than my noticing it and searching for the thread I remembered seeing days before) to be a bot..."
+  },
+  {
+   "id": "47421352",
+   "parentId": "47417952",
+   "author": "user3",
+   "text": "The only thing surprising is repeat-offender OP's low-quality submission and all of the repeat discussion of a large topic from less than a week ago. Keep putting the duplicate discussions up, keep finding us highlighting the previous discussion."
+  },
+  {
+   "id": "47475502",
+   "parentId": "47421352",
+   "author": "user1",
+   "text": "Sorry for doubting you! I had thought it possible someone had set up a dupe-commenting bot (and like I said before, I didn't object if that was what you'd done), and was too lazy to look into whether you were a real person or only posted the dupe comments.\n\nBut speaking as a random HN reader, I appreciate comments pointing out previous discussions :)   (Though I don't think it's always a negative to have a dupe on a different day)"
+  },
+  {
+   "id": "47421315",
+   "parentId": "47417379",
+   "author": "user3",
+   "text": "Just flagging it properly since ironically no one saw yours and kept filling the thread up with duplicate discussion."
+  },
+  {
+   "id": "47420007",
+   "parentId": null,
+   "author": "user5",
+   "text": "Who is behind it? Doesn't seem to answer"
+  },
+  {
+   "id": "47421678",
+   "parentId": "47420007",
+   "author": "user6",
+   "text": "Meta. Meta is behind Meta's 2B lobbying. Headline is crazy"
+  },
+  {
+   "id": "47457046",
+   "parentId": null,
+   "author": "user7",
+   "text": "> The European Union\u2019s Digital Identity Wallet takes a radically different approach. Zero-knowledge proofs let you verify age without revealing personal data\u2014like showing you\u2019re over 18 without disclosing your birthdate or identity details\n\nI'm not buying that \"I am over 18, but I tell you this without revealing that I am over 18\" is a real thing"
+  }
+ ],
+ "truncated": false
+}
