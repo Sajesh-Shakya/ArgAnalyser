@@ -10,6 +10,13 @@ Extension (run in `extension/`):
     pnpm install
     pnpm test            # vitest
     pnpm typecheck
+    pnpm build           # load extension/.output/chrome-mv3 unpacked
+
+Server (run in `server/`):
+
+    uv run pytest
+    uv run python app.py # 127.0.0.1:8765, needs ANTHROPIC_API_KEY
+    uv run python ../eval/scripts/record_replies.py   # calls the API
 
 Regenerate solver test values (run at the repository root):
 
@@ -28,7 +35,8 @@ Defined in `extension/types.ts`; the server mirrors them.
     Graph   { claimId, nodes, edges, dropped: {id, reason}[] }
 
 Always look comments up by `id`, never by list position. `members` (ids of merged
-near-duplicates) is an addition to the plan's shape, for PLAN.md 4.3.
+near-duplicates, PLAN.md 4.3) and `Thread.body` (root post text) are additions to
+the plan's shapes.
 
 ## Rules
 

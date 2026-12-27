@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Edge, Graph, Node } from "../types";
 import { analyze, attributions, CycleError, solve, verdictOf, type Semantics } from "./index";
+import offTopic from "../../eval/fixtures/offtopic_graph.json";
 import json from "../../eval/fixtures/uncertainpy_trees.json";
 
 const node = (id: string, tau = 0.5, kind: Node["kind"] = "comment"): Node => ({
@@ -145,5 +146,21 @@ describe("agreement with Uncertainpy", () => {
         expect(Math.abs(got.get(id)! - want), `${tree.name} ${id}`).toBeLessThan(0.005);
       }
     }
+  });
+});
+
+describe("the user's own arguments", () => {
+  it("do not count towards having enough debate in the thread", () => {
+    const g = graph(
+      [node("a"), node("u1", 0.5, "user"), node("u2", 0.5, "user")],
+      [edge("a", "claim", "support"), edge("u1", "claim", "support"), edge("u2", "claim", "support")],
+    );
+    expect(analyze(g, "qe").verdict).toBe("not_enough_debate");
+  });
+});
+
+describe("extraction of an all off-topic thread", () => {
+  it("gives Not enough debate", () => {
+    expect(analyze(offTopic as Graph, "qe").verdict).toBe("not_enough_debate");
   });
 });

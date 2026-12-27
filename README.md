@@ -1,0 +1,48 @@
+# Discussion-thread argument analyzer
+
+A Chrome side panel that shows how the debate in a Hacker News thread stands: a
+verdict on one claim, a graph of which comments support or attack what, and
+controls to contest it. It describes the debate, not whether the claim is true.
+
+## Run it
+
+Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22+ with pnpm, and
+a Claude API key.
+
+    # 1. Server (listens on 127.0.0.1:8765 only)
+    cd server
+    export ANTHROPIC_API_KEY=...     # stays in the server, never in the extension
+    uv run python app.py
+
+    # 2. Extension
+    cd extension
+    pnpm install
+    pnpm build
+
+In Chrome, open `chrome://extensions`, turn on Developer mode, choose "Load
+unpacked" and select `extension/.output/chrome-mv3`. Open a Hacker News comment
+page, click the extension's icon, then press Analyze.
+
+The default model is `claude-opus-5-6`; set `ANALYZER_MODEL=claude-haiku-5-5` to
+compare. Opus requests also allow a server-side fallback model if one is declined.
+Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
+
+## Test
+
+    cd extension && pnpm test && pnpm typecheck
+    cd server && uv run pytest
+
+## Status
+
+| Milestone | State |
+|---|---|
+| M1 solver | Done |
+| M2 extraction | Built. Tests use scripted LLM replies; real ones are not recorded yet |
+| M3 Hacker News extension | Built. Run on live threads with a scripted model, not a real one |
+| M4 graph and contesting | Done |
+| M5 check against people | Not started: needs hand labels |
+| M6 onwards | Not started |
+
+To finish M2, record real replies once (this calls the API), then commit them:
+
+    cd server && uv run python ../eval/scripts/record_replies.py && uv run pytest

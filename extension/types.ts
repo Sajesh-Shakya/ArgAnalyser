@@ -11,6 +11,8 @@ export type Thread = {
   source: string;
   url?: string;
   title: string;
+  /** Text of the root post, when it has one. An addition to the plan's shape. */
+  body?: string;
   comments: Comment[];
   truncated: boolean;
 };

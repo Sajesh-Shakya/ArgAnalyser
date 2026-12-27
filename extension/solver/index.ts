@@ -97,9 +97,9 @@ export function verdictOf(strength: number): Exclude<Verdict, "not_enough_debate
   return "contested";
 }
 
-/** Comments that survived filtering, counting every member of a merged node. */
+/** Thread comments that survived filtering, counting every member of a merged node. */
 function commentCount(graph: Graph): number {
-  return sum(graph.nodes.filter((n) => n.kind !== "claim").map((n) => n.members?.length || 1));
+  return sum(graph.nodes.filter((n) => n.kind === "comment").map((n) => n.members?.length || 1));
 }
 
 export function analyze(graph: Graph, semantics: Semantics): Analysis {
