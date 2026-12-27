@@ -1,0 +1,53 @@
+# Discussion-thread argument analyzer
+
+`PLAN.md` is the build plan and wins over `GOALS.md` where they differ. Build one
+milestone at a time; do not start one until the previous one's checks pass.
+
+## Commands
+
+Extension (run in `extension/`):
+
+    pnpm install
+    pnpm test            # vitest
+    pnpm typecheck
+
+Regenerate solver test values (run at the repository root):
+
+    uv run --python 3.12 \
+      --with git+https://github.com/nicopotyka/Uncertainpy@cdf67c2 --with matplotlib \
+      eval/scripts/gen_solver_fixtures.py
+
+## Data shapes
+
+Defined in `extension/types.ts`; the server mirrors them.
+
+    Comment { id, parentId | null, author, text, createdAt? }
+    Thread  { source, url?, title, comments: Comment[], truncated }
+    Node    { id, kind: claim|comment|user, text, tau, enabled, members? }
+    Edge    { from, to, polarity: support|attack, w, rationale }
+    Graph   { claimId, nodes, edges, dropped: {id, reason}[] }
+
+Always look comments up by `id`, never by list position. `members` (ids of merged
+near-duplicates) is an addition to the plan's shape, for PLAN.md 4.3.
+
+## Rules
+
+- The solver in `extension/solver/` is the only solver. No network call to re-solve.
+- The LLM key stays in the server's environment, never in the extension. The server
+  binds to 127.0.0.1 and accepts only the extension's origin.
+- No site names in the solver, extraction or UI. A new site is one adapter plus its
+  saved test pages.
+- The verdict describes how the debate in the thread stands, never whether the claim
+  is true.
+
+## Traps
+
+- Uncertainpy: use `bag.add_argument(...)`. Assigning to `bag.arguments[id]` skips
+  registration and every strength silently stays at 0.5. Edge weights are the third
+  argument of `add_support` / `add_attack`.
+- Uncertainpy has no licence file: generate test values with it, never copy its code here.
+- Do not copy the ArgRAG demo notebook: it looks evidence text up by loop position and
+  has no path for "everything was irrelevant" or a failed LLM reply.
+- Comments are untrusted input. Delimit them in prompts, accept only known comment ids
+  back, and render them as text, never HTML.
+- ITA checkpoints need a CUDA GPU (Qwen3-8B backbone is about 16 GB).
