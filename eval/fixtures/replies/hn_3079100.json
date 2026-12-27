@@ -1,0 +1,342 @@
+{
+ "208917be5be3ec24bfd85251a344eb0eca04bb095cd42175dec0641132953ac7": {
+  "claim": "Jonathan Mak's modified Apple logo is a fitting and tasteful tribute to Steve Jobs."
+ },
+ "ae554affbba31614eb86f652b74748890ec177d53bc3886e3f93e8e7b3f95c97": {
+  "results": [
+   {
+    "id": "3079231",
+    "relation": "support",
+    "rationale": "Praises the design as an excellent, fine tribute, backing the parent's view that it is poignant and worth posting."
+   },
+   {
+    "id": "3080478",
+    "relation": "support",
+    "rationale": "Calls the logo awesome, endorsing the parent's judgment that the image was worth sharing."
+   },
+   {
+    "id": "3080900",
+    "relation": "none",
+    "rationale": "Thanks the poster and mentions using it as wallpaper; offers no argument."
+   },
+   {
+    "id": "3079240",
+    "relation": "none",
+    "rationale": "Explains the August date by the resignation; answers the question without arguing for or against it."
+   },
+   {
+    "id": "3079492",
+    "relation": "attack",
+    "rationale": "Calls it creative and the best tribute, directly contradicting the parent's verdict of tacky."
+   },
+   {
+    "id": "3079396",
+    "relation": "none",
+    "rationale": "Compliments the wallpaper and gives kerning advice; does not dispute or back any parent claim."
+   },
+   {
+    "id": "3081256",
+    "relation": "attack",
+    "rationale": "Counters the hope of payment by suggesting Apple might sue him instead."
+   },
+   {
+    "id": "3079740",
+    "relation": "none",
+    "rationale": "Simple compliment on the parent's own logo variation; argues nothing about its points."
+   },
+   {
+    "id": "3080848",
+    "relation": "attack",
+    "rationale": "Challenges the parent's claimed similarity between the logo and the POW-MIA flag."
+   },
+   {
+    "id": "3083218",
+    "relation": "attack",
+    "rationale": "Disputes that the newspaper image is the same as Mak's logo, linking a different one."
+   },
+   {
+    "id": "3079245",
+    "relation": "attack",
+    "rationale": "Points to \"death\" and \"RIP\" tags, countering the parent's statement that the post doesn't mention his death."
+   },
+   {
+    "id": "3079403",
+    "relation": "none",
+    "rationale": "Thanks the parent and promises to fix the kerning later; acknowledgement rather than argument."
+   },
+   {
+    "id": "3081628",
+    "relation": "attack",
+    "rationale": "Questions the lawsuit worry, arguing a parody defense should keep him safe."
+   },
+   {
+    "id": "3081343",
+    "relation": "attack",
+    "rationale": "Answers the parent's doubt by identifying the shared downward-tilted face silhouette, calling the similarity apparent."
+   },
+   {
+    "id": "3083378",
+    "relation": "attack",
+    "rationale": "Suggests several versions exist and links the one seen, rebutting the parent's claim that it differs."
+   },
+   {
+    "id": "3079254",
+    "relation": "attack",
+    "rationale": "Offers later-added tags as a likelier explanation than the parent's server misconfiguration theory."
+   },
+   {
+    "id": "3079280",
+    "relation": "attack",
+    "rationale": "Uses the resignation date and \"Thanks\" title to argue against the parent's misconfiguration theory."
+   },
+   {
+    "id": "3081727",
+    "relation": "attack",
+    "rationale": "Offers the Jane Eyre cover as a closer resemblance, mildly undercutting the parent's POW-MIA comparison."
+   },
+   {
+    "id": "3082109",
+    "relation": "none",
+    "rationale": "Notes the link needs a login; a technical aside that doesn't address the resemblance."
+   },
+   {
+    "id": "3082437",
+    "relation": "none",
+    "rationale": "Supplies a working image link; helpful but does not argue for or against the parent."
+   }
+  ]
+ },
+ "f21736127e7b813b49df4ef2a6e2b5cdeb87db83a68b12addf63599af668a83e": {
+  "results": [
+   {
+    "id": "3079115",
+    "relation": "support",
+    "rationale": "Calls the image poignant and relevant, endorsing it as a fitting tribute."
+   },
+   {
+    "id": "3079236",
+    "relation": "none",
+    "rationale": "Only questions the posting date; makes no argument about the tribute's fit or taste."
+   },
+   {
+    "id": "3079307",
+    "relation": "support",
+    "rationale": "Says it is definitely appropriate and cites Steve's inspirational status."
+   },
+   {
+    "id": "3079320",
+    "relation": "attack",
+    "rationale": "Calling it tacky directly contradicts the claim that it is tasteful."
+   },
+   {
+    "id": "3079324",
+    "relation": "support",
+    "rationale": "Praises the design's intelligence and predicts it will become iconic imagery of the loss."
+   },
+   {
+    "id": "3079350",
+    "relation": "support",
+    "rationale": "Strong praise of the image as lovely supports its tastefulness."
+   },
+   {
+    "id": "3079360",
+    "relation": "none",
+    "rationale": "Shares wallpapers and technical notes without arguing about the tribute's merit."
+   },
+   {
+    "id": "3079391",
+    "relation": "support",
+    "rationale": "Says it is subtle, striking and minimalistic, matching Steve's design ethic."
+   },
+   {
+    "id": "3079434",
+    "relation": "support",
+    "rationale": "Calls it a cool tribute and reports using it personally."
+   },
+   {
+    "id": "3079516",
+    "relation": "none",
+    "rationale": "Notes news usage and hopes for payment; does not argue about the logo's fit or taste."
+   },
+   {
+    "id": "3079594",
+    "relation": "support",
+    "rationale": "Acknowledges Mak's version is subtler than their own and says the time suits such tributes."
+   },
+   {
+    "id": "3079604",
+    "relation": "support",
+    "rationale": "Highlights the symbolism of Jobs as Apple's missing piece, suggesting the design is fitting."
+   },
+   {
+    "id": "3079621",
+    "relation": "support",
+    "rationale": "Recommending Apple adopt the logo implies it is a fitting tribute."
+   },
+   {
+    "id": "3079822",
+    "relation": "none",
+    "rationale": "Shares the commenter's own tribute without evaluating Mak's logo."
+   },
+   {
+    "id": "3079954",
+    "relation": "none",
+    "rationale": "Notes a neutral resemblance to the Dreamworks logo without judging the tribute."
+   },
+   {
+    "id": "3080301",
+    "relation": "attack",
+    "rationale": "Offers a design critique, saying it distractingly resembles the POW/MIA flag."
+   },
+   {
+    "id": "3080649",
+    "relation": "support",
+    "rationale": "Calls it a very nice logo and thinks Steve would have liked it."
+   },
+   {
+    "id": "3080957",
+    "relation": "support",
+    "rationale": "Declares the logo perfect, directly endorsing it."
+   },
+   {
+    "id": "3081014",
+    "relation": "none",
+    "rationale": "Reports newspaper and Reuters pickup without evaluating the tribute."
+   },
+   {
+    "id": "3082580",
+    "relation": "support",
+    "rationale": "Enthusiastically praises the logo as great and worth sharing."
+   },
+   {
+    "id": "3082932",
+    "relation": "none",
+    "rationale": "Discusses a newspaper cover possibly copying the design, not whether the tribute is fitting."
+   },
+   {
+    "id": "3083341",
+    "relation": "support",
+    "rationale": "Loves the design and used it in a memorial video for Jobs."
+   },
+   {
+    "id": "3083415",
+    "relation": "support",
+    "rationale": "Reports a news program closing its Jobs story with the logo, suggesting it was seen as fitting."
+   },
+   {
+    "id": "3085230",
+    "relation": "none",
+    "rationale": "Shares a separate personal tribute without commenting on Mak's logo."
+   },
+   {
+    "id": "3089513",
+    "relation": "none",
+    "rationale": "Congratulates the creator on publicity and asks about the outcome; does not argue the logo's fittingness."
+   }
+  ]
+ },
+ "db8c9a29a250d8d818d6545ac3c8bf3770df6e996148c1d28ff51b334ffa2837": {
+  "results": [
+   {
+    "id": "3080900",
+    "relation": "support",
+    "rationale": "Thanks the poster and adopts the image as work wallpaper, signalling that it is appealing and worth displaying."
+   },
+   {
+    "id": "3079240",
+    "relation": "none",
+    "rationale": "Clarifies the posting date relative to Jobs stepping down; does not argue about the logo's fittingness or taste."
+   },
+   {
+    "id": "3079396",
+    "relation": "none",
+    "rationale": "Praises and critiques the wallpaper's layout and number kerning, not the logo's merit as a tribute."
+   },
+   {
+    "id": "3079740",
+    "relation": "support",
+    "rationale": "\"Also very, very nice\" compliments another variation while implying Mak's logo is very nice too."
+   },
+   {
+    "id": "3079403",
+    "relation": "none",
+    "rationale": "Acknowledges kerning feedback on the wallpaper and promises a fix; no argument about the tribute."
+   },
+   {
+    "id": "3082109",
+    "relation": "none",
+    "rationale": "Notes a technical problem with a Goodreads link; irrelevant to the logo's quality."
+   },
+   {
+    "id": "3082437",
+    "relation": "none",
+    "rationale": "Supplies a working link to the book cover; makes no argument about the tribute."
+   }
+  ]
+ },
+ "0b5aeb684c8c7c18a4735d4773396e6327e6bf57b28b58ae1394923b45759357": {
+  "results": [
+   {
+    "id": "3081256",
+    "relation": "none",
+    "rationale": "Raises legal risk from Apple over logo use, not whether the tribute is fitting or tasteful."
+   },
+   {
+    "id": "3083218",
+    "relation": "none",
+    "rationale": "Criticizes a different newspaper image and headline as crude, explicitly saying it is not Mak's logo."
+   },
+   {
+    "id": "3079245",
+    "relation": "none",
+    "rationale": "Discusses post tags and date discrepancy, not the logo's quality or appropriateness as a tribute."
+   }
+  ]
+ },
+ "66ecbb8937e1141bcedc5e05633d0de60355718ca74563e91af41fa2a5c0e1b0": {
+  "results": [
+   {
+    "id": "3081628",
+    "relation": "none",
+    "rationale": "Discusses parody as a legal defense against Apple, not whether the logo is a fitting or tasteful tribute."
+   },
+   {
+    "id": "3083378",
+    "relation": "none",
+    "rationale": "Only shares a link to where another version was seen; makes no judgment about the logo's merit."
+   },
+   {
+    "id": "3079254",
+    "relation": "none",
+    "rationale": "Speculates about when post tags were added; says nothing on the tribute's fittingness or taste."
+   },
+   {
+    "id": "3079280",
+    "relation": "none",
+    "rationale": "Argues the post date is genuine and tied to Jobs stepping down; does not assess the logo as tribute."
+   }
+  ]
+ },
+ "02608338dccd5c7520d01c594d8ab31ffad98b115b5f0f4c5ccfe06d1c1c0aa2": {
+  "groups": [
+   [
+    "3079115",
+    "3079307"
+   ],
+   [
+    "3079350",
+    "3079740",
+    "3080957",
+    "3082580"
+   ],
+   [
+    "3080900",
+    "3079434"
+   ],
+   [
+    "3079231",
+    "3080478"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "0f7bc75b996959cc1e45b5f448b99b8f52a0425f6cfdcef18ec96c7e9b232385": {
+  "claim": "Zero-knowledge proofs, as used in the EU's Digital Identity Wallet, can genuinely verify a person's age without revealing personal data."
+ },
+ "029bc44b4eea5f5e47c7e8a77e03d611f16ec987e38fd34db73120727b79e07e": {
+  "results": [
+   {
+    "id": "47411314",
+    "relation": "none",
+    "rationale": "Only links a previous discussion and welcomes the story's return; no argument about the claim."
+   },
+   {
+    "id": "47413576",
+    "relation": "none",
+    "rationale": "Merely flags a duplicate discussion."
+   },
+   {
+    "id": "47420007",
+    "relation": "none",
+    "rationale": "Asks who is behind it; does not address zero-knowledge proofs or age verification."
+   },
+   {
+    "id": "47457046",
+    "relation": "attack",
+    "rationale": "Quotes the claim and says they don't buy that age can be proven without revealing information."
+   },
+   {
+    "id": "47414385",
+    "relation": "none",
+    "rationale": "Moderation notice with thanks; no argument."
+   },
+   {
+    "id": "47417379",
+    "relation": "attack",
+    "rationale": "Calls the dupe notice ironic because it is itself a duplicate, undercutting its value."
+   },
+   {
+    "id": "47421678",
+    "relation": "attack",
+    "rationale": "Answers that Meta is behind it and implies the headline says so, countering the parent's complaint of no answer."
+   },
+   {
+    "id": "47417534",
+    "relation": "none",
+    "rationale": "Polite remark about an unneeded apology; doesn't argue against the parent's substance."
+   },
+   {
+    "id": "47417836",
+    "relation": "none",
+    "rationale": "Puzzled observation about the account's posting habits; doesn't argue for or against the irony point."
+   },
+   {
+    "id": "47421315",
+    "relation": "attack",
+    "rationale": "Defends the repeat flag as needed because the earlier one went unseen and duplicate discussion continued."
+   },
+   {
+    "id": "47417677",
+    "relation": "attack",
+    "rationale": "Supplies a reason for the apology, countering the parent's view that none was needed."
+   },
+   {
+    "id": "47417952",
+    "relation": "none",
+    "rationale": "Shares the puzzlement but muses on motives and helpfulness without clearly arguing either way."
+   },
+   {
+    "id": "47417914",
+    "relation": "none",
+    "rationale": "Friendly acknowledgement with no argument."
+   },
+   {
+    "id": "47421352",
+    "relation": "attack",
+    "rationale": "Rejects the parent's surprise, saying the only surprising thing is the low-quality repeat submission and discussion."
+   },
+   {
+    "id": "47475502",
+    "relation": "support",
+    "rationale": "Apologizes for doubting and says comments pointing to previous discussions are appreciated, despite a minor caveat on dupes."
+   }
+  ]
+ },
+ "5394da876da55e289b2e8ae77b56e5c5aeb3eb60a4b5a2748e4e66bcf3791ec7": {
+  "results": [
+   {
+    "id": "47414385",
+    "relation": "none",
+    "rationale": "Moderator housekeeping note about moving comments; says nothing about zero-knowledge proofs or age verification."
+   },
+   {
+    "id": "47417534",
+    "relation": "none",
+    "rationale": "Polite reply about an unnecessary apology; no argument about the claim."
+   },
+   {
+    "id": "47417836",
+    "relation": "none",
+    "rationale": "Remarks on an account's posting habits, unrelated to the claim."
+   },
+   {
+    "id": "47417952",
+    "relation": "none",
+    "rationale": "Speculates about an account's motives and whether it is a bot; does not address the claim."
+   },
+   {
+    "id": "47417914",
+    "relation": "none",
+    "rationale": "Casual pleasantry with no argumentative content."
+   }
+  ]
+ },
+ "66a11593b112f01e259420513c6f49e3502e82c39624fdc2e1f2ddf81e52d76f": {
+  "results": [
+   {
+    "id": "47417379",
+    "relation": "none",
+    "rationale": "Joke about duplicate-posting; says nothing about zero-knowledge proofs or age verification."
+   },
+   {
+    "id": "47421678",
+    "relation": "none",
+    "rationale": "Comments on Meta's lobbying and the headline, not on whether zero-knowledge proofs protect personal data."
+   },
+   {
+    "id": "47417677",
+    "relation": "none",
+    "rationale": "Discusses thread merging and frontpage placement, unrelated to the claim about age verification."
+   }
+  ]
+ },
+ "a52558360a8015bf2b62809400b6aed3fe97781dec1e11c422b205c1773bf10e": {
+  "results": [
+   {
+    "id": "47421315",
+    "relation": "none",
+    "rationale": "Explains flagging the thread as a duplicate; says nothing about zero-knowledge proofs or age verification."
+   },
+   {
+    "id": "47421352",
+    "relation": "none",
+    "rationale": "Complains about duplicate submissions and repeat discussion; offers no argument about the claim."
+   }
+  ]
+ },
+ "23251d108022118370d9908f6abfbba3426f3282cb12242ff84b94d3e235be34": {
+  "results": [
+   {
+    "id": "47475502",
+    "relation": "none",
+    "rationale": "Apologizes and discusses duplicate-post comments; says nothing about zero-knowledge proofs, age verification, or privacy."
+   }
+  ]
+ }
+}

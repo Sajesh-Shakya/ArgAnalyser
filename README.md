@@ -37,8 +37,8 @@ Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
 | Milestone | State |
 |---|---|
 | M1 solver | Done |
-| M2 extraction | Built. Tests use scripted LLM replies; real ones are not recorded yet |
-| M3 Hacker News extension | Built. Run on live threads with a scripted model, not a real one |
+| M2 extraction | Done. Real `claude-opus-5-6` replies are recorded for the three saved threads |
+| M3 Hacker News extension | Built. Run on live threads with a scripted model; not yet checked with a real one |
 | M4 graph and contesting | Done |
 | M5 check against people | Not started: needs hand labels |
 | M6 onwards | Not started |

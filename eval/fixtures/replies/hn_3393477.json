@@ -1,0 +1,332 @@
+{
+ "eddaba91e8ccdbf0a9246be2e94b68f57440641c4adc59ab97abe2194bcf90aa": {
+  "claim": "GoDaddy's practice of suspending customers' domains over minor or unverified complaints without due process shows what the Internet would be like under SOPA."
+ },
+ "6796b25b36e7fe7ee04baff1879c18ba0fcfa6ca8de22c6062022397028c2d07": {
+  "results": [
+   {
+    "id": "3394060",
+    "relation": "none",
+    "rationale": "Asks for book recommendations; argues nothing about the parent."
+   },
+   {
+    "id": "3394109",
+    "relation": "support",
+    "rationale": "Agrees that GoDaddy policing registrants' content is baffling, adding free speech and low registrar visibility as reasons."
+   },
+   {
+    "id": "3396069",
+    "relation": "support",
+    "rationale": "Goes along with the predicted upsell and adds that everyone will now buy it, reinforcing the parent's cynicism."
+   },
+   {
+    "id": "3394597",
+    "relation": "support",
+    "rationale": "Builds on the parent's idea by proposing a mass takedown page on every site to make people notice."
+   },
+   {
+    "id": "3395595",
+    "relation": "attack",
+    "rationale": "Argues that waking people up after passage would be too late, citing entrenched patent law."
+   },
+   {
+    "id": "3395124",
+    "relation": "attack",
+    "rationale": "Suggests blocking 4chan would provoke massive retaliation, challenging the parent's idea that it could plausibly be blacklisted."
+   },
+   {
+    "id": "3395303",
+    "relation": "attack",
+    "rationale": "Counters selective enforcement by noting private rightsholders can act without convincing the government."
+   },
+   {
+    "id": "3393976",
+    "relation": "attack",
+    "rationale": "Corrects the parent's price: $70 covered two years, so $35 per year, weakening the cost contrast."
+   },
+   {
+    "id": "3394076",
+    "relation": "support",
+    "rationale": "Agrees and adds that GoDaddy made its name with roughly $10 domains after Network Solutions' monopoly ended."
+   },
+   {
+    "id": "3398150",
+    "relation": "support",
+    "rationale": "Thanks the parent but also adds a reason to favor Gandi: a much larger TLD selection than Namecheap."
+   },
+   {
+    "id": "3394193",
+    "relation": "none",
+    "rationale": "Answers the book question with a recommendation and personal anecdote; the parent makes no claim to support or attack."
+   },
+   {
+    "id": "3394136",
+    "relation": "attack",
+    "rationale": "Rebuts the parent's constitutional liability claim: the First Amendment restricts Congress, not private companies."
+   },
+   {
+    "id": "3394643",
+    "relation": "none",
+    "rationale": "Only a bare video link with no stated argument."
+   }
+  ]
+ },
+ "d9687aa69e20c17bc2c659146ef4eda6e668c30c0bbeaa3c6829155e9c6b8c57": {
+  "results": [
+   {
+    "id": "3393546",
+    "relation": "none",
+    "rationale": "Asks why people used GoDaddy and criticizes its upselling; does not address suspensions or SOPA."
+   },
+   {
+    "id": "3393659",
+    "relation": "support",
+    "rationale": "Says the incident is not isolated and such behavior is ingrained in GoDaddy's culture."
+   },
+   {
+    "id": "3393666",
+    "relation": "support",
+    "rationale": "Offers another example of GoDaddy shutting down a whole site over a single post."
+   },
+   {
+    "id": "3394071",
+    "relation": "support",
+    "rationale": "Links GoDaddy's suspensions to SOPA, suggesting the law would create demand for protection from such treatment."
+   },
+   {
+    "id": "3394222",
+    "relation": "none",
+    "rationale": "Proposes retaliatory blacklisting of .gov sites if SOPA passes; does not argue about GoDaddy's practice."
+   },
+   {
+    "id": "3394464",
+    "relation": "none",
+    "rationale": "Notes irony in GoDaddy's old censorship-themed ads without arguing for or against the claim."
+   },
+   {
+    "id": "3394810",
+    "relation": "support",
+    "rationale": "Gives a parallel case of a provider suspending service over an unverified complaint, likening it to SOPA."
+   },
+   {
+    "id": "3395065",
+    "relation": "none",
+    "rationale": "Explains moving domains over product quality; does not argue the practice previews SOPA."
+   },
+   {
+    "id": "3395655",
+    "relation": "support",
+    "rationale": "Firsthand account of GoDaddy holding a domain and charging a fine over one flimsy complaint."
+   },
+   {
+    "id": "3395740",
+    "relation": "none",
+    "rationale": "Shifts to congressional corruption as the broader problem; does not address GoDaddy's suspensions."
+   },
+   {
+    "id": "3400336",
+    "relation": "none",
+    "rationale": "Mainly asks for alternative registrars, offering no argument about the claim."
+   },
+   {
+    "id": "3393562",
+    "relation": "support",
+    "rationale": "Affirms the parent's guess that name recognition drove use, adding comfort in size and momentum."
+   },
+   {
+    "id": "3393568",
+    "relation": "support",
+    "rationale": "Confirms GoDaddy was the first registrar heard of and that its ads were off-putting."
+   },
+   {
+    "id": "3393667",
+    "relation": "support",
+    "rationale": "Corroborates the parent's complaints about upselling and tacky marketing, and also prefers Namecheap."
+   },
+   {
+    "id": "3393840",
+    "relation": "support",
+    "rationale": "Explains that brand recognition drives choice and adds an example of GoDaddy's deceptive marketing."
+   },
+   {
+    "id": "3393878",
+    "relation": "attack",
+    "rationale": "Reports moving to GoDaddy after a worse host and having no issues for years, countering the sketchy portrayal."
+   },
+   {
+    "id": "3394049",
+    "relation": "attack",
+    "rationale": "Says GoDaddy was once a refreshing alternative, countering the view that it always seemed sketchy."
+   },
+   {
+    "id": "3395097",
+    "relation": "none",
+    "rationale": "Briefly answers the question by citing price, without arguing for or against the parent's view."
+   },
+   {
+    "id": "3393992",
+    "relation": "support",
+    "rationale": "Agrees the seclists story is disturbing and calls it a perfect glimpse of a post-SOPA internet."
+   },
+   {
+    "id": "3394417",
+    "relation": "support",
+    "rationale": "Sarcastically agrees, illustrating how GoDaddy would sell premium domain protection as an upsell."
+   },
+   {
+    "id": "3394257",
+    "relation": "support",
+    "rationale": "Endorses a similar strategy of getting many sites shut down to wake people up."
+   },
+   {
+    "id": "3394964",
+    "relation": "attack",
+    "rationale": "Argues the plan would fail because selective enforcement would keep .gov sites from being blacklisted."
+   },
+   {
+    "id": "3393578",
+    "relation": "support",
+    "rationale": "Agrees and adds that Diggnation's sponsorship increased trust in GoDaddy."
+   },
+   {
+    "id": "3393720",
+    "relation": "attack",
+    "rationale": "Disputes that it was the first registrar known, crediting price and customer-friendliness versus Network Solutions instead."
+   },
+   {
+    "id": "3395847",
+    "relation": "support",
+    "rationale": "Endorses the parent's choice of Namecheap while also recommending Gandi."
+   }
+  ]
+ },
+ "e812bc625e97eb637b9e9234f062b74511e67dda6d89529542181aa2bedecf4e": {
+  "results": [
+   {
+    "id": "3395097",
+    "relation": "none",
+    "rationale": "Explains choosing GoDaddy because of price; says nothing about domain suspensions or SOPA."
+   },
+   {
+    "id": "3394060",
+    "relation": "none",
+    "rationale": "Asks for book recommendations on decision-making modes; a side question unrelated to the claim."
+   },
+   {
+    "id": "3394193",
+    "relation": "none",
+    "rationale": "Recommends a book and shares a restaurant anecdote about satisficing; off topic from GoDaddy suspensions and SOPA."
+   },
+   {
+    "id": "3394643",
+    "relation": "none",
+    "rationale": "Only a bare video link with no stated argument, so no discernible bearing on the claim."
+   }
+  ]
+ },
+ "5c03bfbbe7f5cce600cdb652b5d617e5bfac36b378f15caa5be9b6f081cc2336": {
+  "results": [
+   {
+    "id": "3393562",
+    "relation": "none",
+    "rationale": "Explains why people chose GoDaddy (size, momentum); says nothing about suspensions or SOPA."
+   },
+   {
+    "id": "3393568",
+    "relation": "none",
+    "rationale": "Personal account of choosing a registrar based on ads and a coupon; irrelevant to the claim."
+   },
+   {
+    "id": "3393667",
+    "relation": "none",
+    "rationale": "Criticizes GoDaddy's checkout and marketing, not domain suspensions, due process or SOPA."
+   },
+   {
+    "id": "3393840",
+    "relation": "none",
+    "rationale": "Explains brand choice and complains about misleading auction notices; does not address suspensions over complaints or SOPA."
+   },
+   {
+    "id": "3393878",
+    "relation": "none",
+    "rationale": "Describes a different host closing a site over terms, and trouble-free GoDaddy use; no argument about the claim."
+   },
+   {
+    "id": "3394049",
+    "relation": "none",
+    "rationale": "Recounts signing up when GoDaddy was an alternative to Network Solutions; no bearing on the claim."
+   },
+   {
+    "id": "3394257",
+    "relation": "none",
+    "rationale": "Discusses protest strategy if SOPA passes; does not argue whether GoDaddy's practice illustrates SOPA's effects."
+   },
+   {
+    "id": "3394964",
+    "relation": "none",
+    "rationale": "Predicts selective SOPA enforcement to rebut the blacklisting idea; does not address the GoDaddy comparison."
+   }
+  ]
+ },
+ "f183d99ae463e176c0341a508ddb43f48fc57298772ae5a537ff0684aa96ab08": {
+  "results": [
+   {
+    "id": "3393578",
+    "relation": "none",
+    "rationale": "Explains choosing GoDaddy because of Diggnation sponsorship; says nothing about suspensions or SOPA."
+   },
+   {
+    "id": "3393720",
+    "relation": "none",
+    "rationale": "Recalls GoDaddy as cheap and friendly compared to Network Solutions; does not address domain suspensions or SOPA."
+   },
+   {
+    "id": "3395847",
+    "relation": "none",
+    "rationale": "Recommends alternative registrars Namecheap and Gandi; no bearing on the claim."
+   },
+   {
+    "id": "3394597",
+    "relation": "none",
+    "rationale": "Sarcastic protest suggestion about replacing sites with notices; offers no real argument about GoDaddy's practice resembling SOPA."
+   },
+   {
+    "id": "3395595",
+    "relation": "none",
+    "rationale": "Argues SOPA would be hard to reverse once passed, not that GoDaddy's suspensions show its effects."
+   },
+   {
+    "id": "3395124",
+    "relation": "none",
+    "rationale": "Speculates about Anonymous retaliating if 4chan were blocked; does not bear on the GoDaddy comparison."
+   },
+   {
+    "id": "3395303",
+    "relation": "support",
+    "rationale": "Says SOPA lets private rightsholders cut off sites through mere good-faith claims, matching the claim's lack of due process."
+   }
+  ]
+ },
+ "d21a65a43a45512b956da5e7ee87b513d8ea6820aaa1c4f6b4e11fd78039f1e0": {
+  "results": [
+   {
+    "id": "3393976",
+    "relation": "none",
+    "rationale": "Clarifies Network Solutions' historical pricing; says nothing about GoDaddy suspensions or SOPA."
+   },
+   {
+    "id": "3394076",
+    "relation": "none",
+    "rationale": "Explains GoDaddy's rise through low prices and brand recognition; does not address domain suspensions, due process or SOPA."
+   },
+   {
+    "id": "3398150",
+    "relation": "none",
+    "rationale": "Thanks the parent for recommending Gandi and notes its TLD selection; unrelated to the claim."
+   }
+  ]
+ },
+ "1cf3a81cbab4a7dbca8599083b94e48df1aaefc6d80450f8b09aa11771278bf0": {
+  "groups": []
+ }
+}
