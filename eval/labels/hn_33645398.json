@@ -1,0 +1,200 @@
+{
+ "source": "hackernews",
+ "url": "https://news.ycombinator.com/item?id=33645398",
+ "title": "You Don't Need HTML",
+ "comments": [
+  {
+   "id": "33645530",
+   "parentId": null,
+   "author": "user1",
+   "text": "Pretty funny, though I would hesitate to call Salma Alam-Naylor's fruitless article \"excellent\""
+  },
+  {
+   "id": "33645624",
+   "parentId": null,
+   "author": "user2",
+   "text": "someone should make a javascript version of this"
+  },
+  {
+   "id": "33645641",
+   "parentId": "33645624",
+   "author": "user3",
+   "text": "And a webgl one."
+  },
+  {
+   "id": "33646016",
+   "parentId": "33645624",
+   "author": "user4",
+   "text": "const newDiv = document.createElement(\"div\");\n\nconst newContent = document.createTextNode(\"You Don't Need HTML!\");\n\nnewDiv.appendChild(newContent);"
+  },
+  {
+   "id": "33645640",
+   "parentId": null,
+   "author": "user5",
+   "text": "HTML can be easier to read though."
+  },
+  {
+   "id": "33645716",
+   "parentId": "33645640",
+   "author": "user6",
+   "text": "And more accessible too. I mean, I appreciate that this is intended as a joke, but imagine trying to use read-aloud software on this page."
+  },
+  {
+   "id": "33645645",
+   "parentId": null,
+   "author": "user7",
+   "text": "I think that Unicode is bad. Furthermore, Unicode does not have everything. EBCDIC is no good either, though. Also, the linked file still has HTML, although only a character encoding declaration and a <plaintext> command."
+  },
+  {
+   "id": "33645647",
+   "parentId": null,
+   "author": "user8",
+   "text": "I've heard that you don't need JS neither CSS, now this is next level.\nJokes apart, I think this is a readable page, despite the lack of centering."
+  },
+  {
+   "id": "33645695",
+   "parentId": "33645647",
+   "author": "user7",
+   "text": "It depends on what you are making, specifically.\n\nI do think that usually you should not need JS nor CSS. Often HTML is not needed either and plain text will do (even, without Unicode), but HTML can help sometimes."
+  },
+  {
+   "id": "33645699",
+   "parentId": null,
+   "author": "user9",
+   "text": "Well I see 6 HTML tag on the site"
+  },
+  {
+   "id": "33645735",
+   "parentId": null,
+   "author": "user10",
+   "text": "This is still HTML though. Can't you serve plain unicode using the text/plain content type?"
+  },
+  {
+   "id": "33645892",
+   "parentId": "33645735",
+   "author": "user11",
+   "text": "`content-type: text/html` but first line is just `<!doctype UNICODE><meta charset=\"UTF-8\"><plaintext>` then no more tags, even to close."
+  },
+  {
+   "id": "33645935",
+   "parentId": "33645892",
+   "author": "user12",
+   "text": "It is impossible to close a <plaintext> element."
+  },
+  {
+   "id": "33646052",
+   "parentId": "33645935",
+   "author": "user13",
+   "text": "I thought this would be another weird new tag, but on the contrary:\n\n<plaintext> is deprecated since HTML 2\n\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Element/pl..."
+  },
+  {
+   "id": "33646640",
+   "parentId": "33645935",
+   "author": "user11",
+   "text": "Absolutely, was just implying it was served as HTML but about as little as you can get, just a tiny preamble."
+  },
+  {
+   "id": "33645792",
+   "parentId": null,
+   "author": "user14",
+   "text": "Don't miss a very probable context, that in the frontpage we currently have an older submission \"HTML is all you need to make a website\""
+  },
+  {
+   "id": "33684068",
+   "parentId": "33645792",
+   "author": "user1",
+   "text": "The bottom of the page already mentions that it's a direct response to that article"
+  },
+  {
+   "id": "33645827",
+   "parentId": null,
+   "author": "user15",
+   "text": "If you can't say it in plain text, it isn't worth saying."
+  },
+  {
+   "id": "33645837",
+   "parentId": null,
+   "author": "user16",
+   "text": "Related ongoing thread:\n\nHTML is all you need to make a website - https://news.ycombinator.com/item?id=33642490 - Nov 2022 (91 comments)"
+  },
+  {
+   "id": "33645846",
+   "parentId": null,
+   "author": "user17",
+   "text": "I'll eagerly await the ASCII-only \"You Don't Need Unicode\""
+  },
+  {
+   "id": "33645847",
+   "parentId": null,
+   "author": "user18",
+   "text": "Damn it unicode: https://imgur.com/a/W1jQSZM"
+  },
+  {
+   "id": "33645885",
+   "parentId": "33645847",
+   "author": "user19",
+   "text": "The whole thing is wonky as hell on mobile. The title looks somehow italicized, but in slightly different ways depending on the browser choice."
+  },
+  {
+   "id": "33645937",
+   "parentId": "33645847",
+   "author": "user20",
+   "text": "The author should have used a monospace font or a pre html element. Dang, they can't do that!"
+  },
+  {
+   "id": "33645850",
+   "parentId": null,
+   "author": "user21",
+   "text": "I disagree with the flowchart. Surely, since UTF-8 is backwards-compatible with ASCII, your writing should be encoded in ASCII if it was written by an American."
+  },
+  {
+   "id": "33645928",
+   "parentId": null,
+   "author": "user22",
+   "text": "Long ago there were pure ASCII text files with tutorials about computer graphics written by some guy from South Africa.\n\nThere were ASCII diagrams and everything :)"
+  },
+  {
+   "id": "33646360",
+   "parentId": null,
+   "author": "user23",
+   "text": "Time to go back to BBS. Or teletext."
+  },
+  {
+   "id": "33646445",
+   "parentId": null,
+   "author": "user24",
+   "text": "The opposite of sucks isn't rocks but rules, isn't it?"
+  },
+  {
+   "id": "33646644",
+   "parentId": "33646445",
+   "author": "user12",
+   "text": "This was my (weak) attempt at referencing the venerable https://www.html5rocks.com/en/index"
+  },
+  {
+   "id": "33648175",
+   "parentId": null,
+   "author": "user25",
+   "text": "It does raise some valid points: does color encoding belong into unicode? should we roll back bold and cursive alphabet unicode sections and relay these to fonts? or should we extend unicode to include horizontal and vertical mirroring of characters?"
+  },
+  {
+   "id": "33648259",
+   "parentId": "33648175",
+   "author": "user26",
+   "text": "The bold and cursive Unicode have a \"proper\" use in display for mathematical symbols. You can't roll back these assignments anyway, and these are probably most dominantly used in math homework etc. produced in MS Word."
+  },
+  {
+   "id": "33656345",
+   "parentId": "33648175",
+   "author": "user27",
+   "text": "I thought Unicode already has mirrored characters?"
+  },
+  {
+   "id": "33661499",
+   "parentId": "33656345",
+   "author": "user25",
+   "text": "There is a Unicode control code to change text direction[0] (arab etc). But no control codes to mirror individual characters or words vertically or horizontally. Nor are there general stand-alone mirrored letters, only a few select exceptions [1]\n\nU+202E \"OVERRIDE, RIGHT-TO-LEFT\"\n\n0x0F3B 3899 TIBETAN MARK GUG RTAGS GYAS \u0f3b\n\n0x0F3A 3898 TIBETAN MARK GUG RTAGS GYON \u0f3a\n\nAnd some funny trickery mapping roman letters to \u2026 whatever looks similar:  \nhttps://fontvilla.com/mirror-text-generator/"
+  }
+ ],
+ "truncated": false
+}

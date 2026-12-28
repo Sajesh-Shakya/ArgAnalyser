@@ -38,11 +38,11 @@ Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
 |---|---|
 | M1 solver | Done |
 | M2 extraction | Done. Real `claude-opus-5-6` replies are recorded for the three saved threads |
-| M3 Hacker News extension | Built. Run on live threads with a scripted model; not yet checked with a real one |
+| M3 Hacker News extension | Done. Checked on three live threads with `claude-opus-5-6` |
 | M4 graph and contesting | Done |
-| M5 check against people | Not started: needs hand labels |
+| M5 check against people | Blank sheets in `eval/labels/`; needs hand labels |
 | M6 onwards | Not started |
 
-To finish M2, record real replies once (this calls the API), then commit them:
+After changing a prompt, record real replies again (this calls the API) and commit them:
 
     cd server && uv run python ../eval/scripts/record_replies.py && uv run pytest
