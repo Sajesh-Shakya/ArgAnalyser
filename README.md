@@ -33,7 +33,14 @@ The default model is `claude-opus-5-6`; set `ANALYZER_MODEL=claude-haiku-5-5` to
 compare. Opus requests also allow a server-side fallback model if one is declined.
 Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
 
-On macOS you can double-click `start-server.command` to start the server.
+On macOS you can double-click `start-server.command` to start the server, or run
+`scripts/login-server.sh install` once to have it run from login (`remove` undoes
+it; log in `~/Library/Logs/argument-analyzer.log`). After changing server code,
+restart it with `launchctl kickstart -k gui/$(id -u)/local.argument-analyzer`.
+
+To keep the add-on installed in Firefox, double-click `sign-firefox.command`. It
+needs an API key from <https://addons.mozilla.org/developers/addon/api/key/> and
+uploads the add-on to Mozilla to be signed, without listing it publicly.
 
 ## Test
 
