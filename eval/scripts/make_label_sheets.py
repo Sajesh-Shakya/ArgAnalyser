@@ -17,6 +17,12 @@ import save_hn_thread
 LABELS = Path(__file__).resolve().parents[1] / "labels"
 
 
+def cell(text):
+    """Stop a spreadsheet running untrusted text as a formula."""
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r", "\n")) or \
+        text.lstrip().startswith(("=", "+", "-", "@")) else text
+
+
 def sheet(item_id):
     out = LABELS / f"hn_{int(item_id)}.csv"
     if out.exists():
@@ -31,7 +37,7 @@ def sheet(item_id):
         for c in comments:  # saved parent-first, so the parent's depth is known
             depth[c["id"]] = depth[c["parentId"]] + 1 if c["parentId"] else 0
             writer.writerow([c["id"], depth[c["id"]], c["parentId"] or "claim",
-                             c["author"], c["text"], "", ""])
+                             cell(c["author"]), cell(c["text"]), "", ""])
 
 
 if __name__ == "__main__":
