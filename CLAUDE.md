@@ -11,6 +11,7 @@ Extension (run in `extension/`):
     pnpm test            # vitest
     pnpm typecheck
     pnpm build           # load extension/.output/chrome-mv3 unpacked
+    pnpm build:firefox   # temporary add-on: extension/.output/firefox-mv2/manifest.json
 
 Server (run in `server/`):
 

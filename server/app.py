@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import uvicorn
@@ -20,6 +21,25 @@ HERE = Path(__file__).parent
 _ID = json.loads((HERE.parent / "extension/extension-id.json").read_text())["id"]
 ORIGIN = f"chrome-extension://{_ID}"
 PORT = 8765
+# Firefox gives each install of an extension a random id, so the first one to connect is
+# remembered and no other is let in. Web pages cannot send a moz-extension origin.
+FIREFOX_UUID_FILE = HERE / "firefox-uuid.txt"
+_FIREFOX = re.compile(r"moz-extension://([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})")
+
+
+def refusal(origin: str | None, uuid_file: Path) -> str | None:
+    """Why a request from this origin is turned away, or None to let it in."""
+    if origin == ORIGIN:
+        return None
+    firefox = _FIREFOX.fullmatch(origin or "")
+    if not firefox:
+        return "Origin not allowed."
+    if not uuid_file.exists():
+        uuid_file.write_text(firefox[1] + "\n")
+    if uuid_file.read_text().strip() == firefox[1]:
+        return None
+    return ("Origin not allowed: another Firefox add-on connected first. If this one is yours, "
+            "delete server/firefox-uuid.txt and try again.")
 
 
 class ClaimRequest(BaseModel):
@@ -31,13 +51,16 @@ class AnalyzeRequest(ClaimRequest):
     claim: str = Field(min_length=1, max_length=2000)
 
 
-def create_app(provider: Provider, cache_dir: Path) -> FastAPI:
+def create_app(provider: Provider, cache_dir: Path,
+               firefox_uuid_file: Path = FIREFOX_UUID_FILE) -> FastAPI:
     app = FastAPI()
 
     @app.middleware("http")
     async def extension_only(request: Request, call_next):
-        if request.method == "POST" and request.headers.get("origin") != ORIGIN:
-            return JSONResponse({"detail": "Origin not allowed."}, status_code=403)
+        if request.method == "POST":
+            detail = refusal(request.headers.get("origin"), firefox_uuid_file)
+            if detail:
+                return JSONResponse({"detail": detail}, status_code=403)
         return await call_next(request)
 
     app.add_middleware(CORSMiddleware, allow_origins=[ORIGIN], allow_methods=["GET", "POST"],

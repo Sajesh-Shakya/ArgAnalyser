@@ -23,9 +23,17 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose "Load
 unpacked" and select `extension/.output/chrome-mv3`. Open a Hacker News comment
 page, click the extension's icon, then press Analyze.
 
+In Firefox, run `pnpm build:firefox`, open `about:debugging`, choose "This
+Firefox", then "Load Temporary Add-on" and select
+`extension/.output/firefox-mv2/manifest.json`. The panel is a sidebar there.
+Firefox drops temporary add-ons when it quits, so load it again next time. The
+server remembers the first Firefox add-on that connects and refuses any other.
+
 The default model is `claude-opus-5-6`; set `ANALYZER_MODEL=claude-haiku-5-5` to
 compare. Opus requests also allow a server-side fallback model if one is declined.
 Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
+
+On macOS you can double-click `start-server.command` to start the server.
 
 ## Test
 
