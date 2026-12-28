@@ -1,0 +1,330 @@
+{
+ "b043b609e42d442e22ab0379b597e0807bc80e8554673366ab4a552459968679": {
+  "results": [
+   {
+    "id": "28375712",
+    "relation": "attack",
+    "rationale": "Answers what is wrong with such titles: they make bold consensus claims without support."
+   },
+   {
+    "id": "28376928",
+    "relation": "attack",
+    "rationale": "Calls the quoted argument vague and says its examples apply equally to un-nested transactions."
+   },
+   {
+    "id": "28376828",
+    "relation": "none",
+    "rationale": "Answers the parent's question by defining appropriate use; the question makes no claim to support or attack."
+   },
+   {
+    "id": "28376915",
+    "relation": "attack",
+    "rationale": "Doubts that UPSERT fits the need, since DO NOTHING may not return the row, though open to it."
+   },
+   {
+    "id": "28374718",
+    "relation": "attack",
+    "rationale": "Disagrees that such articles lack useful information, saying both examples explain the harm at length."
+   },
+   {
+    "id": "28376791",
+    "relation": "attack",
+    "rationale": "Sarcastically implies the information is in the article, so the complaint about titles is unreasonable."
+   },
+   {
+    "id": "28375278",
+    "relation": "attack",
+    "rationale": "Defends the title style as a concise, recognised convention and says this article lives up to it."
+   },
+   {
+    "id": "28377136",
+    "relation": "attack",
+    "rationale": "Counters the parent's doubt about getting a row back by showing a DO UPDATE ... RETURNING approach."
+   },
+   {
+    "id": "28374855",
+    "relation": "attack",
+    "rationale": "Rebuts the parent by saying the titles lack information and more specific wording would be better."
+   },
+   {
+    "id": "28376731",
+    "relation": "none",
+    "rationale": "Adds historical trivia about the original title's origin without arguing for or against the parent's view."
+   },
+   {
+    "id": "28377216",
+    "relation": "attack",
+    "rationale": "Appreciates the idea but raises a concern that the no-op update may rewrite the row on disk."
+   },
+   {
+    "id": "28374906",
+    "relation": "attack",
+    "rationale": "Argues the alternative titles convey less, and that \"considered harmful\" is an informative, well-understood phrase."
+   },
+   {
+    "id": "28374914",
+    "relation": "attack",
+    "rationale": "Concedes partly, but argues \"harmful\" conveys enough and tradeoffs are hard to fit in a title."
+   },
+   {
+    "id": "28380297",
+    "relation": "none",
+    "rationale": "A quip suggesting another vague word; it offers no real argument about the parent's point."
+   },
+   {
+    "id": "28377251",
+    "relation": "support",
+    "rationale": "Agrees the original title was better and the changed one clickbait, reinforcing the parent's implied criticism."
+   },
+   {
+    "id": "28377549",
+    "relation": "support",
+    "rationale": "Affirms the parent's concern about row rewrites as valid and links a resource on it."
+   }
+  ]
+ },
+ "54efe567067b826197484d6a74839144c1fbbeaeeec93801f1755f0bcbe8b151": {
+  "results": [
+   {
+    "id": "28374627",
+    "relation": "support",
+    "rationale": "Endorses the article as a really good, in-depth examination of real subtransaction issues, despite disliking the title."
+   },
+   {
+    "id": "28374643",
+    "relation": "none",
+    "rationale": "Complains only about the title style, not about subtransactions."
+   },
+   {
+    "id": "28374648",
+    "relation": "support",
+    "rationale": "Praises the research and generalizes that session state, including subtransaction state, limits performance and scalability."
+   },
+   {
+    "id": "28374682",
+    "relation": "support",
+    "rationale": "Says Django's default use of subtransactions can cause scary behavior, reinforcing the warning."
+   },
+   {
+    "id": "28374693",
+    "relation": "support",
+    "rationale": "Explicitly agrees and argues subtransactions are unnecessary, offering an API design that avoids them."
+   },
+   {
+    "id": "28375298",
+    "relation": "none",
+    "rationale": "Notes CockroachDB's implementation differs; says nothing against the claim about PostgreSQL."
+   },
+   {
+    "id": "28375344",
+    "relation": "none",
+    "rationale": "Shares background papers on transactions and isolation without arguing for or against the claim."
+   },
+   {
+    "id": "28375801",
+    "relation": "attack",
+    "rationale": "Concedes the points but qualifies them as implementation details that real nested transactions could alleviate."
+   },
+   {
+    "id": "28375838",
+    "relation": "attack",
+    "rationale": "Argues appropriate use rarely affects performance noticeably and subtransactions bring real benefits; blames ORM overuse."
+   },
+   {
+    "id": "28375974",
+    "relation": "none",
+    "rationale": "Speculates about a Spectre-like security attack, a side topic to performance and scalability."
+   },
+   {
+    "id": "28376461",
+    "relation": "attack",
+    "rationale": "Defends nested transactions for insert-or-select workloads and is not convinced to abandon the pattern."
+   },
+   {
+    "id": "28376555",
+    "relation": "none",
+    "rationale": "Asks why XID is 32-bit and suggests widening it; does not argue about avoiding subtransactions."
+   },
+   {
+    "id": "28377241",
+    "relation": "support",
+    "rationale": "Argues Postgres core features like subtransactions carry footguns and performance cliffs needing expert knowledge."
+   },
+   {
+    "id": "28379360",
+    "relation": "attack",
+    "rationale": "Says MultiXact contention can occur without nested transactions, via foreign keys, so subtransactions aren't the sole cause."
+   },
+   {
+    "id": "28374662",
+    "relation": "attack",
+    "rationale": "Defends such titles, saying they see nothing wrong with them and asking for elaboration."
+   },
+   {
+    "id": "28374810",
+    "relation": "support",
+    "rationale": "Links a classic essay criticizing \"considered harmful\" essays, backing the parent's dislike."
+   },
+   {
+    "id": "28377096",
+    "relation": "support",
+    "rationale": "Uses the same approach and adds reasons why automatic transaction joining is hard to reason about."
+   },
+   {
+    "id": "28376148",
+    "relation": "attack",
+    "rationale": "Quotes Cockroach's own advice against nested transactions, including amplified performance anomalies, undercutting the parent's suggestion."
+   },
+   {
+    "id": "28376081",
+    "relation": "none",
+    "rationale": "Asks for clarification of \"appropriately\" without making an argument."
+   },
+   {
+    "id": "28376885",
+    "relation": "attack",
+    "rationale": "Doubts the parent's use case, saying they cannot find a satisfactory example where savepoints are truly needed."
+   },
+   {
+    "id": "28376868",
+    "relation": "attack",
+    "rationale": "Offers UPSERT as an easy alternative, undermining the parent's need for nested transactions."
+   },
+   {
+    "id": "28376701",
+    "relation": "none",
+    "rationale": "Answers with possible storage and memory costs, then doubts that concern; no clear net direction."
+   },
+   {
+    "id": "28374692",
+    "relation": "attack",
+    "rationale": "Answers the parent's question by arguing such titles are hyperbolic and uninformative."
+   },
+   {
+    "id": "28374749",
+    "relation": "attack",
+    "rationale": "Argues such titles mostly front opinion pieces and proposes a better alternative title."
+   },
+   {
+    "id": "28375254",
+    "relation": "attack",
+    "rationale": "Says such titles are smug and falsely suggest authoritative consensus, countering the parent's defense."
+   }
+  ]
+ },
+ "b34d7bfba431edacb9df6f10c3c2680c5baa1c837679e74661c93518b5949e31": {
+  "results": [
+   {
+    "id": "28376081",
+    "relation": "none",
+    "rationale": "Asks for clarification of a term without arguing for or against avoiding subtransactions."
+   },
+   {
+    "id": "28376701",
+    "relation": "none",
+    "rationale": "Discusses storage and memory costs of 64-bit transaction IDs, a side topic to whether subtransactions should be avoided."
+   },
+   {
+    "id": "28376828",
+    "relation": "attack",
+    "rationale": "Defends appropriate use by blaming frameworks that insert unneeded subtransactions automatically, rather than the feature itself, undercutting blanket avoidance."
+   },
+   {
+    "id": "28376731",
+    "relation": "none",
+    "rationale": "Historical trivia about the title of Dijkstra's goto article; irrelevant to subtransactions."
+   },
+   {
+    "id": "28380297",
+    "relation": "none",
+    "rationale": "A quip about title wording that says nothing about subtransactions."
+   }
+  ]
+ },
+ "5e709f3d2cf7e1eaf87bf20886ba06b07f9722a94c8f2797685c7240a738ad4a": {
+  "results": [
+   {
+    "id": "28374662",
+    "relation": "none",
+    "rationale": "Discusses \"considered harmful\" title style and links own article; says nothing about subtransactions."
+   },
+   {
+    "id": "28374810",
+    "relation": "none",
+    "rationale": "Shares a classic essay about \"considered harmful\" titles; no bearing on subtransaction performance."
+   },
+   {
+    "id": "28376148",
+    "relation": "support",
+    "rationale": "Quotes CockroachDB advising against nested transactions, citing amplified performance anomalies and correctness problems, reinforcing the advice to avoid them."
+   }
+  ]
+ },
+ "7270e76ca47dc8d088782b5a380d46c0527943539f4660421200467c9d83f21e": {
+  "results": [
+   {
+    "id": "28374692",
+    "relation": "none",
+    "rationale": "Criticizes \"considered harmful\" titles as hyperbolic and uninformative; says nothing about whether subtransactions cause performance problems."
+   },
+   {
+    "id": "28374749",
+    "relation": "none",
+    "rationale": "Objects to the title style and suggests alternative wording; offers no argument about subtransactions' actual performance."
+   },
+   {
+    "id": "28375254",
+    "relation": "none",
+    "rationale": "Calls the title style smug and falsely authoritative; does not address subtransactions or their scalability."
+   },
+   {
+    "id": "28375712",
+    "relation": "none",
+    "rationale": "Complains that such titles assert unsupported consensus; a point about phrasing, not about subtransaction performance."
+   }
+  ]
+ },
+ "585cbd3bea8270c53b24b9703c708689308c8b427a43455296ad1b13b7cb438b": {
+  "results": [
+   {
+    "id": "28374718",
+    "relation": "support",
+    "rationale": "Says the article contains tons of information about why subtransactions are harmful, lending credibility to the claim."
+   },
+   {
+    "id": "28376791",
+    "relation": "none",
+    "rationale": "Sarcastic quip about needing to read the article; offers no reason for or against the claim."
+   },
+   {
+    "id": "28375278",
+    "relation": "support",
+    "rationale": "Mostly title history, but says this article does deliver on showing not-well-known downsides of subtransactions."
+   }
+  ]
+ },
+ "d3063503dfc316467422eebfc49af03fdcce69d4fa832559b0ac77903778ca51": {
+  "results": [
+   {
+    "id": "28377251",
+    "relation": "none",
+    "rationale": "Comments only on title style and credibility of clickbait naming; offers no argument about subtransactions' performance or avoidance."
+   }
+  ]
+ },
+ "18bd3279ee2be71eac4160242af3b10a90f2d68cfba82222ccd69a6fe0f0648b": {
+  "groups": [
+   [
+    "28374906",
+    "28374914"
+   ],
+   [
+    "28375838",
+    "28376828"
+   ]
+  ]
+ },
+ "6226c45ac84acb6990cfa5378fc05e1f115eaf1ebd18d52d920a0bc8c05add71": {
+  "verdict": "contested"
+ }
+}

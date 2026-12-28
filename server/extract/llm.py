@@ -1,6 +1,7 @@
 """The LLM provider behind one method, so it can be swapped."""
 
 import os
+import threading
 from typing import Protocol, TypeVar
 
 import anthropic
@@ -28,6 +29,16 @@ class Provider(Protocol):
 class AnthropicProvider:
     def __init__(self, model: str | None = None):
         self.name = model or os.environ.get("ANALYZER_MODEL", DEFAULT_MODEL)
+        self._client = None
+        self._lock = threading.Lock()
+
+    def client(self):
+        # One for all threads: separate clients would each try to refresh an expired
+        # sign-in with the same single-use token.
+        with self._lock:
+            if self._client is None:
+                self._client = anthropic.Anthropic()
+            return self._client
 
     def complete(self, system: str, prompt: str, schema: type[T]) -> T:
         extra = {}
@@ -35,7 +46,7 @@ class AnthropicProvider:
             # A declined request is re-run on a fallback model in the same call.
             extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
         try:
-            response = anthropic.Anthropic().beta.messages.parse(
+            response = self.client().beta.messages.parse(
                 model=self.name,
                 max_tokens=16000,
                 system=system,

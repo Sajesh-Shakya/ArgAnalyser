@@ -1,0 +1,57 @@
+﻿id,depth,replies_to,author,text,target,relation
+33645530,0,claim,user1,"Pretty funny, though I would hesitate to call Salma Alam-Naylor's fruitless article ""excellent""",none,none
+33645624,0,claim,user2,someone should make a javascript version of this,none,none
+33645641,1,33645624,user3,And a webgl one.,none,none
+33646016,1,33645624,user4,"const newDiv = document.createElement(""div"");
+
+const newContent = document.createTextNode(""You Don't Need HTML!"");
+
+newDiv.appendChild(newContent);",none,none
+33645640,0,claim,user5,HTML can be easier to read though.,claim,attack
+33645716,1,33645640,user6,"And more accessible too. I mean, I appreciate that this is intended as a joke, but imagine trying to use read-aloud software on this page.",parent,support
+33645645,0,claim,user7,"I think that Unicode is bad. Furthermore, Unicode does not have everything. EBCDIC is no good either, though. Also, the linked file still has HTML, although only a character encoding declaration and a <plaintext> command.",claim,attack
+33645647,0,claim,user8,"I've heard that you don't need JS neither CSS, now this is next level.
+Jokes apart, I think this is a readable page, despite the lack of centering.",claim,support
+33645695,1,33645647,user7,"It depends on what you are making, specifically.
+
+I do think that usually you should not need JS nor CSS. Often HTML is not needed either and plain text will do (even, without Unicode), but HTML can help sometimes.",parent,support
+33645699,0,claim,user9,Well I see 6 HTML tag on the site,claim,attack
+33645735,0,claim,user10,This is still HTML though. Can't you serve plain unicode using the text/plain content type?,claim,attack
+33645892,1,33645735,user11,"`content-type: text/html` but first line is just `<!doctype UNICODE><meta charset=""UTF-8""><plaintext>` then no more tags, even to close.",parent,support
+33645935,2,33645892,user12,It is impossible to close a <plaintext> element.,none,none
+33646052,3,33645935,user13,"I thought this would be another weird new tag, but on the contrary:
+
+<plaintext> is deprecated since HTML 2
+
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/pl...",none,none
+33646640,3,33645935,user11,"Absolutely, was just implying it was served as HTML but about as little as you can get, just a tiny preamble.",none,none
+33645792,0,claim,user14,"Don't miss a very probable context, that in the frontpage we currently have an older submission ""HTML is all you need to make a website""",none,none
+33684068,1,33645792,user1,The bottom of the page already mentions that it's a direct response to that article,none,none
+33645827,0,claim,user15,"If you can't say it in plain text, it isn't worth saying.",claim,support
+33645837,0,claim,user16,"Related ongoing thread:
+
+HTML is all you need to make a website - https://news.ycombinator.com/item?id=33642490 - Nov 2022 (91 comments)",none,none
+33645846,0,claim,user17,"I'll eagerly await the ASCII-only ""You Don't Need Unicode""",none,none
+33645847,0,claim,user18,Damn it unicode: https://imgur.com/a/W1jQSZM,claim,attack
+33645885,1,33645847,user19,"The whole thing is wonky as hell on mobile. The title looks somehow italicized, but in slightly different ways depending on the browser choice.",parent,support
+33645937,1,33645847,user20,"The author should have used a monospace font or a pre html element. Dang, they can't do that!",parent,support
+33645850,0,claim,user21,"I disagree with the flowchart. Surely, since UTF-8 is backwards-compatible with ASCII, your writing should be encoded in ASCII if it was written by an American.",none,none
+33645928,0,claim,user22,"Long ago there were pure ASCII text files with tutorials about computer graphics written by some guy from South Africa.
+
+There were ASCII diagrams and everything :)",claim,support
+33646360,0,claim,user23,Time to go back to BBS. Or teletext.,none,none
+33646445,0,claim,user24,"The opposite of sucks isn't rocks but rules, isn't it?",none,none
+33646644,1,33646445,user12,This was my (weak) attempt at referencing the venerable https://www.html5rocks.com/en/index,none,none
+33648175,0,claim,user25,It does raise some valid points: does color encoding belong into unicode? should we roll back bold and cursive alphabet unicode sections and relay these to fonts? or should we extend unicode to include horizontal and vertical mirroring of characters?,none,none
+33648259,1,33648175,user26,"The bold and cursive Unicode have a ""proper"" use in display for mathematical symbols. You can't roll back these assignments anyway, and these are probably most dominantly used in math homework etc. produced in MS Word.",parent,attack
+33656345,1,33648175,user27,I thought Unicode already has mirrored characters?,parent,attack
+33661499,2,33656345,user25,"There is a Unicode control code to change text direction[0] (arab etc). But no control codes to mirror individual characters or words vertically or horizontally. Nor are there general stand-alone mirrored letters, only a few select exceptions [1]
+
+U+202E ""OVERRIDE, RIGHT-TO-LEFT""
+
+0x0F3B 3899 TIBETAN MARK GUG RTAGS GYAS ༻
+
+0x0F3A 3898 TIBETAN MARK GUG RTAGS GYON ༺
+
+And some funny trickery mapping roman letters to … whatever looks similar:  
+https://fontvilla.com/mirror-text-generator/",parent,attack
