@@ -2,12 +2,17 @@
 
 import os
 import threading
+from pathlib import Path
 from typing import Protocol, TypeVar
 
 import anthropic
+import openai
+from dotenv import load_dotenv
 from pydantic import BaseModel
 
 T = TypeVar("T", bound=BaseModel)
+
+load_dotenv(Path(__file__).parents[1] / ".env")  # keys; real environment variables win
 
 DEFAULT_MODEL = "claude-opus-5-6"
 
@@ -29,6 +34,7 @@ class Provider(Protocol):
 class AnthropicProvider:
     def __init__(self, model: str | None = None):
         self.name = model or os.environ.get("ANALYZER_MODEL", DEFAULT_MODEL)
+        self.effort = os.environ.get("ANALYZER_EFFORT", "medium")
         self._client = None
         self._lock = threading.Lock()
 
@@ -52,7 +58,7 @@ class AnthropicProvider:
                 system=system,
                 messages=[{"role": "user", "content": prompt}],
                 output_format=schema,
-                output_config={"effort": "medium"},
+                output_config={"effort": self.effort},
                 **extra,
             )
         except anthropic.APIError as error:
@@ -69,3 +75,53 @@ class AnthropicProvider:
         if response.stop_reason != "end_turn" or response.parsed_output is None:
             raise LLMReplyError(f"no usable output (stop_reason: {response.stop_reason})")
         return response.parsed_output
+
+
+class FetchProvider:
+    """Fetch.ai's ASI:One models, through their OpenAI-compatible API."""
+
+    def __init__(self, model: str):
+        self.name = model
+        # At its own default, asi1 takes a minute or more a thread. "low" takes
+        # 7 s for 71 comments where "medium" takes 18, and agrees with the labels almost as often.
+        self.effort = os.environ.get("ANALYZER_EFFORT", "low")
+        self._client = None
+        self._lock = threading.Lock()
+
+    def client(self):
+        with self._lock:
+            if self._client is None:
+                key = os.environ.get("ASI_ONE_API_KEY")
+                if not key:
+                    raise LLMUnavailable("No Fetch.ai key. Put ASI_ONE_API_KEY=... in server/.env, "
+                                         "then restart the server.")
+                self._client = openai.OpenAI(api_key=key, base_url="https://api.asi1.ai/v1",
+                                             timeout=120)
+            return self._client
+
+    def complete(self, system: str, prompt: str, schema: type[T]) -> T:
+        try:
+            response = self.client().chat.completions.parse(
+                model=self.name,
+                max_tokens=16000,
+                reasoning_effort=self.effort,
+                messages=[{"role": "system", "content": system},
+                          {"role": "user", "content": prompt}],
+                response_format=schema,
+            )
+        except (openai.LengthFinishReasonError, openai.ContentFilterFinishReasonError) as error:
+            raise LLMReplyError(f"no usable output: {error}") from error
+        except openai.APIError as error:
+            raise LLMUnavailable(f"Fetch.ai API error: {error.message}") from error
+        except ValueError as error:  # includes pydantic.ValidationError
+            raise LLMReplyError(f"reply did not match the schema: {error}") from error
+        choice = response.choices[0] if response.choices else None
+        if choice is None or choice.finish_reason != "stop" or choice.message.parsed is None:
+            raise LLMReplyError("no usable output")
+        return choice.message.parsed
+
+
+def default_provider() -> Provider:
+    """The model named by ANALYZER_MODEL: "asi1..." is Fetch.ai, anything else is Claude."""
+    model = os.environ.get("ANALYZER_MODEL", DEFAULT_MODEL)
+    return FetchProvider(model) if model.startswith("asi1") else AnthropicProvider(model)

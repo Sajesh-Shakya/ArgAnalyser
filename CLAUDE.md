@@ -44,6 +44,8 @@ the plan's shapes.
 - The solver in `extension/solver/` is the only solver. No network call to re-solve.
 - The LLM key stays in the server's environment, never in the extension. The server
   binds to 127.0.0.1 and accepts only the extension's origin.
+- An adapter has `matches`, `getThread` and `selector` (a comment's element on the page, for
+  "Show on page").
 - No site names in the solver, extraction or UI. A new site is one adapter plus its
   saved test pages.
 - The verdict describes how the debate in the thread stands, never whether the claim

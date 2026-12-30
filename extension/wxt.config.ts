@@ -16,7 +16,7 @@ export default defineConfig({
       // Manifest V2: hosts are permissions, and Firefox's match patterns cannot name a port.
       return {
         ...common,
-        permissions: ["scripting", ...sites, "http://127.0.0.1/*"],
+        permissions: ["scripting", "storage", ...sites, "http://127.0.0.1/*"],
         browser_specific_settings: {
           gecko: {
             id: geckoId,
@@ -31,7 +31,7 @@ export default defineConfig({
       ...common,
       key,
       host_permissions: [...sites, "http://127.0.0.1:8765/*"],
-      permissions: ["scripting"],
+      permissions: ["scripting", "storage"],
     };
   },
 });

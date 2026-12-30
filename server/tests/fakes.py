@@ -16,6 +16,10 @@ class FakeProvider:
         self.parent, self.claim = parent or {}, claim or {}
         self.duplicates, self.faults = list(duplicates), list(faults)
         self.calls = []
+        self.real = {}  # number the model sees -> comment id, when a test uses ids
+
+    def number(self, thread):
+        self.real = {str(n): c.id for n, c in enumerate(thread.comments, 1)}
 
     def payloads(self, schema_name):
         return [payload_of(p) for _, p, s in self.calls if s == schema_name]
@@ -29,14 +33,18 @@ class FakeProvider:
         if schema.__name__ == "Claim":
             return schema(claim="Proposed claim.")
         if schema.__name__ == "DuplicateGroups":
-            offered = [{c["id"] for c in group} for group in data["groups"]]
-            return schema(groups=[d for d in self.duplicates if any(set(d) <= o for o in offered)])
+            offered = {self.real.get(c["id"], c["id"]): c["id"] for g in data["groups"] for c in g}
+            return schema(groups=[[offered[i] for i in d] for d in self.duplicates
+                                  if set(d) <= set(offered)])
         rows = []
         for item in data["comments"]:
-            table = self.claim if item["target"] == "claim" and item["parent"] else self.parent
-            rows.append({"id": item["id"], "relation": table.get(item["id"], "none"), "rationale": "r"})
+            name = self.real.get(item["id"], item["id"])
+            parent, claim = self.parent.get(name, "none"), self.claim.get(name, "none")
+            if not item["parent"]:  # top level: "parent" in a test means the claim
+                parent, claim = "none", parent
+            rows.append({"id": item["id"], "to_parent": parent, "to_claim": claim, "rationale": "r"})
         if fault == "unknown_id":
-            rows.append({"id": "nope", "relation": "support", "rationale": "r"})
+            rows.append({"id": "nope", "to_parent": "none", "to_claim": "support", "rationale": "r"})
         if fault == "missing_id":
             rows = rows[1:]
         return schema(results=rows)

@@ -1,5 +1,5 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Edge, Node } from "../types";
-import { AddArgument } from "./Results";
 
 export type Row = {
   node: Node;
@@ -12,44 +12,112 @@ export type Row = {
   fromThread: boolean;
 };
 
-const signed = (x: number) => (Math.abs(x) < 0.0005 ? "no change" : `${x > 0 ? "+" : "−"}${Math.abs(x).toFixed(3)}`);
+export type CardActions = {
+  toggle: (id: string) => void;
+  weight: (id: string, w: number) => void;
+  add: (to: string, polarity: Edge["polarity"], text: string) => void;
+  subDebate: (id: string) => void;
+  show: (id: string) => void;
+};
+
+const LONG = 220;
+
+/** Every comment starts at 0.5; replies move it from there. */
+const standing = (strength: number) =>
+  strength > 0.55 ? "Strengthened by replies" : strength < 0.45 ? "Weakened by replies" : "";
 
 export function ArgumentCard(props: {
   row: Row;
-  onToggle: () => void;
-  onWeight: (w: number) => void;
-  onAdd: (polarity: "support" | "attack", text: string) => void;
-  onSubDebate: () => void;
+  selected: boolean;
+  actions: CardActions;
+  children?: ReactNode;
 }) {
   const { node, edge, strength, removalImpact, grae, author, target, fromThread } = props.row;
+  const { actions } = props;
+  const [open, setOpen] = useState(false);
+  const [replying, setReplying] = useState(false);
+  const card = useRef<HTMLElement>(null);
   const others = (node.members?.length ?? 1) - 1;
+  const long = node.text.length > LONG || node.text.split("\n").length > 4;
+
+  useEffect(() => {
+    if (!props.selected) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }, [props.selected]);
+
   return (
-    <li className={`argument ${edge.polarity}${node.enabled ? "" : " off"}`}>
-      <p className="who">
-        <strong>{author}</strong> {edge.polarity === "support" ? "supports" : "attacks"} {target}
-        <span className="strength" title="Strength after replies">{strength.toFixed(2)}</span>
-      </p>
-      <p className="text">{node.text}</p>
-      {others > 0 && <p className="muted">{others} more made the same point; counted once.</p>}
-      <p className="muted" title={edge.rationale}>
-        {node.enabled ? `Without it, the claim: ${signed(removalImpact)}` : "Switched off"}
-      </p>
-      <details>
-        <summary>Contest</summary>
-        <label className="row">
-          <input type="checkbox" checked={node.enabled} onChange={props.onToggle} /> Count this comment
-        </label>
-        <label className="row">
-          Weight
-          <input type="range" min={0} max={1} step={0.05} value={edge.w}
-            onChange={(e) => props.onWeight(Number(e.target.value))} />
-          {edge.w.toFixed(2)}
-        </label>
-        <p className="muted">Why this link: {edge.rationale}</p>
-        <p className="muted">Sensitivity of the claim to this weight: {grae.toFixed(3)}</p>
-        <AddArgument label="Reply to this" onAdd={props.onAdd} />
-        {fromThread && <button onClick={props.onSubDebate}>Analyze the replies to this</button>}
-      </details>
+    <li>
+      <article ref={card} className={`argument ${edge.polarity}${node.enabled ? "" : " off"}${props.selected ? " selected" : ""}`}>
+        <p className="who">
+          <strong>{author}</strong>{" "}
+          <span className="does">{edge.polarity === "support" ? "backs" : "disputes"}</span> {target}
+        </p>
+        <p className={`text${long && !open ? " short" : ""}`}>{node.text}</p>
+        {long && (
+          <button className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? "Show less" : "Show all"}
+          </button>
+        )}
+        {(standing(strength) || others > 0) && (
+          <p className="muted">
+            {[standing(strength), others > 0 && `${others} more made the same point`].filter(Boolean).join(". ")}
+          </p>
+        )}
+        <div className="actions">
+          {fromThread && <button onClick={() => actions.show(node.id)}>Show on page</button>}
+          <button aria-pressed={!node.enabled} onClick={() => actions.toggle(node.id)}>
+            {node.enabled ? "Ignore" : "Ignored"}
+          </button>
+          <button aria-expanded={replying} onClick={() => setReplying(!replying)}>Reply</button>
+        </div>
+        {replying && (
+          <AddArgument label={`Your reply to ${author}`}
+            onAdd={(polarity, text) => { actions.add(node.id, polarity, text); setReplying(false); }} />
+        )}
+        <details>
+          <summary>Details</summary>
+          <p className="muted">Why it's linked: {edge.rationale}</p>
+          <label className="row">
+            Relevance
+            <input type="range" min={0} max={1} step={0.05} value={edge.w}
+              onChange={(e) => actions.weight(node.id, Number(e.target.value))} />
+            <span className="number">{edge.w.toFixed(2)}</span>
+          </label>
+          <dl>
+            <dt>Strength after replies</dt><dd>{strength.toFixed(2)}</dd>
+            <dt>Claim without it</dt><dd>{signed(removalImpact)}</dd>
+            <dt>Sensitivity to relevance</dt><dd>{grae.toFixed(3)}</dd>
+          </dl>
+          {fromThread && (
+            <button onClick={() => actions.subDebate(node.id)}>Analyze the replies to this</button>
+          )}
+        </details>
+      </article>
+      {props.children}
     </li>
+  );
+}
+
+const signed = (x: number) => (Math.abs(x) < 0.0005 ? "no change" : `${x > 0 ? "+" : "−"}${Math.abs(x).toFixed(3)}`);
+
+export function AddArgument(props: {
+  label: string;
+  onAdd: (polarity: Edge["polarity"], text: string) => void;
+}) {
+  const [body, setBody] = useState("");
+  const submit = (polarity: Edge["polarity"]) => {
+    props.onAdd(polarity, body.trim());
+    setBody("");
+  };
+  return (
+    <div className="add">
+      <textarea rows={2} aria-label={props.label} placeholder={props.label} value={body}
+        onChange={(e) => setBody(e.target.value)} />
+      <div className="actions">
+        <button disabled={!body.trim()} onClick={() => submit("support")}>Add as backing</button>
+        <button disabled={!body.trim()} onClick={() => submit("attack")}>Add as dispute</button>
+      </div>
+    </div>
   );
 }

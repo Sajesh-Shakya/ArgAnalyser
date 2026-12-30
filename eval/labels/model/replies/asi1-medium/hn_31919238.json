@@ -1,0 +1,217 @@
+{
+ "1e44c89081b9b11d65e50356284930efb79422d35a55c5c3a0096d89fdf10e35": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Cites SEC filings and cost figures to rebut the parent's subsidy-accusation, making the parent harder to accept and nuclear viability, hence the claim, more credible.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "7",
+    "rationale": "Reasserts that customers and taxpayers, not NuScale, bear subsidy costs, rebutting the parent's defense and reinforcing the dependency argument against the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "8",
+    "rationale": "Quotes 'democratic world' with no argument attached; a bare quotation or jab that supports neither the parent nor the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "9",
+    "rationale": "Argues the democratic/non-democratic distinction is genuine (China, Cuba vs. Western states), validating the claim's framing and making it easier to accept.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "10",
+    "rationale": "Raises proliferation, trust, and one-sided dependence worries, then argues renewables beat nuclear for independence, directly weakening the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "77b0c18eb26fe01d511b7d3872b554f4d64e3bf83979e8f1f70a2f1037dc787d": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Asks for updates on SMR progress, arguing nothing; no bearing on its (missing) parent or on the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "2",
+    "rationale": "Cites concrete SMR builds in China and the US, answering the question with evidence of progress; supports the parent's premise and the claim's feasibility.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "3",
+    "rationale": "Argues SMRs are uneconomical fluff compared to renewables, calling nuclear a waste; attacks the parent's optimism and the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "4",
+    "rationale": "Rebuts the 'fluff' charge, citing NuScale's private investment as evidence SMRs are economic; attacks the parent while supporting the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "5",
+    "rationale": "Counters that NuScale expects government guarantees and its investors don't validate economics; attacks the parent's rebuttal and the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "117fe8953fbd343c0ba9bba3b43c80caddb339724704fabf745f5349a8df8efe": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Undersea intercontinental cables already exist and would be profitable, supporting the parent's global-grid renewables idea and thereby undermining nuclear's necessity for independence.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "17",
+    "rationale": "Argues major polluters already have nuclear weapons, so nuclear energy adoption there is unproblematic; this counters the parent's proliferation doubts and backs nuclear's usefulness.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "18",
+    "rationale": "Rejects nuclear on cost, build times, and distrust, favoring solar as a spillover path to energy independence; attacks the parent's pro-nuclear point and the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "19",
+    "rationale": "Cites cost comparisons showing renewables far cheaper than nuclear, questioning why bother with nuclear; no parent, so none there; it gives reason to reject the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "20",
+    "rationale": "Adds that nuclear enables more corruption while renewables offer less, reinforcing the parent's anti-nuclear cost argument and further undermining the claim.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "c0c547508f2b2d74437024eefafdb79720e1f9ad4b6ca2c0bf8fdf3c92f397e0": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Counters 'why bother with nuclear' with pro-nuclear reasons: aesthetics, fusion pipeline, space colonization. Attacks parent, supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "22",
+    "rationale": "Rebuts windmill-impact and colonization arguments, saying renewables' harms are overstated. Attacks parent and, by undermining pro-nuclear reasons, the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "23",
+    "rationale": "Defends nuclear, citing fission in Earth's core sustaining life, mocks windmills. Attacks parent; bolsters pro-nuclear stance, supporting the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "24",
+    "rationale": "Rejects core-heat point as irrelevant; argues nuclear power is costly, slow, geopolitically risky versus renewables. Attacks parent and the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "25",
+    "rationale": "Endorses a renewables path with two conditions, condemning fossil fuels; never defends nuclear. Supports parent's renewables preference, weakening the claim.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "321ce98305cb47c186ffd0c99976f4e4d08fd4facca0bcc28801e6e0f27337bb": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "Argues renewables are unreliable, storage minerals insufficient, and hidden costs unmeasurable, favoring nuclear. Attacks the parent; supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "27",
+    "rationale": "Questions whether nuclear plants are security liabilities during hostile sieges, citing Ukraine. No parent; gives readers a reason to doubt the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "28",
+    "rationale": "Endorses nuclear as a clean, reliable baseload bridge to a post-oil future, despite liquid-fuel caveats. No parent; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "29",
+    "rationale": "Argues electrified rail makes the liquid-fuel limitation manageable, reinforcing the parent's pro-nuclear case. Supports the parent and the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "30",
+    "rationale": "Rhetorically asks how airlines, ships, and tugs fit the electrified-rail plan, exposing its gap. Attacks the parent; undermines the claim by leaving liquid fuels unsolved.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "c040322659896f4d68d4ecdcc324f69c12bd12b99c68e8ff627b03852b9a6e84": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "Mocks renewables as too slow to deliver timely energy independence; undermines the parent's preferred alternative, indirectly strengthening the nuclear claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "12",
+    "rationale": "Argues renewables are far cheaper, nukes steal capital, and delay risks collapse; rejects parent's sarcasm and directly attacks nuclear's case.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "13",
+    "rationale": "Rhetorical gotcha: the sun is also a fusion reactor, so the renewable/nuclear distinction is arbitrary; challenges parent's pro-renewable framing, aiding nuclear.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "14",
+    "rationale": "Deflects the question to a uranium miner and reasserts wind/solar's overwhelming cost advantage; rebuts parent's gotcha and nuclear's viability.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "15",
+    "rationale": "Answers that uranium is finite while sunlight isn't; directly refutes the parent's equivalence and undermines nuclear's long-term energy independence.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "6aefff6b33cbeeccec25d5799de51e49eab09076c9ff01166672af0bf46606c0": {
+  "groups": [
+   [
+    "3",
+    "19"
+   ]
+  ]
+ },
+ "1c7ff10c75877e1fc38582564145559b36730c188caa5d57a469a791b7bb64e4": {
+  "verdict": "contested"
+ }
+}

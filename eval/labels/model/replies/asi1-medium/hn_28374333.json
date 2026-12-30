@@ -1,0 +1,299 @@
+{
+ "36a947de4ba7a8dac51914b6d91631f806bdb1bc8b8c60d6f9dbe459008c8097": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Praises the article as an in-depth look at subtransaction issues; supports the claim, though its stated focus is title criticism.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "2",
+    "rationale": "Complains only about the headline style, offering no argument about subtransactions themselves.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "3",
+    "rationale": "Co-author defends such titles and asks for elaboration; meta-discussion about naming, arguing nothing about parent's target or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "4",
+    "rationale": "Explains such titles are hyperbolic and uninformative; directly rebuts the parent's defense, and says nothing about the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "5",
+    "rationale": "Concedes hyperbole but insists the articles do explain the harms, rebutting the parent's uninformative-titles argument; irrelevant to the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "88273c109a86a172cb28e5c8b15a91e86cc21712f21eea93aba4f9fad8859411": {
+  "results": [
+   {
+    "id": "31",
+    "rationale": "Speculates about a Spectre-like side-channel from XID increments; a tangential question arguing neither the parent (none) nor the performance claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "32",
+    "rationale": "Argues nested transactions are practically needed for insert-or-select patterns and the article hasn't convinced otherwise, doubting the claim that subtransactions should be avoided.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "33",
+    "rationale": "Offers UPSERT as an easy replacement for the parent's subtransaction pattern, undermining the parent's defense while supporting the claim that subtransactions are avoidable.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "34",
+    "rationale": "Asks clarifying questions about UPSERT behavior and works through the suggestion; raises no argument against the parent or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "35",
+    "rationale": "Cites documentation showing a DO UPDATE trick achieves the parent's desired behavior, reinforcing the UPSERT alternative and the claim that subtransactions are avoidable.",
+    "to_parent": "support",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "33652df9aacbcac7e51038fe9374cfb70ed62a80dca846924c160f5c7bd25ab6": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "Concedes the claim is not wrong but frames costs as implementation-dependent and proposes true nested transactions; mildly supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "27",
+    "rationale": "Argues appropriate subtransaction use causes no noticeable performance cost and adds benefits, blaming only automatic ORM usage; directly disputes the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "28",
+    "rationale": "Asks for a definition of \"appropriately\"; a question that argues nothing either way.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "29",
+    "rationale": "Answers the question, defining appropriate use as avoiding automatic subtransactions like Django's, reinforcing the parent's position against the claim.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "30",
+    "rationale": "Requests a concrete example of tracking external state; a question that argues nothing.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "a1342051ec3425f1f5992648cb5b80c9933be6bd4333754b32c99d2bc401ffd7": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Endorses the parent's design of explicit transaction objects and rejecting implicit transaction joining, reinforcing its argument.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "22",
+    "rationale": "Asserts CockroachDB's subtransactions avoid the claimed issues, suggesting the claim doesn't generalize to all databases.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "23",
+    "rationale": "Quotes Cockroach Labs' own blog warning against nested transactions and citing performance and correctness problems.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "24",
+    "rationale": "Argues the blog's reasoning is vague and its examples apply equally to un-nested transactions, questioning whether nesting is the problem.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "25",
+    "rationale": "Shares background papers and references on subtransaction theory; informational, argues nothing for or against either target.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "49437ff6cd4e9418286931b3e432baf5fd3719b4af927e4cd2e350391ae2fbf3": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "Prefers non-clickbait titles and calls such articles mere opinions, criticizing the title style the parent defends, but says nothing about subtransactions.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "12",
+    "rationale": "Defends 'Considered Harmful' titles as a useful meme and says this article lives up to it, rebutting the parent's criticism; claim itself unaddressed.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "13",
+    "rationale": "Notes Dijkstra's original title was changed to clickbait by ACM's editor, undercutting the parent's defense of the title style as meaningful.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "14",
+    "rationale": "Agrees the original Dijkstra title is better and says clickbait titles reduce credibility, reinforcing the parent's point; claim untouched.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "15",
+    "rationale": "Answers the parent's question by calling such titles smug and falsely consensus-implying, directly criticizing the title style; claim unaddressed.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "76d6bad1347eccc97e486f14b8f3df2344b4765aef0335929aead49c355da716": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Argues titles themselves lack the specific reasons; rebuts the parent's claim that the articles explain the harm. Attacks parent; irrelevant to claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "7",
+    "rationale": "Defends 'considered harmful' titles as now conveying article genre and expectations, rebutting the parent's criticism. Attacks parent; says nothing about subtransactions.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "8",
+    "rationale": "Defends terse titles as sufficient awareness-raisers, and notes the OP shows subtransactions have notable negative effects. Attacks parent; supports claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "9",
+    "rationale": "Suggests 'problematic' as an alternative word; a quip adding no argument. Neither supports nor attacks parent or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "10",
+    "rationale": "Sarcastically implies demanding article content from a title is unreasonable, undercutting the parent's complaint. Attacks parent; no bearing on claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "c35189ff2ca3ab7b204c7aa1af14d2959d64090078488b7598188492df873e2d": {
+  "results": [
+   {
+    "id": "41",
+    "rationale": "Reports MultiXact SLRU lock contention occurring via foreign keys even without subtransactions, corroborating severity, though suggesting avoidance won't fully prevent the problems.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "729e814114c89f51621b926d3c75be1a719d9db8926b5573f5f7a5ee20ebcd73": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Argues 'considered harmful' titles assert consensus without support; rejects the co-author's defense of such titles and casts doubt on the post's bold claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "17",
+    "rationale": "Shares an essay arguing 'considered harmful' essays are themselves harmful, backing the parent's dislike of the title; says nothing about the subtransaction claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "18",
+    "rationale": "Praises the post and generalizes: session state like subtransactions and prepared statements limits scalability, reinforcing avoidance.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Notes Django's default subtransaction use causes scary behavior, providing a real-world example of the claimed risks.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "20",
+    "rationale": "Agrees: code structure baits developers into needless subtransactions; describes API designs avoiding them, reinforcing the claim from experience.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "5721e0e975d6e8c16d6bac3e1f31b09c3b56dda3c6a89a02d557fe37c0a87900": {
+  "results": [
+   {
+    "id": "36",
+    "rationale": "Seeks clarification and thanks, tentatively wondering about disk rewrites; asks a question rather than arguing, so neither parent nor claim is strengthened or weakened.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "37",
+    "rationale": "Affirms the parent's rewrite concern and supplies a Stack Overflow link addressing it, which supports the parent's question; it argues nothing about subtransactions themselves.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "38",
+    "rationale": "Top-level question asking why XIDs are 32-bit and whether 64-bit is possible; it raises a side topic and argues nothing about subtransactions.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "39",
+    "rationale": "Explains storage and memory costs as a rationale for 32-bit XIDs, giving reasons supporting the parent's question; the XID-width topic is unrelated to the subtransaction claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "40",
+    "rationale": "Argues Postgres features demand expert consultation while other databases just work, citing operational footguns; this reinforces the claim that subtransactions are a serious problem to avoid.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "5ca62ed4c92c05cb3df79ea0cd74df3c6c16849ab0dadfc34347ada2b4278969": {
+  "groups": [
+   [
+    "1",
+    "18"
+   ],
+   [
+    "27",
+    "29"
+   ]
+  ]
+ },
+ "6226c45ac84acb6990cfa5378fc05e1f115eaf1ebd18d52d920a0bc8c05add71": {
+  "verdict": "contested"
+ }
+}

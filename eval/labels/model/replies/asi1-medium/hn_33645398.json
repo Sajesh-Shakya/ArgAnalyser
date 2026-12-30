@@ -1,0 +1,234 @@
+{
+ "e81fc5d88cf2d2d8414283d654b8815e17c976bf4a0f6e4445e0c8ef0a0d28bd": {
+  "results": [
+   {
+    "id": "31",
+    "rationale": "Questions whether Unicode already includes mirrored characters, casting doubt on the parent's premise; it argues nothing about the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "32",
+    "rationale": "Details Unicode's direction controls but absence of true mirroring, refuting comment 31 while supporting the parent's point; irrelevant to the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "5a01dffe1c171fc0cb1f8e657012c90be427f620bf63c826c3a66083d83b5353": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Points out context linking this to an older frontpage article; offers no argument for or against claim or parent.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "17",
+    "rationale": "Confirms the submission explicitly responds to the article parent mentions, backing up parent's contextual point; says nothing about the claim itself.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "18",
+    "rationale": "Asserts anything not expressible in plain text isn't worth saying, endorsing plain text sufficiency and thus the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Merely links a related older thread for context; adds no argument either way.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "20",
+    "rationale": "Jokes about a future ASCII-only rebuttal article; humor without argument, so neither claim nor parent is affected.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "ae2c0da5af93fc071f7ab7489e57916c13789cc5d672ad763e08a35895aa9bf6": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Extends parent's point: HTML is also more accessible, citing screen-reader usability. Supports the parent; undermines the claim by showing plain text falls short.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "7",
+    "rationale": "Argues Unicode is flawed and incomplete, and the example page still contains HTML. With no parent, only the claim is attacked: plain Unicode text is not sufficient.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "8",
+    "rationale": "Says the page is readable despite lacking centering, after a joking aside. With no parent, this directly supports the claim that plain text suffices.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "9",
+    "rationale": "Agrees it depends on purpose: plain text usually suffices, though HTML sometimes helps. Supports the parent's readability point and broadly supports the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "10",
+    "rationale": "Counters by noting six HTML tags are visible on the site, so it is not plain text. With no parent, this attacks the claim directly.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "9331eb1db68c7379d239063bd299473d719d5a063164c364a38bb497579a76b0": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Comment quips about tone and calls an article fruitless; a joke/side remark arguing nothing for parent or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "2",
+    "rationale": "Playful suggestion for a JavaScript version; a joke that argues nothing against the claim or a parent.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "3",
+    "rationale": "Continues the joke chain with 'and a webgl one'; no argument offered for either target.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "4",
+    "rationale": "Supplies working JavaScript creating a text node, showing content without HTML; fulfills the request and supports the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "5",
+    "rationale": "Argues HTML's readability advantage; gives readers a reason to doubt the claim, no parent to address.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "8bc572f62b6838446a49c823f82d7f887bf19dc6e1a17faba073d1f714d8da8e": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "A joke suggesting regression to BBS/teletext; it argues nothing, so neither the (absent) parent nor the claim is affected.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "27",
+    "rationale": "Wordplay about 'rocks' vs 'rules'; a quibble over phrasing that argues nothing about publishing or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "28",
+    "rationale": "Merely explains that the parent referenced html5rocks.com; a clarification, not an argument for or against parent or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "29",
+    "rationale": "Endorses the piece for raising valid design questions about Unicode formatting, giving readers reason to take the claim seriously.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "30",
+    "rationale": "Counters the parent: bold/cursive Unicode blocks serve math and can't be rolled back; undercuts the parent, says nothing about the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "d09b3550d2f523f029dc46f63d1d8944f1f767596048940e2b09c85505e6868c": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Links an image of Unicode rendering badly, giving readers reason to doubt that plain Unicode suffices. Parent is null; attacks the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "22",
+    "rationale": "Describes more broken rendering across mobile browsers, reinforcing the complaint above; this strengthens the case against Unicode sufficiency.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "23",
+    "rationale": "Says a monospace font or pre element would fix it but the author cannot use one, implying HTML is actually needed; supports the parent, attacks the claim.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "24",
+    "rationale": "Argues Americans should encode text in ASCII despite UTF-8 compatibility; debates encoding choice, not whether HTML is needed. Bears on neither target.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "25",
+    "rationale": "Nostalgic reminiscence about old ASCII graphics tutorials; historical anecdote that argues nothing about HTML or publishing web pages today.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "bfd16ab329e9594985abc6ea19c75cb1ea7373e1ba46bb869ce0db5b39059e81": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "Objects that the demonstrated technique is still HTML, and asks whether text/plain could serve plain text instead, casting doubt on the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "12",
+    "rationale": "Offers an alternative: serve as text/html with a minimal preamble and plaintext. A technical suggestion, not arguing for or against the text/plain idea or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "13",
+    "rationale": "Notes plaintext cannot be closed, reinforcing the earlier description that no closing tag is needed; bears on neither side of the claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "14",
+    "rationale": "Adds that plaintext is deprecated since HTML 2, with a source; contextual trivia about the element, not an argument about the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "15",
+    "rationale": "Confirms the earlier point, clarifying the intent was HTML with the smallest possible preamble; agreement without bearing on the claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "eae662d9521e38980811640f4182de80673e46f6a375b5d63a8617dfa396925d": {
+  "groups": [
+   [
+    "7",
+    "10",
+    "11"
+   ]
+  ]
+ },
+ "ba82132e0da7927fd9d11093b8bbe001f5f75a40a26d38cb299a3bd01eee0171": {
+  "verdict": "contested"
+ }
+}

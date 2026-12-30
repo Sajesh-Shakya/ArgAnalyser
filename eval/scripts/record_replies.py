@@ -12,14 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "server"))
 
-from extract.llm import AnthropicProvider  # noqa: E402
+from extract.llm import default_provider  # noqa: E402
 from extract.pipeline import extract, propose_claim  # noqa: E402
 from extract.replay import ReplayProvider  # noqa: E402
 from extract.schemas import Thread  # noqa: E402
 
 for path in sorted((ROOT / "eval/threads").glob("*.json")):
     thread = Thread(**json.loads(path.read_text()))
-    provider = ReplayProvider(ROOT / "eval/fixtures/replies" / path.name, AnthropicProvider())
+    provider = ReplayProvider(ROOT / "eval/fixtures/replies" / path.name, default_provider())
     claim = propose_claim(thread, provider)
     graph = extract(thread, claim, provider)
     print(f"{path.stem}: {claim}\n  {len(graph.nodes) - 1} kept, {len(graph.dropped)} dropped")

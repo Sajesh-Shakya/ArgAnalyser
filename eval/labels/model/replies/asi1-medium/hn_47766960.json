@@ -1,0 +1,258 @@
+{
+ "04074e643f5b007fec89d8e701f100308e0dff61e6d2630a3815e5bdc90a0fbc": {
+  "results": [
+   {
+    "id": "31",
+    "rationale": "Argues the claim's supporting article is a strawman and internally inconsistent, so it undermines the claim; no parent exists.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "32",
+    "rationale": "Argues AI's dangers are solvable through harness engineering and filtering, making 'never entirely safe' easier to doubt; no parent exists.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "ada8bc37f88651f46dde65d4068bf763cb252208442a5d57909df227a5fad95d": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Water analogy argues AI safety, like water safety, depends on context and intent, not the substance itself. Parent is null, so none; this undercuts the claim that AI can never be safe.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "22",
+    "rationale": "Dismisses the water analogy as polemic, noting water is essential for life while AI is a trivial toy. This attacks the parent and, by removing its counterargument, supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "23",
+    "rationale": "Says the title is probably right, since unconsented training data is unethical and code generation is unsafe. Parent is null, so none; this directly supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "24",
+    "rationale": "Endorses parent's reading and elaborates why AI ethics may be impossible: immoral foundations, resource exploitation. Supports the parent and, by extending its reasoning, supports the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "25",
+    "rationale": "Argues technology is neutral and LLM foundations don't imply IP theft or harm; adoption does. This attacks the parent and, by defending AI's neutrality, gives reason to doubt the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "b0064e75469fa438880406af75074405393e16995a92d11cb16d4b3e62e52415": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Defends the article: context-dependence means danger sometimes occurs, so 'never fully safe' is consistent. Attacks the parent's contradiction charge; supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "7",
+    "rationale": "Knives also depend on context and intent yet are safely useful, so context-dependence doesn't imply AI can never be safe. Attacks the claim; no parent.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "8",
+    "rationale": "Steelmans the article: knives are inherently unsafe and must always be treated as such, echoing the claim's logic. Attacks the parent's rebuttal; supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "9",
+    "rationale": "Quotes the article: AI combines knife, gun, hardware store, and doctor, so it is far more dangerous than a knife. Supports the parent's steelman; supports the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "10",
+    "rationale": "Clerks and search engines also operate without stated context or intent yet aren't considered unsafe, undercutting the article's reasoning. Attacks the claim; no parent.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "b3fb66a3a149fd4bed3fe32d8de896eb962357f01b6354b0090ca7018082e7c3": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "Argues AI training on unpaid copyrighted material is unethical and illegal, so AI can't be ethical. No parent. Strengthens the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "27",
+    "rationale": "Argues the article's premise proves too much: no entity could meet its ethical standard, and AI can be forced to imitate ethics. No parent. Weakens the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "28",
+    "rationale": "Argues 'never' is too absolute; humans also err, and future AI might mitigate context problems and be safer than humans. No parent. Weakens the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "29",
+    "rationale": "Defends the thesis against commenters' dismissive analogies, giving readers reason to take the claim seriously despite a weak writeup. No parent. Supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "30",
+    "rationale": "Rebuts 29: analogies are legitimate proof by negation, and the writeup has no powerful arguments. Undermines 29 and the claim's support.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "b6d2985953c2bde851604dd969d59f2cc0c4e0cb6108d1f6ce5dda6a77aa36f4": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Argues AI is merely a productivity tool, overhyped. This deflects the debate's framing without giving reasons to accept or reject the claim itself.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "17",
+    "rationale": "Argues corporate incentives make AI ethics impossible and 'safety' rhetoric is a manipulative smokescreen, giving reasons to doubt AI's ethical or safe deployment.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "18",
+    "rationale": "Calls the article's premise overstated, offering a qualified version; while allowing some alignment, it still argues inference-time safety guarantees are near-impossible, supporting the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Reductio: applies the article's logic to doctors and hardware stores to show its conclusion is absurd, undermining the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "20",
+    "rationale": "Summarizes the article's argument and dismisses it as muddying the waters, suggesting its reasoning fails to establish the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "9c82d878cf9ff3b0a1b3230b6a28d8f7d7d9380dc80107a177e97e491006cbce": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Argues unethical corporate incentives, not the technology, make AI unsafe; supports the claim while reframing its scope.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "2",
+    "rationale": "Calls the article self-contradictory, undermining the article's argument and thus confidence in the claim it advances.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "3",
+    "rationale": "Agrees the title is clickbait; argues AI is morally neutral, tool-like, so the claim as titled misleads.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "4",
+    "rationale": "Rebuts the contradiction charge using the article's final line; defends the article's reading, which affirms the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "5",
+    "rationale": "Offers a consistent reading: safety isn't absolute in all circumstances; rebuts the contradiction charge, defends the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "be1b3b73e33d9ef679bcca1138972b4849da3fb65f1f154db36ff5a315568e2b": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "Rhetorically equates AI with encyclopedias and search engines, implying no artifact is ethical or safe; this analogy supports the claim. Parent is null, so none there.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "12",
+    "rationale": "Draws an objective line: AI is a goal-directed cybernetic system with sensors and actuators, unlike inert media. This undercuts the parent's analogy; autonomy makes the claim easier to accept.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "13",
+    "rationale": "Sarcastically notes even calculators involve ethically sourced materials, mocking the parent's artifact analogy as muddled and lending legitimacy to evaluating AI ethically.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "14",
+    "rationale": "Objects that many serious arguments exist for AI being relevantly different, so the parent wrongly implies the debate is empty; those arguments give reason to doubt the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "15",
+    "rationale": "Argues that lacking context and intent, books are never ethical or safe, so AI is likewise; this analogy supports the claim. Parent is null, so none there.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "ae03036bc5a1c2e6117dc4ee6d2c9b944597174f22ac463eddc7d0c108683fb5": {
+  "groups": [
+   [
+    "1",
+    "17"
+   ],
+   [
+    "11",
+    "15"
+   ],
+   [
+    "23",
+    "26"
+   ],
+   [
+    "4",
+    "5",
+    "6"
+   ],
+   [
+    "2",
+    "31"
+   ],
+   [
+    "7",
+    "10",
+    "19",
+    "20",
+    "21",
+    "27"
+   ]
+  ]
+ },
+ "0849ce369bf94d1f071ceab35b20e2a7bef58162b0baf1e174129f64e1f80934": {
+  "verdict": "contested"
+ }
+}

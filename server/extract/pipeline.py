@@ -1,7 +1,7 @@
 """Thread -> Graph (PLAN.md 4.2 and 4.3). Knows nothing about particular sites."""
 
 from concurrent.futures import ThreadPoolExecutor
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel
 
@@ -9,7 +9,11 @@ from . import prompts
 from .llm import LLMReplyError, Provider
 from .schemas import Comment, Dropped, Edge, Graph, Node, Thread
 
-BATCH = 25
+# Small batches run side by side: the wait is the longest reply, not the sum.
+BATCH = 5
+WORKERS = 24
+# Characters kept of each comment above the parent. The parent is given in full.
+CONTEXT = 300
 CLAIM_ID = "claim"
 
 
@@ -17,14 +21,24 @@ class ExtractionError(Exception):
     pass
 
 
+Relation = Literal["support", "attack", "none"]
+
+
 class Result(BaseModel):
     id: str
-    relation: Literal["support", "attack", "none"]
-    rationale: str
+    rationale: str  # before the relations, so the model reasons first
+    to_parent: Relation
+    to_claim: Relation
 
 
 class Classifications(BaseModel):
     results: list[Result]
+
+
+class Placed(NamedTuple):
+    target: str
+    polarity: str
+    rationale: str
 
 
 class DuplicateGroups(BaseModel):
@@ -83,89 +97,80 @@ def _ancestors(by_id: dict[str, Comment], comment: Comment) -> list[str]:
     return chain[::-1]
 
 
-def _classify(provider, claim, by_id, ids: list[str], against_claim: bool) -> dict[str, Result]:
+def _classify(provider, claim, by_id, ids: list[str]) -> dict[str, Result]:
+    """Every comment against its parent and against the claim, in one round of calls."""
     def one(batch: list[str]):
-        texts, items = {}, []
+        items = []
         for i in batch:
-            comment = by_id[i]
-            chain = _ancestors(by_id, comment)
-            texts.update({a: by_id[a].text for a in chain})
-            target = "claim" if against_claim or comment.parentId is None else "parent"
-            items.append({"id": i, "parent": comment.parentId, "ancestors": chain,
-                          "target": target, "text": comment.text})
+            comment, chain = by_id[i], _ancestors(by_id, by_id[i])
+            items.append({
+                "id": i,
+                "earlier": [by_id[a].text[:CONTEXT] for a in chain[:-1]],
+                "parent": by_id[comment.parentId].text if comment.parentId else None,
+                "comment": comment.text,
+            })
 
         def problem(reply):
             got = sorted(r.id for r in reply.results)
             if got != sorted(batch):
                 return f"expected one result for each of {len(batch)} ids, got {len(got)}"
 
-        payload = {"claim": claim, "texts": texts, "comments": items}
+        payload = {"claim": claim, "comments": items}
         return _ask(provider, prompts.RELATIONS, payload, Classifications, problem).results
 
     batches = [ids[i : i + BATCH] for i in range(0, len(ids), BATCH)]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         return {r.id: r for results in pool.map(one, batches) for r in results}
 
 
-def _place(provider, claim, comments: list[Comment]) -> dict[str, tuple[str, Result]]:
-    """Give each relevant comment exactly one target: {id: (target id, result)}."""
+def _place(provider, claim, comments: list[Comment]) -> dict[str, Placed]:
+    """Give each relevant comment exactly one target (PLAN.md 4.2): its parent if that is
+    in the graph and they are related, otherwise the claim, otherwise none."""
     by_id = {c.id: c for c in comments}
-    order = sorted(by_id, key=lambda i: len(_ancestors(by_id, by_id[i])))  # parents first
-    vs_parent = _classify(provider, claim, by_id, order, against_claim=False)
-    vs_claim = _classify(
-        provider, claim, by_id,
-        [i for i in order if by_id[i].parentId and vs_parent[i].relation == "none"],
-        against_claim=True,
-    )
-
-    while True:
-        placed, decided, pending = {}, set(), []
-        for i in order:
-            parent = by_id[i].parentId
-            if parent is not None and parent not in decided:
-                continue
-            first = vs_parent[i]
-            if parent is None or (parent in placed and first.relation != "none"):
-                if first.relation != "none":
-                    placed[i] = (parent or CLAIM_ID, first)
-            elif i not in vs_claim:  # the parent was dropped: ask about the claim instead
-                pending.append(i)
-                continue
-            elif vs_claim[i].relation != "none":
-                placed[i] = (CLAIM_ID, vs_claim[i])
-            decided.add(i)
-        if not pending:
-            return placed
-        vs_claim.update(_classify(provider, claim, by_id, pending, against_claim=True))
+    # In thread order, so a batch tends to share its ancestors.
+    results = _classify(provider, claim, by_id, list(by_id))
+    placed: dict[str, Placed] = {}
+    for i in sorted(by_id, key=lambda i: len(_ancestors(by_id, by_id[i]))):  # parents first
+        parent, result = by_id[i].parentId, results[i]
+        if parent in placed and result.to_parent != "none":
+            placed[i] = Placed(parent, result.to_parent, result.rationale)
+        elif result.to_claim != "none":
+            placed[i] = Placed(CLAIM_ID, result.to_claim, result.rationale)
+    return placed
 
 
-def _duplicates(provider, claim, comments, placed) -> dict[str, list[str]]:
+def _duplicates(provider, claim, comments, placed: dict[str, Placed]) -> dict[str, list[str]]:
     """Near-duplicates under one target with one polarity: {kept id: all member ids}."""
     siblings: dict[tuple[str, str], list[str]] = {}
     for c in comments:
         if c.id in placed:
-            target, result = placed[c.id]
-            siblings.setdefault((target, result.relation), []).append(c.id)
+            siblings.setdefault(placed[c.id][:2], []).append(c.id)
     offered = [ids for ids in siblings.values() if len(ids) > 1]
     if not offered:
         return {}
 
-    def problem(reply):
-        used = [i for group in reply.groups for i in group]
-        if len(used) != len(set(used)):
-            return "an id appears in more than one duplicate set"
-        if any(not any(set(g) <= set(o) for o in offered) for g in reply.groups):
-            return "a duplicate set has unknown ids or crosses groups"
-
     text = {c.id: c.text for c in comments}
     payload = {"claim": claim, "groups": [[{"id": i, "text": text[i]} for i in g] for g in offered]}
-    reply = _ask(provider, prompts.DUPLICATES, payload, DuplicateGroups, problem)
+    reply = _ask(provider, prompts.DUPLICATES, payload, DuplicateGroups)
     position = {c.id: n for n, c in enumerate(comments)}
-    return {m[0]: m for g in reply.groups if len(g) > 1 for m in [sorted(g, key=position.get)]}
+    # Only true siblings are ever merged, each once: a set that spans targets or sides is
+    # split, unknown ids are ignored, and an id already merged is not merged again.
+    merged, used = {}, set()
+    for group in reply.groups:
+        for side in offered:
+            members = sorted((set(group) & set(side)) - used, key=position.get)
+            if len(members) > 1:
+                merged[members[0]] = members
+                used.update(members)
+    return merged
 
 
 def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None = None) -> Graph:
-    comments = _subtree(thread, root_id)
+    # The model sees the comments numbered from 1: long site ids are easily miscopied.
+    real = {str(n): c.id for n, c in enumerate(thread.comments, 1)}
+    number = {c.id: str(n) for n, c in enumerate(thread.comments, 1)}
+    comments = [c.model_copy(update={"id": number[c.id], "parentId": number.get(c.parentId)})
+                for c in _subtree(thread, root_id)]
     placed = _place(provider, claim, comments)
     merged = _duplicates(provider, claim, comments, placed)
     absorbed = {m: kept for kept, members in merged.items() for m in members if m != kept}
@@ -174,12 +179,14 @@ def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None 
     edges, dropped = [], []
     for c in comments:
         if c.id not in placed:
-            dropped.append(Dropped(id=c.id, reason="neither supports nor attacks its parent or the claim"))
+            dropped.append(Dropped(id=real[c.id], reason="neither supports nor attacks its parent or the claim"))
         elif c.id not in absorbed:
-            target, result = placed[c.id]
-            nodes.append(Node(id=c.id, kind="comment", text=c.text, tau=0.5, members=merged.get(c.id)))
-            edges.append(Edge(from_=c.id, to=absorbed.get(target, target),
-                              polarity=result.relation, w=1.0, rationale=result.rationale))
+            target, polarity, rationale = placed[c.id]
+            target = absorbed.get(target, target)
+            members = [real[m] for m in merged[c.id]] if c.id in merged else None
+            nodes.append(Node(id=real[c.id], kind="comment", text=c.text, tau=0.5, members=members))
+            edges.append(Edge(from_=real[c.id], to=real.get(target, target),
+                              polarity=polarity, w=1.0, rationale=rationale))
     return Graph(claimId=CLAIM_ID, nodes=nodes, edges=edges, dropped=dropped)
 
 

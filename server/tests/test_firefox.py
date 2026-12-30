@@ -9,7 +9,7 @@ OTHER = "99999999-1111-2222-3333-444455556666"
 
 
 def client(tmp_path):
-    app = create_app(FakeProvider(parent={"a": "support"}), tmp_path / "cache", tmp_path / "uuid.txt")
+    app = create_app(FakeProvider(parent={"1": "support"}), tmp_path / "cache", tmp_path / "uuid.txt")
     return TestClient(app, base_url="http://127.0.0.1")
 
 

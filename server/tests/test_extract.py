@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from extract.pipeline import ExtractionError, extract, propose_claim
+from extract import pipeline
+from extract.pipeline import ExtractionError, propose_claim
 from extract.schemas import Thread
 from tests.fakes import FakeProvider
 
@@ -13,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[2]
 def thread(*rows, title="Is it so?"):
     return Thread(source="test", title=title, truncated=False,
                   comments=[{"id": i, "parentId": p, "author": "a", "text": t} for i, p, t in rows])
+
+
+def extract(thread, claim, provider, root_id=None):
+    provider.number(thread)
+    return pipeline.extract(thread, claim, provider, root_id)
 
 
 def edges(graph):
@@ -66,10 +72,31 @@ def test_near_duplicates_under_one_target_are_merged():
     assert edges(graph) == {("a", "claim", "support"), ("c", "a", "attack")}
 
 
+def test_relations_take_one_round_of_calls():
+    provider = FakeProvider(parent={"a": "none", "b": "support", "c": "attack"}, claim={"b": "attack"})
+    extract(thread(("a", None, "x"), ("b", "a", "y"), ("c", "b", "z")), "It is so.", provider)
+    assert [schema for _, _, schema in provider.calls] == ["Classifications"]
+
+
 def test_opposite_polarities_are_never_merged():
     provider = FakeProvider(parent={"a": "support", "b": "attack"}, duplicates=[["a", "b"]])
     graph = extract(thread(("a", None, "x"), ("b", None, "y")), "It is so.", provider)
     assert len(graph.nodes) == 3
+
+
+def test_a_duplicate_set_spanning_both_sides_is_split():
+    provider = FakeProvider(parent={"a": "support", "b": "support", "c": "attack", "d": "attack"},
+                            duplicates=[["a", "b", "c"]])
+    rows = [(i, None, i) for i in "abcd"]
+    graph = extract(thread(*rows), "It is so.", provider)
+    assert {n.id: n.members for n in graph.nodes if n.members} == {"a": ["a", "b"]}
+
+
+def test_a_comment_in_two_duplicate_sets_is_merged_once():
+    provider = FakeProvider(parent=dict.fromkeys("abcd", "support"),
+                            duplicates=[["a", "b"], ["b", "c", "d"]])
+    graph = extract(thread(*((i, None, i) for i in "abcd")), "It is so.", provider)
+    assert {n.id: n.members for n in graph.nodes if n.members} == {"a": ["a", "b"], "c": ["c", "d"]}
 
 
 def test_analysing_from_a_comment_takes_only_its_replies():
@@ -86,11 +113,13 @@ def test_large_threads_are_batched_with_each_ancestor_chain():
     graph = extract(thread(*rows), "It is so.", provider)
     assert len(graph.edges) == 60
     batches = provider.payloads("Classifications")
-    assert len(batches) == 3
+    assert len(batches) == 12
     for batch in batches:
         for item in batch["comments"]:
-            assert len(item["ancestors"]) == int(item["id"][1:])
-            assert set(item["ancestors"]) <= set(batch["texts"])
+            depth = int(item["id"]) - 1
+            assert item["comment"] == f"t{depth}"
+            assert item["parent"] == (f"t{depth - 1}" if depth else None)
+            assert item["earlier"] == [f"t{i}" for i in range(depth - 1)]
 
 
 def test_comment_text_cannot_close_the_data_block():

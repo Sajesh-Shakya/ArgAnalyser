@@ -1,0 +1,210 @@
+{
+ "6b03297a28b88e0202ea4a3395c1cc018534f4448c709ebcda17aa7ac5c729cc": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "Argues ordinary cumulative achievements carry real importance, countering the parent's hard-problems-are-more-important stance; attacks parent, supports claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "27",
+    "rationale": "Personal account of missing challenge and regretting not working on hard problems; parent null so none; it's a counterexample to claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "28",
+    "rationale": "Critiques the author's confusion of hard vs complicated, argues impact matters more; discusses definitions, not career satisfaction, so neither.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "bab820bb58c13e284071e270f4e3a90345c980d5d8e2a1550ba08fc31306a78e": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Pure praise endorsing the linked post, offering no argument; weakly signals acceptance of the claim without reasons.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "2",
+    "rationale": "Offers a supporting quote about school teaching harmful grade-chasing, aligning with the claim that hard problems aren't required for worth.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "3",
+    "rationale": "Calls the quote a lie, defending the value of serving what others want; undermines the parent but doesn't address hard problems directly.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "4",
+    "rationale": "Argues a problem's quality lies in helping people, not difficulty; directly supports the claim that worth comes from service, not hardness.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "5",
+    "rationale": "Taxonomizes related HN tropes and paraphrases the post neutrally, without arguing for or against the claim itself.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "1553a36522ac1c53917f7fb102aea0ad2780f976413876c331d4398ba5a85089": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Asks about the parent's word choice 'tropes'; purely a wording question, giving no reason to accept or doubt the parent or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "7",
+    "rationale": "Challenges whether 'trope' is really negative and whether that was researched; meta-linguistic side debate bearing on neither the parent nor the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "8",
+    "rationale": "Explains 'trope' can carry a mild negative sense like 'clich\u00e9', backing the parent's suggestion; the claim itself is untouched.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "9",
+    "rationale": "The author clarifies 'trope' was meant neutrally; this resolves the parent's question without arguing anything about the parent or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "10",
+    "rationale": "Reframes the post via complicated-vs-complex problems, critiquing the author's vocabulary; it analyzes problem types but gives no reason to accept or reject the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "2ef0e6881fa69b564c3710a85b7adb6ac66b27d8c1640fdbd91feaa3ebad665c": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Adds that fraud-fighting work can be very lucrative, reinforcing that interesting work pays off; supports parent and the claim.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "17",
+    "rationale": "A neutral curiosity question about whether non-US countries offer similar incentives; argues nothing for or against parent or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "18",
+    "rationale": "Argues even CRUD apps require unique, interesting customization, so mundane work still offers challenge; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Counters that developers needlessly overcomplicate supposedly simple CRUD apps, doubting the parent's inherent-complexity point; no direct bearing on claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "20",
+    "rationale": "Explains complexity arises from customer demands and feature creep, backing the parent's observation; no direct bearing on claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "9c989ba7d609cebd8c46e5bdd75d8db37b8c673cef36d54c096b30b1310e9292": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "Says the author merely extrapolates from personal pressure to want hard problems. This undermines the parent's charitable reading of the author, and weakens the pro-hard-problems position, supporting the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "12",
+    "rationale": "Personal testimony valuing interesting, learning-rich work over hard problems. With no parent, only the claim is addressed, and this testimony makes the claim easier to accept.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "13",
+    "rationale": "A quip that fraud-fighting is only interesting if the business itself is interesting. It jokes and digresses rather than genuinely disputing the parent's point or bearing on the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "14",
+    "rationale": "Rhetorical question accusing the parent of implying fraud is justified against boring businesses. This gives readers reason to doubt the parent, but says nothing about the claim itself.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "15",
+    "rationale": "Argues fraud detection involves genuinely interesting data science and ML regardless of how boring the business is. This rebuts the parent's assertion, and its defense of interesting work supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "e2c6160b8004f813740cb92d68d12fbdc5559d7ba713847f73eaf5a658c7a1eb": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Clarifies an earlier point about over-engineered code, not interfaces. A side clarification that argues nothing about the parent or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "22",
+    "rationale": "Counters that useful apps are often just boring, easy CRUD shells. Rejects the parent's claim of inherent challenge; implicitly supports that worthwhile work needn't be hard.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "23",
+    "rationale": "Argues the author generalizes from exceptional talent, so his advice isn't generalizeable. Undermines the reasoning behind the claim.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "24",
+    "rationale": "Agrees and extends: choosing to avoid hard problems is a privilege unavailable to most. Reinforces the parent's critique and thereby attacks the claim.",
+    "to_parent": "support",
+    "to_claim": "attack"
+   },
+   {
+    "id": "25",
+    "rationale": "Concedes hard problems aren't required but insists solving them matters more than TODO apps. Gives readers reason to doubt the claim's comforting framing.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   }
+  ]
+ },
+ "6dc2eb1bfd40fb4a461e1eab941dd6c2d8ccde7dd2bc36c67fe5535a53953381": {
+  "groups": [
+   [
+    "12",
+    "15",
+    "18"
+   ],
+   [
+    "19",
+    "22"
+   ]
+  ]
+ },
+ "bd74649e1fbfd651b797d682b96860da56be8560250685cb29e086cf989262c6": {
+  "verdict": "contested"
+ }
+}

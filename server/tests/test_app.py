@@ -23,14 +23,14 @@ def test_origin_is_the_pinned_extension():
 
 
 def test_analyze_returns_a_graph(tmp_path):
-    reply = client(tmp_path, FakeProvider(parent={"a": "support"})).post("/analyze", json=BODY)
+    reply = client(tmp_path, FakeProvider(parent={"1": "support"})).post("/analyze", json=BODY)
     assert reply.status_code == 200
     assert reply.json()["edges"] == [
         {"from": "a", "to": "claim", "polarity": "support", "w": 1.0, "rationale": "r"}]
 
 
 def test_same_content_is_answered_from_the_cache(tmp_path):
-    provider = FakeProvider(parent={"a": "support"})
+    provider = FakeProvider(parent={"1": "support"})
     web = client(tmp_path, provider)
     first = web.post("/analyze", json=BODY).json()
     assert web.post("/analyze", json=BODY).json() == first

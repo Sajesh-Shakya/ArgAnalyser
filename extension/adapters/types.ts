@@ -11,4 +11,6 @@ export type Page = {
 export type Adapter = {
   matches: (url: string) => boolean;
   getThread: (page: Page) => Promise<Thread>;
+  /** CSS selector for a comment on the site's page. */
+  selector: (commentId: string) => string;
 };

@@ -29,8 +29,12 @@ Firefox", then "Load Temporary Add-on" and select
 Firefox drops temporary add-ons when it quits, so load it again next time. The
 server remembers the first Firefox add-on that connects and refuses any other.
 
-The default model is `claude-opus-5-6`; set `ANALYZER_MODEL=claude-haiku-5-5` to
-compare. Opus requests also allow a server-side fallback model if one is declined.
+Settings go in `server/.env`, which git ignores. `ANALYZER_MODEL=asi1` with
+`ASI_ONE_API_KEY=...` uses Fetch.ai; without them the server uses `claude-opus-5-6`.
+`ANALYZER_EFFORT` (`low`, `medium`, `high`) trades speed for accuracy. Agreement with
+the model-made labels in `eval/labels/model`, 163 comments: Opus 85% (with an earlier
+prompt), `asi1` medium 74%,
+`asi1` low (the default for Fetch.ai) 69-72%, `asi1-mini` 58%.
 Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
 
 On macOS you can double-click `start-server.command` to start the server, or run
@@ -38,9 +42,10 @@ On macOS you can double-click `start-server.command` to start the server, or run
 it; log in `~/Library/Logs/argument-analyzer.log`). After changing server code,
 restart it with `launchctl kickstart -k gui/$(id -u)/local.argument-analyzer`.
 
-To keep the add-on installed in Firefox, double-click `sign-firefox.command`. It
-needs an API key from <https://addons.mozilla.org/developers/addon/api/key/> and
-uploads the add-on to Mozilla to be signed, without listing it publicly.
+To install or update the add-on in Firefox for good, double-click
+`sign-firefox.command`. It has Mozilla sign the add-on, unlisted. It is only needed
+when the extension changes. It asks once for an API key from
+<https://addons.mozilla.org/developers/addon/api/key/> and keeps it in the Keychain.
 
 ## Test
 

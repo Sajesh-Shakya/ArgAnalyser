@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from extract import prompts
-from extract.llm import AnthropicProvider, LLMUnavailable, Provider
+from extract.llm import LLMUnavailable, Provider, default_provider
 from extract.pipeline import ExtractionError, extract, propose_claim
 from extract.schemas import Graph, Thread
 
@@ -69,7 +69,7 @@ def create_app(provider: Provider, cache_dir: Path,
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     def cached(kind: str, request: BaseModel, make):
-        key = json.dumps([kind, provider.name, prompts.VERSION, request.model_dump()], sort_keys=True)
+        key = json.dumps([kind, provider.name, getattr(provider, "effort", None), prompts.VERSION, request.model_dump()], sort_keys=True)
         path = cache_dir / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
         if path.exists():
             return json.loads(path.read_text())
@@ -100,4 +100,4 @@ def create_app(provider: Provider, cache_dir: Path,
 
 
 if __name__ == "__main__":
-    uvicorn.run(create_app(AnthropicProvider(), HERE / ".cache"), host="127.0.0.1", port=PORT)
+    uvicorn.run(create_app(default_provider(), HERE / ".cache"), host="127.0.0.1", port=PORT)

@@ -1,157 +1,246 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { browser } from "wxt/browser";
 import { adapterFor } from "../adapters";
 import type { Graph, Thread } from "../types";
 import { analyzeThread, proposeClaim } from "./api";
+import { NO_EDITS, type Edits } from "./edits";
 import { activePage } from "./page";
 import { Results } from "./Results";
+import { load, pageKey, save } from "./saved";
 
-type Stage =
-  | { name: "start" }
-  | { name: "claim"; thread: Thread; rootId: string | null; claim: string }
-  | { name: "results"; thread: Thread; graph: Graph; run: number };
+type Draft = { thread: Thread; rootId: string | null; claim: string };
+type Shown = { thread: Thread; graph: Graph; run: number; whole: boolean };
+type Job = { step: number; comments?: number };
+
+const STEPS = ["Fetch the comments", "Find the claim", "Weigh each comment"];
 
 export function App() {
-  const [stage, setStage] = useState<Stage>({ name: "start" });
-  const [busy, setBusy] = useState("");
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
+  const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState("");
+  const [here, setHere] = useState<string | null>(null);
+  const stop = useRef<AbortController | null>(null);
+  // Analysis started while the claim is still being read, reused if it is not edited.
+  const early = useRef<{ claim: string; graph: Promise<Graph>; control: AbortController } | null>(null);
 
-  async function task(label: string, work: () => Promise<void>) {
-    setBusy(label);
+  // The user's changes, kept here so they outlast Results being taken down and put back.
+  const edits = useRef<Edits>(NO_EDITS);
+
+  const dropEarly = () => {
+    early.current?.control.abort();
+    early.current = null;
+  };
+
+  const openSaved = useCallback(async (url: string) => {
+    const saved = await load(url).catch(() => null);
+    if (saved) {
+      edits.current = saved.edits;
+      setShown({ thread: saved.thread, graph: saved.graph, run: Date.now(), whole: true });
+    }
+    return !!saved;
+  }, []);
+
+  useEffect(() => {
+    const look = async () => setHere((await activePage())?.url ?? null);
+    activePage().then((page) => {
+      setHere(page?.url ?? null);
+      if (page) openSaved(page.url);
+    });
+    browser.tabs.onActivated.addListener(look);
+    browser.tabs.onUpdated.addListener(look);
+    return () => {
+      browser.tabs.onActivated.removeListener(look);
+      browser.tabs.onUpdated.removeListener(look);
+    };
+  }, [openSaved]);
+
+  async function run(first: Job, work: (signal: AbortSignal) => Promise<void>) {
+    stop.current?.abort();
+    const control = (stop.current = new AbortController());
+    setJob(first);
     setError("");
     try {
-      await work();
+      await work(control.signal);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      if (!control.signal.aborted) setError(e instanceof Error ? e.message : String(e));
     } finally {
-      setBusy("");
+      if (stop.current === control) setJob(null);
     }
   }
 
-  const propose = (thread: Thread, rootId: string | null) =>
-    task("Reading the thread", async () => {
-      const claim = await proposeClaim(thread, rootId);
-      setStage({ name: "claim", thread, rootId, claim });
-    });
+  const cancel = () => {
+    stop.current?.abort();
+    dropEarly();
+    setJob(null);
+  };
+
+  async function propose(thread: Thread, rootId: string | null, signal: AbortSignal) {
+    dropEarly();
+    setJob({ step: 1, comments: thread.comments.length });
+    const claim = await proposeClaim(thread, rootId, fetch, signal);
+    if (signal.aborted) return;
+    const control = new AbortController();
+    const graph = analyzeThread(thread, claim, rootId, fetch, control.signal);
+    graph.catch(() => {}); // reported when the user asks for the result
+    early.current = { claim, graph, control };
+    setDraft({ thread, rootId, claim });
+  }
 
   const start = () =>
-    task("Fetching comments", async () => {
-      setStage({ name: "start" });
+    run({ step: 0 }, async (signal) => {
       const page = await activePage();
       const adapter = page && adapterFor(page.url);
       if (!page || !adapter) {
         throw new Error("Open a Hacker News comment page (news.ycombinator.com/item?id=…), then try again.");
       }
       const thread = await adapter.getThread(page);
+      if (signal.aborted) return;
       if (thread.comments.length === 0) {
         throw new Error("This thread has no comments yet, so there is no debate to analyze.");
       }
-      setBusy("Suggesting the claim");
-      const claim = await proposeClaim(thread, null);
-      setStage({ name: "claim", thread, rootId: null, claim });
+      await propose(thread, null, signal);
     });
 
-  const analyze = (thread: Thread, rootId: string | null, claim: string) =>
-    task(`Reading ${thread.comments.length} comments. This can take a minute`, async () => {
-      const graph = await analyzeThread(thread, claim.trim(), rootId);
-      setStage({ name: "results", thread, graph, run: Date.now() });
+  const analyze = ({ thread, rootId }: Draft, text: string) =>
+    run({ step: 2, comments: thread.comments.length }, async (signal) => {
+      const claim = text.trim();
+      if (early.current?.claim !== claim) dropEarly();
+      const ready = early.current;
+      early.current = null;
+      signal.addEventListener("abort", () => ready?.control.abort());
+      const graph = await (ready?.graph ?? analyzeThread(thread, claim, rootId, fetch, signal));
+      if (signal.aborted) return;
+      edits.current = NO_EDITS;
+      setShown({ thread, graph, run: Date.now(), whole: rootId === null });
+      setDraft(null);
     });
+
+  const keep = useCallback((latest: Edits) => {
+    edits.current = latest;
+    if (shown?.whole) save({ thread: shown.thread, graph: shown.graph, edits: latest }).catch(() => {});
+  }, [shown]);
+
+  const thread = draft?.thread ?? shown?.thread;
+  const elsewhere = !job && !draft && shown?.thread.url && here && adapterFor(here)
+    && pageKey(here) !== pageKey(shown.thread.url);
 
   return (
     <main>
-      <header>
-        <h1>{stage.name === "start" ? "Thread argument analyzer" : stage.thread.title}</h1>
-        <button className={stage.name === "start" ? "primary" : ""} onClick={start} disabled={!!busy}>
-          {stage.name === "start" ? "Analyze" : "Analyze current page"}
-        </button>
-      </header>
+      {thread && <h1>{thread.title}</h1>}
 
-      {busy && <p className="status" role="status">{busy}…</p>}
       {error && <p className="error" role="alert">{error}</p>}
-      {stage.name !== "start" && stage.thread.truncated && (
-        <p className="notice">
-          Part of this thread is missing: only {stage.thread.comments.length} comments were read.
-        </p>
+      {job && <Progress job={job} onCancel={cancel} />}
+
+      {elsewhere && (
+        <div className="elsewhere">
+          <p>You've moved to another thread.</p>
+          <button className="primary" onClick={async () => { if (!(await openSaved(here))) start(); }}>
+            Analyze this one
+          </button>
+        </div>
       )}
 
-      {stage.name === "start" && !busy && !error && (
-        <p className="muted">
-          Open a discussion thread and press Analyze to see which arguments are still standing.
-        </p>
+      {thread?.truncated && (
+        <p className="notice">Part of this thread is missing: only {thread.comments.length} comments were read.</p>
       )}
 
-      {stage.name === "claim" && (
+      {!thread && !job && (
+        <section className="welcome">
+          <h2>See which arguments are still standing</h2>
+          <p>Open a Hacker News discussion, then press Analyze. You'll get the claim people are arguing
+            about, who backs it, who disputes it, and what survives the replies.</p>
+          <button className="primary" onClick={start}>Analyze</button>
+        </section>
+      )}
+
+      {draft && !job && (
         <ClaimForm
-          key={stage.rootId ?? ""}
-          thread={stage.thread}
-          rootId={stage.rootId}
-          proposed={stage.claim}
-          busy={!!busy}
-          onRoot={(rootId) => propose(stage.thread, rootId)}
-          onSubmit={(claim) => analyze(stage.thread, stage.rootId, claim)}
+          key={`${draft.rootId}:${draft.claim}`}
+          draft={draft}
+          onRoot={(rootId) => run({ step: 1 }, (signal) => propose(draft.thread, rootId, signal))}
+          onSubmit={(claim) => analyze(draft, claim)}
+          onBack={shown ? () => { dropEarly(); setDraft(null); } : undefined}
         />
       )}
 
-      {stage.name === "results" && (
+      {shown && !draft && !job && (
         <Results
-          key={stage.run}
-          thread={stage.thread}
-          graph={stage.graph}
-          onSubDebate={(rootId) => propose(stage.thread, rootId)}
-          onChangeClaim={() =>
-            setStage({
-              name: "claim",
-              thread: stage.thread,
-              rootId: null,
-              claim: stage.graph.nodes.find((n) => n.id === stage.graph.claimId)!.text,
-            })
-          }
+          key={shown.run}
+          thread={shown.thread}
+          graph={shown.graph}
+          initial={edits.current}
+          onEdits={keep}
+          onSubDebate={(rootId) => run({ step: 1 }, (signal) => propose(shown.thread, rootId, signal))}
+          onChangeClaim={() => setDraft({
+            thread: shown.thread, rootId: null,
+            claim: shown.graph.nodes.find((n) => n.id === shown.graph.claimId)!.text,
+          })}
+          onAgain={start}
         />
       )}
     </main>
   );
 }
 
+function Progress({ job, onCancel }: { job: Job; onCancel: () => void }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const started = Date.now();
+    const timer = setInterval(() => setSeconds(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <section className="progress">
+      <ol role="status">
+        {STEPS.map((label, i) => (
+          <li key={label} className={i < job.step ? "done" : i === job.step ? "now" : ""}
+            aria-current={i === job.step ? "step" : undefined}>
+            {label}{i === 2 && job.comments ? ` (${job.comments})` : ""}
+          </li>
+        ))}
+      </ol>
+      <p className="muted"><span className="number">{seconds}</span> s</p>
+      <button onClick={onCancel}>Cancel</button>
+    </section>
+  );
+}
+
 function ClaimForm(props: {
-  thread: Thread;
-  rootId: string | null;
-  proposed: string;
-  busy: boolean;
+  draft: Draft;
   onRoot: (rootId: string | null) => void;
   onSubmit: (claim: string) => void;
+  onBack?: () => void;
 }) {
-  const [claim, setClaim] = useState(props.proposed);
-  const byId = new Map(props.thread.comments.map((c) => [c.id, c]));
+  const { thread, rootId } = props.draft;
+  const [claim, setClaim] = useState(props.draft.claim);
+  const byId = new Map(thread.comments.map((c) => [c.id, c]));
   const depth = (id: string): number => {
     const parent = byId.get(id)?.parentId;
     return parent ? 1 + depth(parent) : 0;
   };
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        props.onSubmit(claim);
-      }}
-    >
-      <label htmlFor="claim">Claim being debated. Edit it if this isn't what people are arguing about.</label>
-      <textarea id="claim" className="claim" rows={3} value={claim} maxLength={2000}
+    <form onSubmit={(e) => { e.preventDefault(); props.onSubmit(claim); }}>
+      <label htmlFor="claim">Is this what people are arguing about?</label>
+      <textarea id="claim" className="claim" rows={4} value={claim} maxLength={2000}
         onChange={(e) => setClaim(e.target.value)} />
-
-      <label htmlFor="root">Start from</label>
-      <select id="root" value={props.rootId ?? ""} disabled={props.busy}
-        onChange={(e) => props.onRoot(e.target.value || null)}>
-        <option value="">The whole thread</option>
-        {props.thread.comments.map((c) => (
-          <option key={c.id} value={c.id}>
-            {"\u00a0\u00a0".repeat(depth(c.id))}
-            {c.author}: {c.text.slice(0, 60)}
-          </option>
-        ))}
-      </select>
-
-      <button className="primary" type="submit" disabled={props.busy || !claim.trim()}>
-        Analyze this claim
-      </button>
+      <div className="actions">
+        <button className="primary" type="submit" disabled={!claim.trim()}>Analyze this claim</button>
+        {props.onBack && <button type="button" onClick={props.onBack}>Back to results</button>}
+      </div>
+      <details open={rootId !== null}>
+        <summary>Only look at part of the thread</summary>
+        <label htmlFor="root">Start from</label>
+        <select id="root" value={rootId ?? ""} onChange={(e) => props.onRoot(e.target.value || null)}>
+          <option value="">The whole thread</option>
+          {thread.comments.map((c) => (
+            <option key={c.id} value={c.id}>
+              {"\u00a0\u00a0".repeat(depth(c.id))}{c.author}: {c.text.slice(0, 60)}
+            </option>
+          ))}
+        </select>
+      </details>
     </form>
   );
 }

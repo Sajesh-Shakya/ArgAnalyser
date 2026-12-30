@@ -54,6 +54,8 @@ function flatten(root: Item): Comment[] {
 export const hackernews: Adapter = {
   matches: (url) => itemId(url) !== null,
 
+  selector: (id) => `tr.comtr[id="${CSS.escape(id)}"] td.default`,
+
   async getThread(page): Promise<Thread> {
     const reply = await page.fetch(`https://hn.algolia.com/api/v1/items/${itemId(page.url)}`);
     if (!reply.ok) throw new Error(`Hacker News data could not be loaded (HTTP ${reply.status}).`);

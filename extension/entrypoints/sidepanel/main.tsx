@@ -1,3 +1,4 @@
+import "@fontsource-variable/bricolage-grotesque";
 import { createRoot } from "react-dom/client";
 import { App } from "../../ui/App";
 import "../../ui/style.css";
