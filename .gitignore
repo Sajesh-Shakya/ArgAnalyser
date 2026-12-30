@@ -13,3 +13,7 @@ __pycache__/
 firefox-addon
 firefox-uuid.txt
 signed/
+firebase-key.json
+*-firebase-adminsdk-*.json
+firebase-debug.log
+firestore-debug.log

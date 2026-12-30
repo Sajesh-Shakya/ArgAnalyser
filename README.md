@@ -35,7 +35,19 @@ Settings go in `server/.env`, which git ignores. `ANALYZER_MODEL=asi1` with
 the model-made labels in `eval/labels/model`, 163 comments: Opus 85% (with an earlier
 prompt), `asi1` medium 74%, `asi1` low (the default for Fetch.ai) 65-72% from run to
 run, `asi1-mini` 58%.
-Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
+### Caching
+
+Finished analyses are kept in `server/.cache`, so re-analyzing an unchanged thread costs
+nothing. When a thread has new replies, only those are judged again (the arguments are
+then regrouped), and the proposed claim is kept until the thread has about doubled. The
+extension keeps your last 20 results, with your changes, in the browser.
+
+The server can also keep a shared copy in Firestore, for another machine or a fresh
+clone. It turns this on when `server/firebase-key.json` exists: a service account key
+from the Firebase console (Project settings, Service accounts, Generate new private
+key), which git ignores. Only public comment text and the model's answers go there.
+`firestore.rules` refuses every other client. If Firestore fails, analysis carries on
+with the local files.
 
 On macOS you can double-click `start-server.command` to start the server, or run
 `scripts/login-server.sh install` once to have it run from login (`remove` undoes

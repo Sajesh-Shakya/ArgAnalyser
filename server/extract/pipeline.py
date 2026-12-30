@@ -1,5 +1,7 @@
 """Thread -> Graph (PLAN.md 4.2 and 4.3). Knows nothing about particular sites."""
 
+import hashlib
+import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, NamedTuple
@@ -113,18 +115,18 @@ def _ancestors(by_id: dict[str, Comment], comment: Comment) -> list[str]:
     return chain[::-1]
 
 
-def _classify(provider, claim, by_id, ids: list[str]) -> dict[str, Result]:
-    """Every comment against its parent and against the claim, in one round of calls."""
-    def one(batch: list[str]):
-        items = []
-        for i in batch:
-            comment, chain = by_id[i], _ancestors(by_id, by_id[i])
-            items.append({
-                "id": i,
+def _classify(provider, claim, by_id, ids: list[str], memo=None) -> dict[str, Result]:
+    """Every comment against its parent and against the claim, in one round of calls. With a
+    memo, only comments not judged before are sent: a thread that has grown costs its new ones."""
+    def shown(i: str) -> dict:
+        comment, chain = by_id[i], _ancestors(by_id, by_id[i])
+        return {"id": i,
                 "earlier": [by_id[a].text[:CONTEXT] for a in chain[:-1]],
                 "parent": by_id[comment.parentId].text if comment.parentId else None,
-                "comment": comment.text,
-            })
+                "comment": comment.text}
+
+    def one(batch: list[str]):
+        items = [shown(i) for i in batch]
 
         def problem(reply):
             got = sorted(r.id for r in reply.results)
@@ -134,17 +136,35 @@ def _classify(provider, claim, by_id, ids: list[str]) -> dict[str, Result]:
         payload = {"claim": claim, "comments": items}
         return _ask(provider, prompts.RELATIONS, payload, Classifications, problem).results
 
-    batches = [ids[i : i + BATCH] for i in range(0, len(ids), BATCH)]
+    keys, known = {}, {}
+    if memo is not None:
+        # Everything the judgement depends on, and not the number: that shifts as a thread grows.
+        judge = [provider.name, getattr(provider, "effort", None), prompts.VERSION, claim]
+        keys = {i: _digest(judge, {k: v for k, v in shown(i).items() if k != "id"}) for i in ids}
+        stored = memo.get_many(list(keys.values()))
+        known = {i: Result(id=i, **stored[k]) for i, k in keys.items() if k in stored}
+    new = [i for i in ids if i not in known]
+    batches = [new[i : i + BATCH] for i in range(0, len(new), BATCH)]
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        return {r.id: r for results in pool.map(one, batches) for r in results}
+        for results in pool.map(one, batches):
+            known.update({r.id: r for r in results})
+            if memo is not None:  # kept batch by batch, so a later failure loses nothing
+                memo.put_many({keys[r.id]: r.model_dump(exclude={"id"}) for r in results})
+    return known
 
 
-def _place(provider, claim, comments: list[Comment]) -> dict[str, Placed]:
+def _digest(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+
+
+
+def _place(provider, claim, comments: list[Comment], memo=None) -> dict[str, Placed]:
     """Give each relevant comment exactly one target (PLAN.md 4.2): its parent if that is
     in the graph and they are related, otherwise the claim, otherwise none."""
     by_id = {c.id: c for c in comments}
     # In thread order, so a batch tends to share its ancestors.
-    results = _classify(provider, claim, by_id, list(by_id))
+    results = _classify(provider, claim, by_id, list(by_id), memo)
     placed: dict[str, Placed] = {}
     for i in sorted(by_id, key=lambda i: len(_ancestors(by_id, by_id[i]))):  # parents first
         parent, result = by_id[i].parentId, results[i]
@@ -231,13 +251,14 @@ def _merge(placed: dict[str, Placed], arguments: list[Argument]) -> dict[str, li
     return merged
 
 
-def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None = None) -> Graph:
+def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None = None,
+            memo=None) -> Graph:
     # The model sees the comments numbered from 1: long site ids are easily miscopied.
     real = {str(n): c.id for n, c in enumerate(thread.comments, 1)}
     number = {c.id: str(n) for n, c in enumerate(thread.comments, 1)}
     comments = [c.model_copy(update={"id": number[c.id], "parentId": number.get(c.parentId)})
                 for c in _subtree(thread, root_id)]
-    placed = _place(provider, claim, comments)
+    placed = _place(provider, claim, comments, memo)
     arguments = _arguments(provider, claim, comments, placed)
     merged = _merge(placed, arguments)
     absorbed = {m: kept for kept, members in merged.items() for m in members if m != kept}

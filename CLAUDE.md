@@ -46,6 +46,8 @@ argument to one target; PLAN.md 4.3 merged only near-duplicates).
 - The solver in `extension/solver/` is the only solver. No network call to re-solve.
 - The LLM key stays in the server's environment, never in the extension. The server
   binds to 127.0.0.1 and accepts only the extension's origin.
+- `server/store.py` caches on disk and, with `server/firebase-key.json` (never committed), in
+  Firestore. Only the server talks to it. Never send the user's own arguments or edits there.
 - An adapter has `matches`, `getThread` and `selector` (a comment's element on the page, for
   "Show on page").
 - No site names in the solver, extraction or UI. A new site is one adapter plus its

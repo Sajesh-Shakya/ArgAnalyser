@@ -41,6 +41,7 @@ main > details { border-top: 1px solid var(--rule); padding-top: 4px; margin-top
 .changed { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 .welcome { padding: 24px 0; }
+.welcome h3 { font-size: 13px; color: var(--muted); margin: 32px 0 4px; }
 .elsewhere { background: var(--marker); color: var(--on-marker); border-radius: 7px; padding: 6px 12px 12px; margin-bottom: 16px; }
 .elsewhere .primary { background: var(--on-marker); color: #fff; border-color: var(--on-marker); }
 

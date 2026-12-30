@@ -16,6 +16,7 @@ from extract import prompts
 from extract.llm import LLMUnavailable, Provider, default_provider
 from extract.pipeline import ExtractionError, extract, propose_claim
 from extract.schemas import Graph, Thread
+from store import LocalStore, Store, default_store
 
 HERE = Path(__file__).parent
 _ID = json.loads((HERE.parent / "extension/extension-id.json").read_text())["id"]
@@ -51,8 +52,20 @@ class AnalyzeRequest(ClaimRequest):
     claim: str = Field(min_length=1, max_length=2000)
 
 
+def claim_basis(request: ClaimRequest) -> dict:
+    """What a proposed claim is remembered by. New replies do not ask for a new one, which would
+    throw away every judgement made against the old, until the thread has about doubled."""
+    thread = request.thread
+    if not thread.url:
+        return request.model_dump()
+    root = next((c.text for c in thread.comments if c.id == request.rootId), None)
+    return {"url": thread.url, "title": thread.title, "body": thread.body, "rootId": request.rootId,
+            "root": root, "size": len(thread.comments).bit_length()}
+
+
 def create_app(provider: Provider, cache_dir: Path,
-               firefox_uuid_file: Path = FIREFOX_UUID_FILE) -> FastAPI:
+               firefox_uuid_file: Path = FIREFOX_UUID_FILE, store: Store | None = None) -> FastAPI:
+    store = store or Store(LocalStore(cache_dir))
     app = FastAPI()
 
     @app.middleware("http")
@@ -68,17 +81,17 @@ def create_app(provider: Provider, cache_dir: Path,
     # Stops a web page from reaching the server through a DNS name that points at 127.0.0.1.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
-    def cached(kind: str, request: BaseModel, make):
-        key = json.dumps([kind, provider.name, getattr(provider, "effort", None), prompts.VERSION, request.model_dump()], sort_keys=True)
-        path = cache_dir / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
-        if path.exists():
-            return json.loads(path.read_text())
+    def cached(kind: str, basis: dict, make):
+        key = hashlib.sha256(json.dumps(
+            [kind, provider.name, getattr(provider, "effort", None), prompts.VERSION, basis],
+            sort_keys=True).encode()).hexdigest()
+        if found := store.get_many([key]):
+            return found[key]
         try:
             value = make()
         except (ExtractionError, LLMUnavailable) as error:
             raise HTTPException(502, str(error)) from error
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value))
+        store.put_many({key: value})
         return value
 
     @app.get("/health")
@@ -87,17 +100,18 @@ def create_app(provider: Provider, cache_dir: Path,
 
     @app.post("/claim")
     def claim(request: ClaimRequest):
-        return cached("claim", request, lambda: {
+        return cached("claim", claim_basis(request), lambda: {
             "claim": propose_claim(request.thread, provider, request.rootId)})
 
     @app.post("/analyze", response_model=Graph, response_model_exclude_none=True)
     def analyze(request: AnalyzeRequest):
-        return cached("analyze", request, lambda: extract(
-            request.thread, request.claim, provider, request.rootId
+        return cached("analyze", request.model_dump(), lambda: extract(
+            request.thread, request.claim, provider, request.rootId, memo=store
         ).model_dump(by_alias=True, exclude_none=True))
 
     return app
 
 
 if __name__ == "__main__":
-    uvicorn.run(create_app(default_provider(), HERE / ".cache"), host="127.0.0.1", port=PORT)
+    uvicorn.run(create_app(default_provider(), HERE / ".cache", store=default_store(HERE / ".cache")),
+                host="127.0.0.1", port=PORT)

@@ -6,7 +6,7 @@ import { analyzeThread, proposeClaim } from "./api";
 import { NO_EDITS, type Edits } from "./edits";
 import { activePage } from "./page";
 import { Results } from "./Results";
-import { load, pageKey, save } from "./saved";
+import { load, pageKey, recent, save, type Recent } from "./saved";
 
 type Draft = { thread: Thread; rootId: string | null; claim: string };
 type Shown = { thread: Thread; graph: Graph; run: number; whole: boolean };
@@ -26,6 +26,12 @@ export function App() {
 
   // The user's changes, kept here so they outlast Results being taken down and put back.
   const edits = useRef<Edits>(NO_EDITS);
+
+  const [past, setPast] = useState<Recent[]>([]);
+  const home = !shown && !draft && !job;
+  useEffect(() => {
+    if (home) recent().then(setPast).catch(() => {});
+  }, [home]);
 
   const dropEarly = () => {
     early.current?.control.abort();
@@ -151,6 +157,21 @@ export function App() {
           <p>Open a Hacker News discussion, then press Analyze. You'll get the claim people are arguing
             about, who backs it, who disputes it, and what survives the replies.</p>
           <button className="primary" onClick={start}>Analyze</button>
+          {past.length > 0 && (
+            <>
+              <h3>Your recent threads</h3>
+              <ul className="sources">
+                {past.map((p) => (
+                  <li key={p.url}>
+                    <button onClick={() => { setError(""); openSaved(p.url); }}>
+                      <strong>{p.title}</strong>
+                      <span>{ago(p.at)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       )}
 
@@ -162,6 +183,10 @@ export function App() {
           onSubmit={(claim) => analyze(draft, claim)}
           onBack={shown ? () => { dropEarly(); setDraft(null); } : undefined}
         />
+      )}
+
+      {shown && !draft && !job && (
+        <button className="link" onClick={() => setShown(null)}>All threads</button>
       )}
 
       {shown && !draft && !job && (
@@ -181,6 +206,15 @@ export function App() {
       )}
     </main>
   );
+}
+
+const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+function ago(at: number): string {
+  const minutes = Math.round((at - Date.now()) / 60000);
+  if (minutes > -60) return relative.format(minutes, "minute");
+  if (minutes > -1440) return relative.format(Math.round(minutes / 60), "hour");
+  return relative.format(Math.round(minutes / 1440), "day");
 }
 
 function Progress({ job, onCancel }: { job: Job; onCancel: () => void }) {

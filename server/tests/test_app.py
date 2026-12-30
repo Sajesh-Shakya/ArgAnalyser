@@ -70,3 +70,30 @@ def test_failures_are_reported_not_swallowed(tmp_path):
 def test_claim_endpoint(tmp_path):
     reply = client(tmp_path, FakeProvider()).post("/claim", json={"thread": THREAD})
     assert reply.json() == {"claim": "Proposed claim."}
+
+
+def thread_of(*ids):
+    return THREAD | {"url": "https://example.test/item?id=1",
+                     "comments": [{"id": i, "parentId": None, "author": "x", "text": f"says {i}"} for i in ids]}
+
+
+def judged(provider):
+    return [c["comment"] for data in provider.payloads("Classifications") for c in data["comments"]]
+
+
+def test_a_thread_that_has_grown_only_has_its_new_comments_judged(tmp_path):
+    provider = FakeProvider(parent={"1": "support"})
+    web = client(tmp_path, provider)
+    web.post("/analyze", json=BODY | {"thread": thread_of("a", "b")})
+    web.post("/analyze", json=BODY | {"thread": thread_of("a", "b", "c")})
+    assert sorted(judged(provider)) == ["says a", "says b", "says c"]
+
+
+def test_a_few_new_replies_keep_the_claim_and_many_ask_again(tmp_path):
+    provider = FakeProvider()
+    web = client(tmp_path, provider)
+    web.post("/claim", json={"thread": thread_of(*"abcd")})
+    web.post("/claim", json={"thread": thread_of(*"abcde")})
+    assert len(provider.calls) == 1
+    web.post("/claim", json={"thread": thread_of(*"abcdefgh")})
+    assert len(provider.calls) == 2
