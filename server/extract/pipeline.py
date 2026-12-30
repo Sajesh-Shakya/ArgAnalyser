@@ -1,5 +1,6 @@
 """Thread -> Graph (PLAN.md 4.2 and 4.3). Knows nothing about particular sites."""
 
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, NamedTuple
 
@@ -7,13 +8,19 @@ from pydantic import BaseModel
 
 from . import prompts
 from .llm import LLMReplyError, Provider
-from .schemas import Comment, Dropped, Edge, Graph, Node, Thread
+from .schemas import Argument, Comment, Dropped, Edge, Graph, Node, Thread
 
 # Small batches run side by side: the wait is the longest reply, not the sum.
 BATCH = 5
 WORKERS = 24
 # Characters kept of each comment above the parent. The parent is given in full.
 CONTEXT = 300
+# Characters of each comment shown when grouping; its rationale carries the gist.
+EXCERPT = 200
+MOST_ARGUMENTS = 8
+MATCH_BATCH = 12  # comments matched to arguments in one call
+log = logging.getLogger(__name__)
+
 CLAIM_ID = "claim"
 
 
@@ -41,8 +48,17 @@ class Placed(NamedTuple):
     rationale: str
 
 
-class DuplicateGroups(BaseModel):
-    groups: list[list[str]]
+class Titles(BaseModel):
+    arguments: list[str]
+
+
+class Made(BaseModel):
+    id: str
+    argument: int  # 1-based position in the titles; 0 for none
+
+
+class Assignments(BaseModel):
+    results: list[Made]
 
 
 class Claim(BaseModel):
@@ -139,29 +155,79 @@ def _place(provider, claim, comments: list[Comment]) -> dict[str, Placed]:
     return placed
 
 
-def _duplicates(provider, claim, comments, placed: dict[str, Placed]) -> dict[str, list[str]]:
-    """Near-duplicates under one target with one polarity: {kept id: all member ids}."""
-    siblings: dict[tuple[str, str], list[str]] = {}
-    for c in comments:
-        if c.id in placed:
-            siblings.setdefault(placed[c.id][:2], []).append(c.id)
-    offered = [ids for ids in siblings.values() if len(ids) > 1]
-    if not offered:
-        return {}
+def _sides(placed: dict[str, Placed]) -> dict[str, str]:
+    """Whether each comment ends up helping the claim: disputing a critic helps it."""
+    def side(i):
+        target, polarity, _ = placed[i]
+        helps = target == CLAIM_ID or side(target) == "for"
+        return "for" if helps == (polarity == "support") else "against"
+    return {i: side(i) for i in placed}
 
-    text = {c.id: c.text for c in comments}
-    payload = {"claim": claim, "groups": [[{"id": i, "text": text[i]} for i in g] for g in offered]}
-    reply = _ask(provider, prompts.DUPLICATES, payload, DuplicateGroups)
-    position = {c.id: n for n, c in enumerate(comments)}
-    # Only true siblings are ever merged, each once: a set that spans targets or sides is
-    # split, unknown ids are ignored, and an id already merged is not merged again.
-    merged, used = {}, set()
-    for group in reply.groups:
-        for side in offered:
-            members = sorted((set(group) & set(side)) - used, key=position.get)
-            if len(members) > 1:
-                merged[members[0]] = members
-                used.update(members)
+
+def _arguments(provider, claim, comments, placed: dict[str, Placed]) -> list[Argument]:
+    """The general arguments being made, each with its comments. For each side, one call names
+    them and small parallel batches match comments to them: asked for both at once, asi1
+    often stopped partway through the list."""
+    sides = _sides(placed)
+
+    def one(side: str) -> list[Argument]:
+        mine = [c for c in comments if sides.get(c.id) == side]
+        if len(mine) < 2:
+            return []
+        reply = _ask(provider, prompts.ARGUMENTS, {
+            "claim": claim, "side": "helps the claim" if side == "for" else "hurts the claim",
+            "comments": [{"point": placed[c.id].rationale, "text": c.text[:EXCERPT]} for c in mine],
+        }, Titles, lambda r: None if any(t.strip() for t in r.arguments) else "no arguments named")
+        titles = [t.strip()[:200] for t in reply.arguments if t.strip()][:MOST_ARGUMENTS]
+
+        def match(batch: list[Comment]) -> list[Made]:
+            wanted = sorted(c.id for c in batch)
+
+            def problem(reply):
+                got = sorted(m.id for m in reply.results)
+                return None if got == wanted else f"expected one result for each of {len(wanted)} ids, got {len(got)}"
+
+            return _ask(provider, prompts.MAKES, {
+                "arguments": [{"number": n, "argument": t} for n, t in enumerate(titles, 1)],
+                "comments": [{"id": c.id, "point": placed[c.id].rationale} for c in batch],
+            }, Assignments, problem).results
+
+        batches = [mine[i:i + MATCH_BATCH] for i in range(0, len(mine), MATCH_BATCH)]
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            made = {m.id: m.argument for results in pool.map(match, batches) for m in results}
+        found = [Argument(title=t, side=side, members=[c.id for c in mine if made[c.id] == n])
+                 for n, t in enumerate(titles, 1)]
+        return [a for a in found if a.members]
+
+    def grouped(side: str) -> list[Argument]:
+        try:
+            return one(side)
+        except ExtractionError as error:  # the analysis stands without it: comments stay separate
+            log.warning("could not group the comments %s the claim: %s", side, error)
+            return []
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return [argument for found in pool.map(grouped, ("for", "against")) for argument in found]
+
+
+def _merge(placed: dict[str, Placed], arguments: list[Argument]) -> dict[str, list[str]]:
+    """Comments making one argument to one target count once: {kept id: all member ids}.
+    Replies to any of them then answer the merged node, so rebuttals that agree merge in turn.
+    Everything merged shares a target, so the graph stays a tree."""
+    argument = {i: n for n, a in enumerate(arguments) for i in a.members}
+
+    def depth(i):
+        return 0 if placed[i].target == CLAIM_ID else 1 + depth(placed[i].target)
+
+    merged, kept_as, first = {}, {}, {}
+    for i in sorted(placed, key=depth):  # targets before the replies to them
+        if i not in argument:
+            continue
+        target, polarity, _ = placed[i]
+        kept = first.setdefault((argument[i], kept_as.get(target, target), polarity), i)
+        kept_as[i] = kept
+        if kept != i:
+            merged.setdefault(kept, [kept]).append(i)
     return merged
 
 
@@ -172,7 +238,8 @@ def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None 
     comments = [c.model_copy(update={"id": number[c.id], "parentId": number.get(c.parentId)})
                 for c in _subtree(thread, root_id)]
     placed = _place(provider, claim, comments)
-    merged = _duplicates(provider, claim, comments, placed)
+    arguments = _arguments(provider, claim, comments, placed)
+    merged = _merge(placed, arguments)
     absorbed = {m: kept for kept, members in merged.items() for m in members if m != kept}
 
     nodes = [Node(id=CLAIM_ID, kind="claim", text=claim, tau=0.5)]
@@ -187,7 +254,10 @@ def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None 
             nodes.append(Node(id=real[c.id], kind="comment", text=c.text, tau=0.5, members=members))
             edges.append(Edge(from_=real[c.id], to=real.get(target, target),
                               polarity=polarity, w=1.0, rationale=rationale))
-    return Graph(claimId=CLAIM_ID, nodes=nodes, edges=edges, dropped=dropped)
+    for argument in arguments:
+        argument.members = [real[m] for m in argument.members]
+    return Graph(claimId=CLAIM_ID, nodes=nodes, edges=edges, dropped=dropped,
+                 arguments=arguments or None)
 
 
 def propose_claim(thread: Thread, provider: Provider, root_id: str | None = None) -> str:

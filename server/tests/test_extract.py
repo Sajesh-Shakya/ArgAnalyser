@@ -63,7 +63,7 @@ def test_all_off_topic_leaves_only_the_claim():
         (ROOT / "eval/fixtures/offtopic_graph.json").read_text())
 
 
-def test_near_duplicates_under_one_target_are_merged():
+def test_comments_making_one_argument_to_one_target_are_merged():
     provider = FakeProvider(parent={"a": "support", "b": "support", "c": "attack"},
                             duplicates=[["a", "b"]])
     graph = extract(thread(("a", None, "cheap"), ("b", None, "low cost"), ("c", "b", "no")),
@@ -97,6 +97,32 @@ def test_a_comment_in_two_duplicate_sets_is_merged_once():
                             duplicates=[["a", "b"], ["b", "c", "d"]])
     graph = extract(thread(*((i, None, i) for i in "abcd")), "It is so.", provider)
     assert {n.id: n.members for n in graph.nodes if n.members} == {"a": ["a", "b"], "c": ["c", "d"]}
+
+
+def test_one_argument_made_in_different_places_is_named_once_but_stays_a_tree():
+    # c disputes b, a critic of the claim, so it argues the same side as a.
+    provider = FakeProvider(parent={"a": "support", "b": "attack", "c": "attack"},
+                            duplicates=[["a", "c"]])
+    graph = extract(thread(("a", None, "x"), ("b", None, "y"), ("c", "b", "x too")), "It is so.", provider)
+    assert [(a.title, a.side, a.members) for a in graph.arguments] == [("Point 1", "for", ["a", "c"])]
+    assert edges(graph) == {("a", "claim", "support"), ("b", "claim", "attack"), ("c", "b", "attack")}
+
+
+def test_rebuttals_that_agree_merge_when_what_they_answer_merges():
+    provider = FakeProvider(parent={"a": "support", "b": "support", "c": "attack", "d": "attack"},
+                            duplicates=[["a", "b"], ["c", "d"]])
+    t = thread(("a", None, "x"), ("b", None, "x too"), ("c", "a", "no"), ("d", "b", "no, as c says"))
+    graph = extract(t, "It is so.", provider)
+    assert edges(graph) == {("a", "claim", "support"), ("c", "a", "attack")}
+    assert {n.id: n.members for n in graph.nodes if n.members} == {"a": ["a", "b"], "c": ["c", "d"]}
+
+
+def test_comments_stay_separate_when_grouping_fails():
+    provider = FakeProvider(parent=dict.fromkeys("abc", "support"), duplicates=[["a", "b"]])
+    provider.silent = True
+    graph = extract(thread(*((i, None, i) for i in "abc")), "It is so.", provider)
+    assert graph.arguments is None
+    assert [n.id for n in graph.nodes] == ["claim", "a", "b", "c"]
 
 
 def test_analysing_from_a_comment_takes_only_its_replies():

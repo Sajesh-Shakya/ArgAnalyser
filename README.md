@@ -1,8 +1,8 @@
 # Discussion-thread argument analyzer
 
 A Chrome side panel that shows how the debate in a Hacker News thread stands: a
-verdict on one claim, a graph of which comments support or attack what, and
-controls to contest it. It describes the debate, not whether the claim is true.
+verdict on one claim, a map of the general arguments on each side with the comments
+behind them, and controls to contest it. It describes the debate, not whether the claim is true.
 
 ## Run it
 
@@ -33,8 +33,8 @@ Settings go in `server/.env`, which git ignores. `ANALYZER_MODEL=asi1` with
 `ASI_ONE_API_KEY=...` uses Fetch.ai; without them the server uses `claude-opus-5-6`.
 `ANALYZER_EFFORT` (`low`, `medium`, `high`) trades speed for accuracy. Agreement with
 the model-made labels in `eval/labels/model`, 163 comments: Opus 85% (with an earlier
-prompt), `asi1` medium 74%,
-`asi1` low (the default for Fetch.ai) 69-72%, `asi1-mini` 58%.
+prompt), `asi1` medium 74%, `asi1` low (the default for Fetch.ai) 65-72% from run to
+run, `asi1-mini` 58%.
 Replies are cached in `server/.cache`, so re-analyzing a thread costs nothing.
 
 On macOS you can double-click `start-server.command` to start the server, or run
@@ -57,9 +57,9 @@ when the extension changes. It asks once for an API key from
 | Milestone | State |
 |---|---|
 | M1 solver | Done |
-| M2 extraction | Done. Real `claude-opus-5-6` replies are recorded for the three saved threads |
+| M2 extraction | Done. Real `asi1` replies are recorded for the three saved threads |
 | M3 Hacker News extension | Done. Checked on three live threads with `claude-opus-5-6` |
-| M4 graph and contesting | Done |
+| M4 graph and contesting | Done. The graph is drawn as a map of general arguments |
 | M5 check against people | Blank sheets in `eval/labels/`; needs hand labels |
 | M6 onwards | Not started |
 

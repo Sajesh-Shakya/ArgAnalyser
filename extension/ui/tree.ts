@@ -42,24 +42,3 @@ export function tally(graph: Graph): { for: number; against: number } {
   }
   return count;
 }
-
-/** Positions for a radial tree: the claim in the middle, each branch in its own slice. */
-export function radial(graph: Graph): Map<string, { x: number; y: number }> {
-  const replies = new Map<string, string[]>();
-  for (const { from, to } of graph.edges) replies.set(to, [...(replies.get(to) ?? []), from]);
-  const leaves = (id: string): number =>
-    replies.get(id)?.reduce((n, child) => n + leaves(child), 0) ?? 1;
-  const at = new Map<string, { x: number; y: number }>();
-  const place = (id: string, depth: number, from: number, to: number) => {
-    const angle = (from + to) / 2;
-    at.set(id, { x: depth * 90 * Math.cos(angle), y: depth * 90 * Math.sin(angle) });
-    const each = (to - from) / leaves(id);
-    for (const child of replies.get(id) ?? []) {
-      const end = from + each * leaves(child);
-      place(child, depth + 1, from, end);
-      from = end;
-    }
-  };
-  place(graph.claimId, 0, -Math.PI / 2, 1.5 * Math.PI);
-  return at;
-}

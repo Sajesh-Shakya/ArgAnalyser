@@ -33,11 +33,13 @@ Defined in `extension/types.ts`; the server mirrors them.
     Thread  { source, url?, title, comments: Comment[], truncated }
     Node    { id, kind: claim|comment|user, text, tau, enabled, members? }
     Edge    { from, to, polarity: support|attack, w, rationale }
-    Graph   { claimId, nodes, edges, dropped: {id, reason}[] }
+    Graph   { claimId, nodes, edges, dropped: {id, reason}[], arguments? }
+    Argument { title, side: for|against, members }
 
-Always look comments up by `id`, never by list position. `members` (ids of merged
-near-duplicates, PLAN.md 4.3) and `Thread.body` (root post text) are additions to
-the plan's shapes.
+Always look comments up by `id`, never by list position. Additions to the plan's
+shapes: `Thread.body` (root post text), `arguments` (general arguments, each with the
+comments making it) and `members` (ids merged into one node because they make one
+argument to one target; PLAN.md 4.3 merged only near-duplicates).
 
 ## Rules
 

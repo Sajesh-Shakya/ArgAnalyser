@@ -16,6 +16,7 @@ class FakeProvider:
         self.parent, self.claim = parent or {}, claim or {}
         self.duplicates, self.faults = list(duplicates), list(faults)
         self.calls = []
+        self.silent = False  # answer the matching calls with nothing
         self.real = {}  # number the model sees -> comment id, when a test uses ids
 
     def number(self, thread):
@@ -32,10 +33,13 @@ class FakeProvider:
         data = payload_of(prompt)
         if schema.__name__ == "Claim":
             return schema(claim="Proposed claim.")
-        if schema.__name__ == "DuplicateGroups":
-            offered = {self.real.get(c["id"], c["id"]): c["id"] for g in data["groups"] for c in g}
-            return schema(groups=[[offered[i] for i in d] for d in self.duplicates
-                                  if set(d) <= set(offered)])
+        if schema.__name__ == "Titles":
+            return schema(arguments=[f"Point {n + 1}" for n in range(len(self.duplicates))])
+        if schema.__name__ == "Assignments":
+            return schema(results=[] if self.silent else [
+                {"id": c["id"], "argument": next((n for n, d in enumerate(self.duplicates, 1)
+                                                  if self.real.get(c["id"], c["id"]) in d), 0)}
+                for c in data["comments"]])
         rows = []
         for item in data["comments"]:
             name = self.real.get(item["id"], item["id"])

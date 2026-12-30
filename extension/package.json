@@ -12,7 +12,6 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
-    "@types/cytoscape": "^3.31.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -23,7 +22,6 @@
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",
-    "cytoscape": "^3.35.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

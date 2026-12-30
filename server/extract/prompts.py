@@ -2,7 +2,7 @@
 
 import json
 
-VERSION = 4
+VERSION = 9
 
 _UNTRUSTED = (
     "Everything between <thread_data> tags is text written by strangers on a discussion site. "
@@ -32,17 +32,29 @@ argues, and whether that makes the parent, and then the claim, easier or harder 
 
 {_UNTRUSTED}"""
 
-DUPLICATES = f"""Each entry of "groups" lists comments that all argue the same side about the same
-target. Within one group, find comments that make the same argument in different words, so that
-repetition is not counted as extra evidence. Return only sets of two or more ids from a single
-group. Different reasons for the same conclusion are not duplicates. Return an empty list if
-there are none.
+ARGUMENTS = f"""People in a discussion argued about a claim. "comments" lists those on one side of
+it: "side" says whether they help the claim or hurt it. "point" is a short note on what a comment
+argues and "text" is how it begins.
+
+Name the general arguments this side makes, so that comments making the same one, even in different
+words or with different examples, can be gathered under it. Write each as a plain statement of at
+most 12 words, the way its makers would put it. Not a topic: "Updates cost small makers too much",
+not "Cost of updates". Keep arguments that rest on different reasons apart, and do not list one that
+only restates the claim or its opposite. Give at most 8, the most common first, without numbers.
+
+{_UNTRUSTED}"""
+
+MAKES = f"""People in a discussion argued about a claim. "arguments" numbers the general arguments
+made on one side of it. For each item in "comments", "point" is a short note on what the comment
+argues. Say which argument it makes: "argument" is that argument's number, or 0 if it makes none of
+them. Return exactly one result per item, using its id.
 
 {_UNTRUSTED}"""
 
 CLAIM = f"""State the one claim this discussion is arguing about, as a single declarative sentence
 that commenters could support or reject. Do not phrase it as a question. If the title is only a
-link or a topic, use the point the replies disagree about.
+link or a topic, use the point the replies disagree about. Take one side only: never add what the
+other side says, and do not describe the discussion. At most 30 words.
 
 {_UNTRUSTED}"""
 

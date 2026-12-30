@@ -1,104 +1,104 @@
 {
- "0f7bc75b996959cc1e45b5f448b99b8f52a0425f6cfdcef18ec96c7e9b232385": {
-  "claim": "Meta is behind a $2 billion lobbying effort to push age verification technology."
+ "5f89cb7bf1f69d4b34b439b949b68d88db720e605dc6530b4307fdc29bf2ade2": {
+  "claim": "Meta is lobbying for age verification laws primarily to benefit itself through its own age verification technology."
  },
- "131320302bf8d598f77dda44e98130b15a43a1ca9b2f9754c838f7c0f1633022": {
-  "results": [
-   {
-    "id": "1",
-    "rationale": "Points to an earlier discussion thread; no argument about Meta or the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "2",
-    "rationale": "Thanks and apology about thread merging; purely administrative, no argumentative content.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "3",
-    "rationale": "Questions whether an apology was needed; conversational pleasantries, argues nothing.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "4",
-    "rationale": "Explains the merging pushed the story off the frontpage, answering why the apology; no bearing on claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "5",
-    "rationale": "Dismissive friendly reply ('no worries'); closes the exchange without any argument.",
-    "to_parent": "none",
-    "to_claim": "none"
-   }
-  ]
- },
- "f861278c7ac5a59d6f4817863d98d3a8133d7f25075706f426b406e5b17b1bac": {
-  "results": [
-   {
-    "id": "6",
-    "rationale": "Merely flags a duplicate discussion with a link; argues nothing about the parent or the Meta lobbying claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "7",
-    "rationale": "A joke about the irony of a dupe notice being itself a dupe; no argument, so neither parent nor claim is affected.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "8",
-    "rationale": "Side remark speculating about the dupe-posting account's behavior; a topic tangent arguing nothing about the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "9",
-    "rationale": "Speculates about whether a human or bot posts the dupes, concluding it does no harm; anecdotal musing that argues nothing relevant.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "10",
-    "rationale": "Rejects the poster's surprise, blaming repeat submissions; disputes the parent's framing while defending dupe notices, but never touches the Meta lobbying claim.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   }
-  ]
- },
- "b9596e59c184270a1cc6594d1412cb5d0bec135442b8dd32d0f9774c787a0bfd": {
+ "dc78670e0447bb0469df3368f622948e87286ea3e52bbba97002abb5985b9e42": {
   "results": [
    {
     "id": "11",
-    "rationale": "Apologizes for doubting the dupe-commenter but argues dupes on different days aren't always bad, mildly pushing back on the parent's criticism; irrelevant to the claim.",
-    "to_parent": "attack",
+    "rationale": "Apologizes and appreciates dupe-flagging; meta-discussion about posting etiquette, no argument about parent or claim.",
+    "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "12",
-    "rationale": "Justifies the dupe flag as proper, countering the parent's irony jab; says nothing about Meta or lobbying.",
-    "to_parent": "attack",
+    "rationale": "Explains it flagged the dupe properly; housekeeping remark, argues nothing against parent or the claim.",
+    "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "13",
-    "rationale": "A question asking who is behind the effort; questions argue nothing, so neither target is supported or attacked.",
+    "rationale": "Asks who is behind the lobbying; a question arguing nothing about the claim.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "14",
-    "rationale": "Answers that Meta is behind Meta's own $2B lobbying, restating the claim as fact (while calling the headline crazy), which supports accepting it.",
-    "to_parent": "none",
+    "rationale": "Answers that Meta is behind the lobbying, confirming the claim's subject; supports both the question and the claim.",
+    "to_parent": "support",
     "to_claim": "support"
    },
    {
     "id": "15",
-    "rationale": "Disputes the article's zero-knowledge-proof explanation as incoherent; challenges the article's technical accuracy but doesn't address the Meta lobbying claim itself.",
+    "rationale": "Skepticism that zero-knowledge age proofs reveal nothing; attacks the quoted EU approach, not the claim about Meta's motives.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "fc3d8e5a8e7c5490126c12f8d5975320b36f1a23b3c127ee1b707112366248ba": {
+  "results": [
+   {
+    "id": "1",
+    "rationale": "Points to an earlier discussion of the same story; procedural meta-comment, no argument about parent or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "2",
+    "rationale": "Thanks and apology about thread merging; pure housekeeping, no argument.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "3",
+    "rationale": "Debates whether an apology was needed; social nicety exchange, no argument.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "4",
+    "rationale": "Explains why an apology made sense: merging pushed the story off the frontpage; justifies the parent's earlier concern.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "5",
+    "rationale": "Casual acceptance of the explanation; no argument offered.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "1db6accfcb02a8737e18718854998db89d289ad2890360739c7f0431b55084f5": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Flags the story as a duplicate of an earlier discussion; argues nothing about the claim or any parent.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "7",
+    "rationale": "Jokes that posting a dupe flag is itself a duplicate; side banter affecting neither parent nor claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "8",
+    "rationale": "Remarks the dupe-flagging account posts little else; off-topic observation about poster behavior, arguing nothing.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "9",
+    "rationale": "Speculates the flagging account is harmless karma farming; meta-discussion about the poster, not the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "10",
+    "rationale": "Criticizes the OP and repeat discussions, defending the dupe flagger; meta-site talk, bears on neither parent nor claim.",
     "to_parent": "none",
     "to_claim": "none"
    }

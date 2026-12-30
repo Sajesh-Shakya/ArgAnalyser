@@ -95,15 +95,17 @@ class FetchProvider:
                 if not key:
                     raise LLMUnavailable("No Fetch.ai key. Put ASI_ONE_API_KEY=... in server/.env, "
                                          "then restart the server.")
+                # Now and then a reply runs on for a minute; at low effort a normal one takes under
+                # ten seconds, so it is cut off and asked for again (the client retries twice).
                 self._client = openai.OpenAI(api_key=key, base_url="https://api.asi1.ai/v1",
-                                             timeout=120)
+                                             timeout=20 if self.effort == "low" else 120)
             return self._client
 
     def complete(self, system: str, prompt: str, schema: type[T]) -> T:
         try:
             response = self.client().chat.completions.parse(
                 model=self.name,
-                max_tokens=16000,
+                max_tokens=4000 if self.effort == "low" else 16000,
                 reasoning_effort=self.effort,
                 messages=[{"role": "system", "content": system},
                           {"role": "user", "content": prompt}],

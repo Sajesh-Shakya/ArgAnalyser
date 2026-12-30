@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { Edge, Node } from "../types";
+import type { Comment, Edge, Node } from "../types";
 
 export type Row = {
   node: Node;
@@ -10,6 +10,9 @@ export type Row = {
   author: string;
   target: string;
   fromThread: boolean;
+  /** The general argument it makes, if it was grouped, and who else made it here. */
+  point?: string;
+  others: Comment[];
 };
 
 export type CardActions = {
@@ -32,12 +35,11 @@ export function ArgumentCard(props: {
   actions: CardActions;
   children?: ReactNode;
 }) {
-  const { node, edge, strength, removalImpact, grae, author, target, fromThread } = props.row;
+  const { node, edge, strength, removalImpact, grae, author, target, fromThread, point, others } = props.row;
   const { actions } = props;
   const [open, setOpen] = useState(false);
   const [replying, setReplying] = useState(false);
   const card = useRef<HTMLElement>(null);
-  const others = (node.members?.length ?? 1) - 1;
   const long = node.text.length > LONG || node.text.split("\n").length > 4;
 
   useEffect(() => {
@@ -53,16 +55,27 @@ export function ArgumentCard(props: {
           <strong>{author}</strong>{" "}
           <span className="does">{edge.polarity === "support" ? "backs" : "disputes"}</span> {target}
         </p>
+        {point && <p className="point">{point}</p>}
         <p className={`text${long && !open ? " short" : ""}`}>{node.text}</p>
         {long && (
           <button className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? "Show less" : "Show all"}
           </button>
         )}
-        {(standing(strength) || others > 0) && (
-          <p className="muted">
-            {[standing(strength), others > 0 && `${others} more made the same point`].filter(Boolean).join(". ")}
-          </p>
+        {standing(strength) && <p className="muted">{standing(strength)}</p>}
+        {others.length > 0 && (
+          <details>
+            <summary>{others.length} more made the same argument</summary>
+            <ul className="sources">
+              {others.map((c) => (
+                <li key={c.id}>
+                  <button onClick={() => actions.show(c.id)} title="Show on page">
+                    <strong>{c.author}</strong><span>{c.text}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         <div className="actions">
           {fromThread && <button onClick={() => actions.show(node.id)}>Show on page</button>}

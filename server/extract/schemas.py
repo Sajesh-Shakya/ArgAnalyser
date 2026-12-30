@@ -47,8 +47,16 @@ class Dropped(BaseModel):
     reason: str
 
 
+class Argument(BaseModel):
+    """A general argument and the comments that make it. An addition to the plan's shapes."""
+    title: str
+    side: Literal["for", "against"]
+    members: list[str]
+
+
 class Graph(BaseModel):
     claimId: str
     nodes: list[Node]
     edges: list[Edge]
     dropped: list[Dropped]
+    arguments: list[Argument] | None = None

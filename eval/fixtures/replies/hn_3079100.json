@@ -1,324 +1,443 @@
 {
- "208917be5be3ec24bfd85251a344eb0eca04bb095cd42175dec0641132953ac7": {
-  "claim": "Jonathan Mak's Apple logo tribute to Steve Jobs is a poignant and fitting memorial to him."
+ "b87a050e2a2fcca65e583fd794110ad6e7f9bf41a5c6f80e22e547ecf1f05555": {
+  "claim": "Jonathan Mak's tribute logo is a fitting, tasteful design that embodies Steve Jobs' design ethic."
  },
- "834e97e4600c3f7d252f206516d565d9df649ea3072539c4a23cfdaef7aedbbb": {
-  "results": [
-   {
-    "id": "11",
-    "rationale": "One-word dismissal calling the tribute tacky; parent is null. This gives readers reason to doubt the tribute's fittingness.",
-    "to_parent": "none",
-    "to_claim": "attack"
-   },
-   {
-    "id": "12",
-    "rationale": "Calls it excellent and the best tribute, directly rebutting the 'tacky' judgment. Attacks the parent while supporting the claim.",
-    "to_parent": "attack",
-    "to_claim": "support"
-   },
-   {
-    "id": "13",
-    "rationale": "Praises the interpretation's intelligence and predicts it will endure as memorial imagery, like a famous poster. Supports the claim.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "14",
-    "rationale": "Simple expression that the tribute is lovely, an aesthetic endorsement. Parent is null. Supports the claim.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "15",
-    "rationale": "Offers wallpapers of the image; a helpful side contribution, not an argument. Parent is null, so no evaluative bearing on claim or parent.",
-    "to_parent": "none",
-    "to_claim": "none"
-   }
-  ]
- },
- "bfd298d893dfdc7cfe9ed9a440c1e979ce97e0fc1051b136913b2cb97ab863e8": {
-  "results": [
-   {
-    "id": "1",
-    "rationale": "Submission statement calling the image poignant and relevant; this endorses the tribute's merit, so it weakly supports the claim; no parent.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "2",
-    "rationale": "Praises the design as excellent and a fine tribute, directly reinforcing the parent's poignancy and the claim that it's a fitting memorial.",
-    "to_parent": "support",
-    "to_claim": "support"
-   },
-   {
-    "id": "3",
-    "rationale": "Simple praise and thanks for posting; applauds the logo, weakly supporting the parent and the claim's merit.",
-    "to_parent": "support",
-    "to_claim": "support"
-   },
-   {
-    "id": "4",
-    "rationale": "Personal thanks and mention of using it as wallpaper; expresses no reasons, so it argues nothing for parent or claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "5",
-    "rationale": "Question about the posting date; raises no argument, so it neither supports nor attacks the claim; no parent.",
-    "to_parent": "none",
-    "to_claim": "none"
-   }
-  ]
- },
- "22c7eebc6ffd1da98006eacfa633f3a3397730462eda8259fcbae9da9c261715": {
-  "results": [
-   {
-    "id": "26",
-    "rationale": "Suggests Apple should adopt the logo; a short endorsement with no reasoning. Neither the parent (none) nor the claim is argued for or against.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "27",
-    "rationale": "Author shares their own unrelated tribute link; a side topic about their own work, offering no reasons about the Mak design or the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "28",
-    "rationale": "Idle observation that it resembles the Dreamworks logo; a passing association, not an argument for or against the memorial's fittingness.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "29",
-    "rationale": "Points out resemblance to the POW/MIA 'You Are Not Forgotten' flag, a jarring association that undermines the design's fittingness; attacks the claim.",
-    "to_parent": "none",
-    "to_claim": "attack"
-   },
-   {
-    "id": "30",
-    "rationale": "Questions the claimed POW/MIA similarity as unfounded, rebutting the parent's attack; this defends the tribute and supports the claim.",
-    "to_parent": "attack",
-    "to_claim": "support"
-   }
-  ]
- },
- "a57b96d391c5cb868ecf0fc50291f635b257d3cebb45cc3245a3f66f653850ad": {
-  "results": [
-   {
-    "id": "16",
-    "rationale": "Praises the wallpaper's form factor but critiques uneven number spacing; mildly supports the claim by admiring the design, attacks nothing.",
-    "to_parent": "support",
-    "to_claim": "support"
-   },
-   {
-    "id": "17",
-    "rationale": "Thanks the parent and admits the kerning flaw; a polite acknowledgment that argues nothing about parent or claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "18",
-    "rationale": "Praises the design as subtle, striking, and minimalist like Steve's ethic; directly gives reason to accept the claim. No parent.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "19",
-    "rationale": "Calls it a cool tribute and reports personal use; supports the claim's assessment. No parent to bear on.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "20",
-    "rationale": "Notes news outlets using the logo and hopes the creator gets paid; a side topic about compensation, not the memorial's quality.",
-    "to_parent": "none",
-    "to_claim": "none"
-   }
-  ]
- },
- "3fd302723dd271a55faec90bf73e70527903be7762f928378482417abdbacead": {
+ "72fa50924c873dfac4404e819de38dbeab6803da59cb035bf255cf2ee3e42444": {
   "results": [
    {
     "id": "36",
-    "rationale": "Simple praise calling the tribute perfect; directly makes the claim easier to accept.",
+    "rationale": "Praises the logo as perfect; supports the claim directly and has no parent.",
     "to_parent": "none",
     "to_claim": "support"
    },
    {
     "id": "37",
-    "rationale": "Merely reports the design appeared in a German newspaper and was picked up by Reuters; notes attention, not quality.",
+    "rationale": "Reports media pickup, giving visibility but no evaluative reasons about design or claim.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "38",
-    "rationale": "Disputes the parent's identification, arguing the linked image is a different, crude 'iDeath' piece; doesn't judge Mak's tribute.",
+    "rationale": "Claims the Reuters image differs and is crude 'iDeath' piece; attacks parent's report, not the tribute logo or claim.",
     "to_parent": "attack",
     "to_claim": "none"
    },
    {
     "id": "39",
-    "rationale": "Counters the parent by suggesting multiple versions exist and linking an alternative source, undermining the parent's correction.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   },
-   {
-    "id": "40",
-    "rationale": "Enthusiastic endorsement calling it great and worth sharing; directly makes the claim easier to accept.",
-    "to_parent": "none",
-    "to_claim": "support"
-   }
-  ]
- },
- "d3b2eda7b32fc47691c01f54dc926664578a5d2d8c4fb867d3c11ffa66703e4f": {
-  "results": [
-   {
-    "id": "41",
-    "rationale": "Notes a newspaper cover closely resembled the design, suggesting it was copied, not argued. Doesn't bear on parent or on the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "42",
-    "rationale": "Shares a video using the design with thanks; enthusiasm but no reasons offered. Bears on neither parent nor the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "43",
-    "rationale": "Reports media usage of the logo and praise; notable but argues nothing about the design's merit. No bearing on parent or claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "44",
-    "rationale": "Shares the commenter's own tribute image; side contribution, no argument about the design or claim. Bears on neither target.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "45",
-    "rationale": "Congratulates the designer on an NYT appearance; a social remark, not an argument. Supports neither parent nor the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   }
-  ]
- },
- "ba742a51b1e0c21435802108301085fc2b37a02e00eadc86b06440ef61cce099": {
-  "results": [
-   {
-    "id": "6",
-    "rationale": "Explains the date by pointing to Jobs stepping down, not death. Answers the parent's question, supporting it; bears nothing on the tribute's fittingness.",
+    "rationale": "Clarifies there are multiple versions, supporting parent's correction; bears nothing on the claim.",
     "to_parent": "support",
     "to_claim": "none"
    },
    {
-    "id": "7",
-    "rationale": "Cites 'death' and 'RIP' tags contradicting the parent's observation. Undermines the parent; tags alone don't advance the tribute's fittingness.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   },
-   {
-    "id": "8",
-    "rationale": "Proposes tags were added afterwards, rejecting the parent's server-misconfiguration theory. Undermines the parent; doesn't address the claim.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   },
-   {
-    "id": "9",
-    "rationale": "Uses dates and title 'Thanks' to reject the misconfiguration theory. Undermines the parent; says nothing about the memorial's quality.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   },
-   {
-    "id": "10",
-    "rationale": "Declares the tribute appropriate, calling Jobs an inspiration and legend. No parent; directly gives reasons to accept the claim.",
+    "id": "40",
+    "rationale": "Calls it great and worth sharing; endorses the logo, supporting the claim.",
     "to_parent": "none",
     "to_claim": "support"
    }
   ]
  },
- "b6de1f29a39e793d3740face8c27f87fd9fdd250e96848fc9a38fc03ede6e461": {
+ "5d1078483524000e2d68b7d6c57c1cd793135704fb0e77c7ba689c7920820ed9": {
+  "results": [
+   {
+    "id": "16",
+    "rationale": "Praises the form factor but critiques kerning of the wallpaper numbers. Supports the parent's offering; unrelated to the claim itself.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "17",
+    "rationale": "Acknowledges the kerning critique and promises to fix it; a polite acknowledgment that argues nothing.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "18",
+    "rationale": "Describes the logo as subtle, striking, minimalistic, matching Jobs' design ethic, directly affirming the claim's fittingness and taste.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Calls it a cool tribute and reports personal use; expresses approval of the design, indirectly supporting the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "20",
+    "rationale": "Notes news sites adopting the logo and hopes he gets paid; evidence of wider recognition, weakly supporting the claim's merit.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "37631ddeb3f07590f6fef580e3f984904247cc8f6c0278908eea83296ab5da14": {
   "results": [
    {
     "id": "21",
-    "rationale": "Counters the parent's hope for payment with a worry about legal retaliation from Apple; this undercuts the parent's optimism but says nothing about the claim.",
+    "rationale": "Expresses fear of legal trouble rather than reward, attacking the parent's optimism; bears nothing directly on the design claim.",
     "to_parent": "attack",
     "to_claim": "none"
    },
    {
     "id": "22",
-    "rationale": "Argues a parody defense makes Apple's suing unlikely, rebutting the parent's lawsuit worry; weakens parent's concern, irrelevant to the claim.",
+    "rationale": "Questioning reply suggesting parody defense might protect the designer, challenging the parent's lawsuit worry; no bearing on the claim.",
     "to_parent": "attack",
     "to_claim": "none"
    },
    {
     "id": "23",
-    "rationale": "Shares the commenter's own logo variation via link, a self-promotional aside offering no argument about Mak's memorial or the claim.",
+    "rationale": "Shares own similar logo attempt as context, showing sympathy for tribute logos; no argument about the parent (null) or the claim's merit.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "24",
-    "rationale": "Simple praise of the linked alternative logo, endorsing the parent's share but offering no argument about Mak's tribute or the claim.",
+    "rationale": "Praises the linked logo, supporting the parent's sharing of it; indirectly supports the idea tribute logos are tasteful, hence the claim.",
     "to_parent": "support",
-    "to_claim": "none"
+    "to_claim": "support"
    },
    {
     "id": "25",
-    "rationale": "Praises the tribute's concept as clever ('missing piece'), giving readers reason to appreciate Mak's logo, hence modest support for the claim.",
+    "rationale": "Short praise 'Apple's missing piece' endorses the logo's quality, supporting the claim; parent is null so no parent relation.",
     "to_parent": "none",
     "to_claim": "support"
    }
   ]
  },
- "3419cedbbb2c6fd77e1130f218f01f6e4bc31a84068de5a393001f0075312492": {
+ "024e29e33811ec6b6bc8e6a8615b9f79e66922452fce0208b11e87c6191e3375": {
   "results": [
    {
-    "id": "31",
-    "rationale": "Confirms the POW/MIA resemblance by citing the tilted face silhouette, backing the skeptical parent and thereby casting doubt on the tribute's fittingness.",
-    "to_parent": "support",
-    "to_claim": "attack"
+    "id": "1",
+    "rationale": "Meta-comment justifying posting an image on the front page; argues nothing about the logo's merit or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
    },
    {
-    "id": "32",
-    "rationale": "Offers the Jane Eyre cover as a better explanation for the silhouette, disputing the parent's POW/MIA comparison; this says nothing direct about the claim itself.",
+    "id": "2",
+    "rationale": "Praises the design as excellent and a fine tribute, directly endorsing tastefulness and fittingness; strengthens the claim, and the parent merely by being relevant praise.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "3",
+    "rationale": "Expresses approval of the logo and thanks the poster; reinforces the parent's relevance and supports the claim's positive judgment.",
+    "to_parent": "support",
+    "to_claim": "support"
+   },
+   {
+    "id": "4",
+    "rationale": "Thanks the poster and mentions personal use as wallpaper; shows appreciation but gives no reasons about design quality.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "5",
+    "rationale": "Question about the posting date; raises no argument about the logo or claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "5f98e09427d3b3619b7b6ab02f531dd02e08e496abe2d24002bfa5d67ebedb36": {
+  "results": [
+   {
+    "id": "6",
+    "rationale": "Clarifies the post's date and notes it predates Jobs' death; factual, argues nothing. Supports neither parent nor claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "7",
+    "rationale": "Points to \"death\" and \"RIP\" tags contradicting parent, though offers a mundane explanation; weakens parent slightly, irrelevant to claim.",
     "to_parent": "attack",
     "to_claim": "none"
    },
    {
+    "id": "8",
+    "rationale": "Proposes tags were added after the fact, undercutting parent's misconfiguration explanation; attacks parent only, no bearing on claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "9",
+    "rationale": "Argues timing and title \"Thanks\" show intentionality, rejecting parent's misconfiguration theory; attacks parent, unrelated to claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "10",
+    "rationale": "Directly praises the tribute as appropriate, calling Jobs an inspiration; supports the claim that the design is fitting and tasteful.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "8fa0ed5c326ccd5d6f1781dc09fc7855ad06e2478fec41bf14f1013cd9ceacea": {
+  "results": [
+   {
+    "id": "26",
+    "rationale": "Endorses the logo without argument; enthusiasm, not reasoning. Neither parent (none) nor claim affected.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "27",
+    "rationale": "Shares own tribute, a side topic. No bearing on claim or parent.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "28",
+    "rationale": "Idle visual association with Dreamworks logo; argues nothing.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "29",
+    "rationale": "Points out similarity to POW/MIA flag, suggesting the design echoes somber memorial imagery, making tastefulness doubtful.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "30",
+    "rationale": "Challenges the claimed POW/MIA similarity, defending the logo. Attacks parent; indirectly supports claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "9e5a966471e6af390ad39b56961c8f8e97b1368930b4bdb898e6086cff186c43": {
+  "results": [
+   {
+    "id": "11",
+    "rationale": "One-word criticism calling the logo tacky; directly attacks the claim's tastefulness judgment.",
+    "to_parent": "none",
+    "to_claim": "attack"
+   },
+   {
+    "id": "12",
+    "rationale": "Praises the creativity in reply to 'Tacky', rebutting the criticism; supports the claim against the parent.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
+    "id": "13",
+    "rationale": "Praises the interpretation's intelligence and predicts iconic status; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "14",
+    "rationale": "Expresses admiration ('really, really lovely') without argument; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "15",
+    "rationale": "Offers wallpapers made from the logo, implying value but arguing nothing; side contribution.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "bb20c2f2d3c5587f12f9ba4eb690bd5523ba2bdf2067dc059dfcbbdb47691fc2": {
+  "results": [
+   {
+    "id": "31",
+    "rationale": "Argues the logo's tilted silhouette visibly resembles the POW/MIA flag, undermining tastefulness. Attacks the parent's incredulity; the resemblance claim weakens the claim.",
+    "to_parent": "attack",
+    "to_claim": "attack"
+   },
+   {
+    "id": "32",
+    "rationale": "Counters the POW/MIA resemblance by citing the Jane Eyre cover instead. Attacks parent's similarity claim, softening that attack; indirectly supports the claim.",
+    "to_parent": "attack",
+    "to_claim": "support"
+   },
+   {
     "id": "33",
-    "rationale": "Merely notes the parent's link redirects to a signup page; a usability aside that argues nothing about the parent's point or the claim.",
+    "rationale": "Only notes the link redirects to a signup page; a technical housekeeping remark. Argues nothing about parent or claim.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "34",
-    "rationale": "Supplies a working link to the Jane Eyre image the parent referenced, making the parent's comparison easier to verify; irrelevant to the claim.",
+    "rationale": "Provides a working replacement link for the Jane Eyre cover, facilitating the parent's comparison. No bearing on the logo's tastefulness claim.",
     "to_parent": "support",
     "to_claim": "none"
    },
    {
     "id": "35",
-    "rationale": "Praises the logo and speculates Jobs would have liked it, offering endorsement of the tribute; no parent, so no bearing upward.",
+    "rationale": "Praises the logo and suggests Steve would have liked it, mirroring the claim directly. No parent, so to_parent is none.",
     "to_parent": "none",
     "to_claim": "support"
    }
   ]
  },
- "3169669b47df0d52cec93589e05091ef975f2c932d8ffd8751cd29060cd07a0c": {
-  "groups": [
-   [
-    "14",
-    "36",
-    "40"
-   ],
-   [
-    "2",
-    "3"
-   ]
+ "d7f09a6fec13798cd9f11abeca4b77ba83deab477a52eed0ab26fae1a211e56e": {
+  "results": [
+   {
+    "id": "41",
+    "rationale": "Notes a major newspaper's cover mirrors the logo, implying its quality and influence; no parent, so none there; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "42",
+    "rationale": "Expresses love for the design and uses it in a tribute video; no parent; supports the claim's tastefulness.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "43",
+    "rationale": "Reports Channel 4 News closed with the logo, evidencing professional approval; no parent; supports the claim.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "44",
+    "rationale": "Self-promotion of the commenter's own tribute image; argues nothing about Mak's design or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "45",
+    "rationale": "Congratulates on NYT coverage, showing mainstream recognition; no parent; supports the claim's endorsement.",
+    "to_parent": "none",
+    "to_claim": "support"
+   }
+  ]
+ },
+ "479ae505bc4d8a264adad483256e93b0bcb7e066f37fc1271e58f04cdbaf0e32": {
+  "arguments": [
+   "The logo resembles the POW/MIA flag, making it tasteless",
+   "The design is simply tacky"
+  ]
+ },
+ "d957bb14da4e70ce4fde8a5655fe13953207cdcc09f1c757d3271c9f6175909d": {
+  "arguments": [
+   "It is a subtle, minimalist design matching Jobs' ethic",
+   "The creativity and intelligence of the interpretation make it fitting",
+   "Media and news outlets adopting it show its quality",
+   "Steve Jobs himself would have appreciated it",
+   "It is a tasteful and appropriate tribute",
+   "The claims of tackiness or problematic resemblance are unfounded"
+  ]
+ },
+ "b989093aeebd4ce3e9df24119ec5bb9e78eca0e1b545b35533f3d9dd79b8c1ae": {
+  "results": [
+   {
+    "id": "11",
+    "argument": 2
+   },
+   {
+    "id": "21",
+    "argument": 0
+   },
+   {
+    "id": "29",
+    "argument": 1
+   },
+   {
+    "id": "31",
+    "argument": 1
+   }
+  ]
+ },
+ "4ebfcf10eacacc5f61586f173f9f1d686f2e3dfd1b79164eb706a89261ef6da8": {
+  "results": [
+   {
+    "id": "26",
+    "argument": 0
+   },
+   {
+    "id": "30",
+    "argument": 6
+   },
+   {
+    "id": "32",
+    "argument": 6
+   },
+   {
+    "id": "35",
+    "argument": 4
+   },
+   {
+    "id": "36",
+    "argument": 5
+   },
+   {
+    "id": "40",
+    "argument": 5
+   },
+   {
+    "id": "41",
+    "argument": 3
+   },
+   {
+    "id": "42",
+    "argument": 5
+   },
+   {
+    "id": "43",
+    "argument": 3
+   },
+   {
+    "id": "45",
+    "argument": 3
+   }
+  ]
+ },
+ "fa6d22e902f387e8cb615df649826c66d11e24e025fa82fdfa5012e630230ad1": {
+  "results": [
+   {
+    "id": "2",
+    "argument": 5
+   },
+   {
+    "id": "3",
+    "argument": 5
+   },
+   {
+    "id": "10",
+    "argument": 5
+   },
+   {
+    "id": "12",
+    "argument": 2
+   },
+   {
+    "id": "13",
+    "argument": 2
+   },
+   {
+    "id": "14",
+    "argument": 5
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 5
+   },
+   {
+    "id": "20",
+    "argument": 3
+   },
+   {
+    "id": "22",
+    "argument": 0
+   },
+   {
+    "id": "24",
+    "argument": 5
+   },
+   {
+    "id": "25",
+    "argument": 5
+   }
   ]
  }
 }

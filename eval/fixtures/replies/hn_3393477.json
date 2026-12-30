@@ -1,274 +1,360 @@
 {
- "eddaba91e8ccdbf0a9246be2e94b68f57440641c4adc59ab97abe2194bcf90aa": {
-  "claim": "GoDaddy arbitrarily suspends customers' domains and websites on the basis of unverified complaints, without due process or adequate notification, demonstrating that registrars already exercise SOPA-like takedown power and cannot be trusted with more of it."
+ "f601fadb7c7b396350d1427703caac26017d7b41b11de0e3c1ffb253e74b07ae": {
+  "claim": "GoDaddy arbitrarily suspends customers' domains over unverified complaints, showing it cannot be trusted as a registrar."
  },
- "d46f06a560996cdca4fb7c0e083aed0306dba631e547057260f98afe91e3a7c8": {
+ "5fab7c951942383eeb8c9e1c3333e9a57870ef45a926dee838f253d0f7acdff1": {
   "results": [
    {
     "id": "36",
-    "rationale": "Firsthand account of GoDaddy holding a domain over one unverified complaint, demanding a fine \u2014 supports the claim; no parent, so none there.",
+    "rationale": "Personal account: one vague spam complaint led to a domain hold and a $75 'fine'. Supports the claim; no parent.",
     "to_parent": "none",
     "to_claim": "support"
    },
    {
     "id": "37",
-    "rationale": "Reframes SOPA as a symptom of congressional corruption, advocating Lessig's broader reform \u2014 a side topic that argues neither for nor against the claim.",
+    "rationale": "Pivots to congressional corruption and SOPA/Lessig; argues nothing about GoDaddy's trustworthiness or any parent.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "38",
-    "rationale": "Declares the situation looks bad and is migrating away from GoDaddy, treating the claim as credible; mild support, though mostly a question about alternatives.",
+    "rationale": "Reader finds the situation credible enough to proactively switch registrars and asks for alternatives. Supports the claim; no parent.",
     "to_parent": "none",
     "to_claim": "support"
    }
   ]
  },
- "2853eb57ee3736a71f2d9cefd406035fadef2f8edec6e386b7a68744491ca59d": {
+ "cf239a3f5f323ad021919f5209a5e7931b2888e325947bbc30e1794f9f65721d": {
   "results": [
    {
     "id": "6",
-    "rationale": "Confirms GoDaddy's early ~$10 pricing made it customer-friendly versus Network Solutions. Supports the parent's historical comparison; says nothing about the claim's suspension accusation.",
-    "to_parent": "support",
+    "rationale": "Explains GoDaddy's rise and brand exploitation, not trustworthiness; bears little on parent's history point or the claim.",
+    "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "7",
-    "rationale": "Answers why they chose a different registrar, citing ads and a coupon. Personal anecdote arguing nothing; neither the parent question nor the claim is affected.",
+    "rationale": "Personal anecdote about choosing another registrar over ads; supports neither the parent question's premise nor the suspension claim.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "8",
-    "rationale": "Answers the parent question: GoDaddy used to be good but degraded, so they left. It merely recounts checkout frustration, supporting neither the parent's neutrality nor the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
+    "rationale": "Describes GoDaddy's degraded checkout and marketing, reinforcing sketchiness; supports parent's criticism, weakly supports claim's distrust premise.",
+    "to_parent": "support",
+    "to_claim": "support"
    },
    {
     "id": "9",
-    "rationale": "Recommends Gandi as another registrar alternative. A friendly side suggestion that argues nothing; neither the parent's Namecheap praise nor the claim is affected.",
+    "rationale": "Recommends alternative registrars; no argument about GoDaddy's suspensions or the parent's specific criticisms.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "10",
-    "rationale": "Thanks the parent and notes Gandi's TLD selection. Gratitude plus shopping details arguing nothing; neither the parent's recommendation nor the claim is affected.",
+    "rationale": "Thanks parent and notes Gandi's TLD selection; a side-topic courtesy arguing nothing about parent or claim.",
     "to_parent": "none",
     "to_claim": "none"
    }
   ]
  },
- "4ad95042dfe6a7ab821b9b2f3499c24b5ec64f8b6330d2169507bf9185eeed3d": {
-  "results": [
-   {
-    "id": "26",
-    "rationale": "Proposes going along with SOPA and mass shutdowns to raise awareness, reinforcing the parent's fight-back idea; irrelevant to the GoDaddy claim.",
-    "to_parent": "support",
-    "to_claim": "none"
-   },
-   {
-    "id": "27",
-    "rationale": "Elaborates the parent's plan with a satirical replacement-page tactic, adding detail to the mass-shutdown idea; does not touch the claim.",
-    "to_parent": "support",
-    "to_claim": "none"
-   },
-   {
-    "id": "28",
-    "rationale": "A bare YouTube link with no argument; neither strengthens nor weakens the parent's suggestion or the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "29",
-    "rationale": "Argues awareness comes too late and change is impossible, undercutting the parent's hope that shutdowns would galvanize people; does not address the claim.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   },
-   {
-    "id": "30",
-    "rationale": "Argues the parent's .gov blacklisting scheme is infeasible due to selective enforcement, directly doubting it; says nothing about the GoDaddy claim.",
-    "to_parent": "attack",
-    "to_claim": "none"
-   }
-  ]
- },
- "00f97193d561df6e865e8407bd9901edeab1f61c436a54dad268c71550725e59": {
-  "results": [
-   {
-    "id": "16",
-    "rationale": "Merely answers why people chose GoDaddy (cheapness); answers the parent's question without arguing, and bears on neither parent nor claim.",
-    "to_parent": "none",
-    "to_claim": "none"
-   },
-   {
-    "id": "17",
-    "rationale": "Asserts the incident isn't isolated, distrusts GoDaddy's reform, cites whois manipulation; adds credibility to the claim but replies to nothing.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "18",
-    "rationale": "Offers the seclists.org shutdown as another example of complaint-based takedowns; direct supporting evidence for the claim, replying to no parent.",
-    "to_parent": "none",
-    "to_claim": "support"
-   },
-   {
-    "id": "19",
-    "rationale": "Echoes the parent's story as disturbing and SOPA-like, questioning content policing; reinforces the example and strengthens the claim's analogy.",
-    "to_parent": "support",
-    "to_claim": "support"
-   },
-   {
-    "id": "20",
-    "rationale": "Agrees policing protected speech is unjustifiable while conceding illegal-content policing might be; broadly backs the parent and supports the claim.",
-    "to_parent": "support",
-    "to_claim": "support"
-   }
-  ]
- },
- "5c8fa30cf83ea2df2c4e3a0e0ebb14946154008b31899040a8437adf50f2ebf3": {
+ "9a8c9b1f8d3c1497ec93eedc53de2829039eff234cdaccdf9da04da1750acd32": {
   "results": [
    {
     "id": "11",
-    "rationale": "Explains brand recognition drives choices, plus personal scam story; reinforces parent's sketchiness point and adds evidence GoDaddy is untrustworthy.",
+    "rationale": "Explains why people pick GoDaddy and adds a scam anecdote; supports parent's sketchiness point, and supports the claim.",
     "to_parent": "support",
     "to_claim": "support"
    },
    {
     "id": "12",
-    "rationale": "Asks for book recommendations about decision modes; argues nothing, bearing on neither parent nor claim.",
+    "rationale": "Asks a question about books; no argument. Supports neither parent nor claim.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "13",
-    "rationale": "Recommends a book and describes personal behavior change; answers the question without supporting or attacking any argument.",
+    "rationale": "Recommends a book about satisficing; off-topic from claim, answers parent's question. None against either target.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "14",
-    "rationale": "Reports years of trouble-free GoDaddy use after leaving a worse host; this undercuts the parent's sketchiness premise and GoDaddy's untrustworthiness.",
+    "rationale": "Recounts a bad prior registrar but years of issue-free GoDaddy use; rebuts parent's sketchiness narrative and mildly weakens the claim.",
     "to_parent": "attack",
     "to_claim": "attack"
    },
    {
     "id": "15",
-    "rationale": "Explains signing up years ago as a Network Solutions alternative; answers the question without arguing about GoDaddy's trustworthiness.",
+    "rationale": "Explains signing up when GoDaddy was a Network Solutions alternative; answers parent's question without arguing, so neutral on claim.",
     "to_parent": "none",
     "to_claim": "none"
    }
   ]
  },
- "eef92a83e358e6938fe00392605b77a48ad31cf460e57d64b4a06f6e3782fead": {
+ "e7723f50e7bf64ff35d24a69df04d880e00116313b516e76f2367bd72f780460": {
   "results": [
    {
-    "id": "21",
-    "rationale": "Legally rebuts parent: First Amendment doesn't let registrants sue GoDaddy, only contract claims. Undermines parent's constitutional-rights argument; says nothing about the claim.",
-    "to_parent": "attack",
+    "id": "16",
+    "rationale": "Explains cheap pricing as reason to use GoDaddy; neither attacks the sketchy-parent question nor the suspension claim.",
+    "to_parent": "none",
     "to_claim": "none"
    },
    {
-    "id": "22",
-    "rationale": "Proposes GoDaddy backs SOPA to create a market for paid protection services, reinforcing distrust of GoDaddy's motives; root comment, no parent.",
+    "id": "17",
+    "rationale": "Says the story isn't isolated and GoDaddy's behavior is cultural; supports the claim directly.",
     "to_parent": "none",
     "to_claim": "support"
    },
    {
-    "id": "23",
-    "rationale": "Sarcastically predicts GoDaddy would sell 'Premium Domain Protection', extending parent's profit-motive point about SOPA; reinforces distrust of GoDaddy.",
+    "id": "18",
+    "rationale": "Cites another GoDaddy suspension over a complaint, supporting the claim that arbitrary suspensions recur.",
+    "to_parent": "none",
+    "to_claim": "support"
+   },
+   {
+    "id": "19",
+    "rationale": "Calls the parent's story disturbing and questions GoDaddy policing content; reinforces parent and supports the claim.",
     "to_parent": "support",
     "to_claim": "support"
    },
    {
-    "id": "24",
-    "rationale": "Adds resigned remark that customers would buy the protection anyway; agrees with parent's cynicism but argues nothing new about the claim itself.",
+    "id": "20",
+    "rationale": "Argues GoDaddy policing speech is unjustifiable while conceding illegal content cases differ; supports parent and the claim.",
     "to_parent": "support",
-    "to_claim": "none"
-   },
-   {
-    "id": "25",
-    "rationale": "Advocates attacking .gov sites and programming internet 'weapons' to fight censorship; a tangential call to action that neither supports nor attacks the claim.",
-    "to_parent": "none",
-    "to_claim": "none"
+    "to_claim": "support"
    }
   ]
  },
- "68246fe1e61ddb1a5ecf55d3955cb4c8525aba7ab39fcf50de160a940cdd33bd": {
+ "dbca0fce92ea6ae311e3f2c2c8baefa5bd1d7e0e75616d3e4c6f7efa13569f89": {
   "results": [
    {
     "id": "1",
-    "rationale": "Asks why people chose GoDaddy and shares personal registrar preferences; a side topic arguing nothing. Supports neither the claim nor any parent.",
+    "rationale": "Asks why others used GoDaddy while calling it sketchy; sides with the claim tangentially but argues nothing specific.",
     "to_parent": "none",
     "to_claim": "none"
    },
    {
     "id": "2",
-    "rationale": "Explains GoDaddy usage via brand prominence and momentum, confirming the parent's hunch that familiarity drove choices. Bears on the claim not at all.",
+    "rationale": "Explains people chose GoDaddy from familiarity and momentum, not trust; answers parent's question, bears on claim not at all.",
     "to_parent": "support",
     "to_claim": "none"
    },
    {
     "id": "3",
-    "rationale": "Agrees and adds Diggnation sponsorship as an example of marketing-driven adoption, reinforcing the parent's momentum explanation. Irrelevant to the claim.",
+    "rationale": "Adds personal anecdote about choosing GoDaddy via Diggnation; agrees with parent, argues nothing.",
     "to_parent": "support",
     "to_claim": "none"
    },
    {
     "id": "4",
-    "rationale": "Disputes the 'first registrar heard of' explanation, citing awareness of Network Solutions and GoDaddy's comparative customer-friendliness instead. Weakens the parent; irrelevant to the claim.",
-    "to_parent": "attack",
+    "rationale": "Slightly corrects parent: GoDaddy was chosen as friendlier than Network Solutions, still explains usage history, no bearing on claim.",
+    "to_parent": "support",
     "to_claim": "none"
    },
    {
     "id": "5",
-    "rationale": "Corrects the pricing detail ($35/year, two-year minimum) while confirming Network Solutions was expensive, substantiating the parent's cost comparison. Bears on the claim not at all.",
+    "rationale": "Fact-checks parent's price detail ($35/year, two-year minimum); confirms parent's factual point, unrelated to claim.",
     "to_parent": "support",
     "to_claim": "none"
    }
   ]
  },
- "934411b5791e54708ae03e5ff5c2a71ee0bbfa946ab496fe761eedc98f60d3e4": {
+ "cd72ed7d9fe413c7947b7fbf08dc997cf94a2bad76006b4e539a8749cf55722e": {
   "results": [
    {
-    "id": "31",
-    "rationale": "Argues even 4chan couldn't be blocked without massive retaliation, reinforcing parent's selective-enforcement point; says nothing about GoDaddy or the claim.",
+    "id": "26",
+    "rationale": "Proposes using SOPA tactics to get sites shut down as protest; supports parent's sabotage idea, but says nothing about GoDaddy's trustworthiness.",
     "to_parent": "support",
     "to_claim": "none"
    },
    {
-    "id": "32",
-    "rationale": "Cites SOPA's private right of action making takedowns easy to trigger, contradicting parent's selective-enforcement reassurance; supports claim's warning about takedown power.",
+    "id": "27",
+    "rationale": "Jokingly suggests replacing sites with satirical 'unauthorized' pages; builds on parent's protest idea, but bears nothing on the GoDaddy claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "28",
+    "rationale": "Just a YouTube link replying to the joke; argues nothing, so neither the parent nor the GoDaddy claim is affected.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "29",
+    "rationale": "Argues that by the time people notice SOPA, it will be too late to fix; attacks the parent's protest plan, irrelevant to GoDaddy.",
     "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "30",
+    "rationale": "Argues selective enforcement means .gov sites can't be blacklisted; attacks the parent's sabotage plan, and says nothing about GoDaddy.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "fc5500f4f076c1b40c7997a60703e9ac3363e8d8f8ca1f7c03b640516ed14dc3": {
+  "results": [
+   {
+    "id": "21",
+    "rationale": "Corrects parent's legal claim about constitutional liability for GoDaddy. Undermines parent's argument; says little directly about the claim.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
+    "id": "22",
+    "rationale": "Suggests GoDaddy's suspensions and SOPA support would profit it via premium DNS services. Supports the claim of untrustworthy, self-interested behavior.",
+    "to_parent": "none",
     "to_claim": "support"
    },
    {
+    "id": "23",
+    "rationale": "Sarcastically predicts upselling 'Premium Domain Protection' fees. Supports the parent's cynical profit motive; indirectly supports the claim.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "24",
+    "rationale": "Laments customers will buy the protection anyway. Agreeable side remark; supports parent but argues nothing about the claim itself.",
+    "to_parent": "support",
+    "to_claim": "none"
+   },
+   {
+    "id": "25",
+    "rationale": "Proposes attacking .gov sites to fight SOPA censorship. Off-topic advocacy, arguing nothing about GoDaddy or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   }
+  ]
+ },
+ "23f5b24048230449b8bf358b36ee6d190916e128c6c400ca61c739589b9fb2a4": {
+  "results": [
+   {
+    "id": "31",
+    "rationale": "Speculative joke about 4chan and Anonymous retaliation; it argues nothing about the parent's enforcement point or the claim.",
+    "to_parent": "none",
+    "to_claim": "none"
+   },
+   {
+    "id": "32",
+    "rationale": "Cites SOPA's private right of action, arguing enforcement isn't selective as parent claimed; irrelevant to the GoDaddy trust claim itself.",
+    "to_parent": "attack",
+    "to_claim": "none"
+   },
+   {
     "id": "33",
-    "rationale": "Points out GoDaddy mocked censorship hearings in ads, now acts as censor; supports claim by portraying GoDaddy as hypocritical enforcer.",
+    "rationale": "Notes GoDaddy's anti-censorship ad irony, suggesting hypocrisy; mildly makes the claim easier to accept.",
     "to_parent": "none",
     "to_claim": "support"
    },
    {
     "id": "34",
-    "rationale": "Recounts Dyn suspending DNS over a legitimate Amazon link, with no notice and slow reinstatement; directly corroborates the claim's arbitrary-takedown pattern.",
+    "rationale": "Recounts Dyn arbitrarily suspending DNS on a bad complaint, corroborating the pattern of registrar overreach; parent is null.",
     "to_parent": "none",
     "to_claim": "support"
    },
    {
     "id": "35",
-    "rationale": "Says the post drove them from GoDaddy, but attributes it to poor product quality rather than SOPA politics; mildly reinforces distrust without addressing due process.",
+    "rationale": "Says the post convinced them GoDaddy's product is poor and to move domains, directly reinforcing distrust of GoDaddy.",
     "to_parent": "none",
     "to_claim": "support"
    }
   ]
  },
- "82d152c7f3d8924181416eb68e86074e9c2e604b5e361fe8dd2dded81032d732": {
-  "groups": [
-   [
-    "18",
-    "34",
-    "36"
-   ]
+ "653410bcdd1aff6fe5adf239d52f97b021918838f16ffce29da761b980cc5ab3": {
+  "arguments": [
+   "GoDaddy worked fine for me for years",
+   "Other registrars behave worse",
+   "Constitutional rights don't apply to private companies"
+  ]
+ },
+ "7232af5ec1c784ef6b42f858391d2b6c3883d60b81c10ebee7625995beb5ac66": {
+  "arguments": [
+   "Complaints alone get domains suspended without verification",
+   "Other customers have had similar arbitrary suspensions",
+   "GoDaddy polices customers' content beyond its proper role",
+   "GoDaddy profits from offering protection against suspensions",
+   "This behavior is ingrained in the company's culture",
+   "GoDaddy's products and service have degraded into sketchiness",
+   "GoDaddy is hypocritical about censorship",
+   "Switching to another registrar is the sensible response"
+  ]
+ },
+ "ecf6be3c69ed6d8916f45dd93982c6b495a3355da93394e1306317f7fea45c99": {
+  "results": [
+   {
+    "id": "14",
+    "argument": 1
+   },
+   {
+    "id": "21",
+    "argument": 3
+   }
+  ]
+ },
+ "bf7a4996b8a8c82dd6bd6f14742390e019859b6ec6d6a23d4b21b644e7cfda36": {
+  "results": [
+   {
+    "id": "36",
+    "argument": 2
+   },
+   {
+    "id": "38",
+    "argument": 8
+   }
+  ]
+ },
+ "3a865a5a534c8433009da04caeb50a48a47a214f4bd139a295d5b0afdda0341c": {
+  "results": [
+   {
+    "id": "8",
+    "argument": 6
+   },
+   {
+    "id": "11",
+    "argument": 6
+   },
+   {
+    "id": "17",
+    "argument": 5
+   },
+   {
+    "id": "18",
+    "argument": 2
+   },
+   {
+    "id": "19",
+    "argument": 3
+   },
+   {
+    "id": "20",
+    "argument": 3
+   },
+   {
+    "id": "22",
+    "argument": 4
+   },
+   {
+    "id": "23",
+    "argument": 4
+   },
+   {
+    "id": "24",
+    "argument": 0
+   },
+   {
+    "id": "33",
+    "argument": 7
+   },
+   {
+    "id": "34",
+    "argument": 1
+   },
+   {
+    "id": "35",
+    "argument": 8
+   }
   ]
  }
 }

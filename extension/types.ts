@@ -23,7 +23,7 @@ export type Node = {
   text: string;
   tau: number;
   enabled: boolean;
-  /** Comment ids merged into this node as near-duplicates (PLAN.md 4.3). */
+  /** Comment ids merged into this node: they make one argument to one target. */
   members?: string[];
 };
 
@@ -35,9 +35,13 @@ export type Edge = {
   rationale: string;
 };
 
+/** A general argument and the comments that make it. An addition to the plan's shapes. */
+export type Argument = { title: string; side: "for" | "against"; members: string[] };
+
 export type Graph = {
   claimId: string;
   nodes: Node[];
   edges: Edge[];
   dropped: { id: string; reason: string }[];
+  arguments?: Argument[];
 };

@@ -1,15 +1,13 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { analyze, attributions, type Semantics } from "../solver";
 import { findFlip } from "../solver/flip";
 import type { Graph, Thread } from "../types";
 import { AddArgument, ArgumentCard, type CardActions, type Row } from "./ArgumentCard";
 import { addArgument, applyEdits, isEdited, NO_EDITS, setWeight, toggle, type Edits } from "./edits";
+import { MapView } from "./MapView";
 import { showOnPage } from "./onPage";
 import { ancestors, branches, sides, tally, type Branch } from "./tree";
 import { LABEL, Verdict } from "./Verdict";
-
-// Cytoscape is most of the bundle, so it is loaded when the graph is first opened.
-const GraphView = lazy(() => import("./GraphView").then((m) => ({ default: m.GraphView })));
 
 export function Results(props: {
   thread: Thread;
@@ -23,7 +21,8 @@ export function Results(props: {
   const { thread, onEdits } = props;
   const [edits, setEdits] = useState(props.initial);
   const [semantics, setSemantics] = useState<Semantics>("qe");
-  const [view, setView] = useState<"list" | "graph">("list");
+  const [view, setView] = useState<"map" | "list">("map");
+  const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set());
   const [flipping, setFlipping] = useState(false);
@@ -39,6 +38,7 @@ export function Results(props: {
   const rows = useMemo(() => {
     const comments = new Map(thread.comments.map((c) => [c.id, c]));
     const nodes = new Map(graph.nodes.map((n) => [n.id, n]));
+    const points = new Map((graph.arguments ?? []).flatMap((a) => a.members.map((id) => [id, a.title])));
     const author = (id: string) => (nodes.get(id)?.kind === "user" ? "You" : comments.get(id)?.author);
     return attributions(graph, semantics)
       .map(({ edge, grae, removalImpact }): Row => ({
@@ -50,6 +50,8 @@ export function Results(props: {
         author: author(edge.from) ?? "unknown",
         target: edge.to === graph.claimId ? "the claim" : (author(edge.to) ?? "unknown"),
         fromThread: comments.has(edge.from),
+        point: points.get(edge.from),
+        others: (nodes.get(edge.from)!.members ?? []).slice(1).map((id) => comments.get(id)!),
       }))
       // Strongest first. Unanswered comments all tie, so the one that matters most leads.
       .sort((a, b) => b.strength - a.strength || Math.abs(b.removalImpact) - Math.abs(a.removalImpact));
@@ -85,7 +87,9 @@ export function Results(props: {
     },
     subDebate: props.onSubDebate,
     show: (id) => {
-      const marks = [...sides(graph)].filter(([m]) => comments.has(m)).map(([m, side]) => ({ id: m, side }));
+      const merged = new Map(graph.nodes.map((n) => [n.id, n.members ?? [n.id]]));
+      const marks = [...sides(graph)].flatMap(([m, side]) => merged.get(m)!.map((c) => ({ id: c, side })))
+        .filter((m) => comments.has(m.id));
       setProblem("");
       showOnPage(thread, marks, id).catch((e) => setProblem(e instanceof Error ? e.message : String(e)));
     },
@@ -107,8 +111,11 @@ export function Results(props: {
     );
   };
 
-  const name = (id: string) => byId.get(id)?.author ?? "unknown";
-  const chosen = selected ? byId.get(selected) : undefined;
+  // A merged node speaks for several people, so it goes by its argument.
+  const name = (id: string) => {
+    const row = byId.get(id);
+    return row?.point && row.others.length ? `“${row.point}” (${row.others.length + 1} comments)` : (row?.author ?? "unknown");
+  };
   const { dropped } = props.graph;
 
   return (
@@ -174,22 +181,16 @@ export function Results(props: {
       </section>
 
       <div className="tabs" role="group" aria-label="View">
-        <button aria-pressed={view === "list"} onClick={() => setView("list")}>Arguments</button>
-        <button aria-pressed={view === "graph"} onClick={() => setView("graph")}>Graph</button>
+        <button aria-pressed={view === "map"} onClick={() => { setView("map"); setOpen(null); }}>Arguments</button>
+        <button aria-pressed={view === "list"} onClick={() => setView("list")}>Comments</button>
       </div>
 
       {problem && <p className="error" role="alert">{problem}</p>}
 
-      {view === "graph" ? (
-        <>
-          <Suspense fallback={<p className="muted">Drawing the graph…</p>}>
-            <GraphView graph={graph} strengths={analysis.strengths} names={new Map(rows.map((r) => [r.node.id, r.author]))}
-              selected={selected} onSelect={select} />
-          </Suspense>
-          {chosen
-            ? <ol className="arguments"><ArgumentCard row={chosen} selected={false} actions={actions} /></ol>
-            : <p className="muted">Click a dot to read the comment. Scroll to zoom.</p>}
-        </>
+      {view === "map" ? (
+        <MapView graph={graph} open={open} onOpen={setOpen} onRead={goTo}
+          comment={(id) => comments.get(id) ?? { author: "You", text: byId.get(id)?.node.text ?? "" }}
+          onIgnore={(ids, ignore) => setEdits((e) => ids.reduce((now, id) => (now.off.has(id) === ignore ? now : toggle(now, id)), e))} />
       ) : (
         <ol className="arguments">{top.map(render)}</ol>
       )}
