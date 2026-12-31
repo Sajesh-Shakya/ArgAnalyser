@@ -4,6 +4,7 @@ import { findFlip } from "../solver/flip";
 import type { Graph, Thread } from "../types";
 import { AddArgument, ArgumentCard, type CardActions, type Row } from "./ArgumentCard";
 import { addArgument, applyEdits, isEdited, NO_EDITS, setWeight, toggle, type Edits } from "./edits";
+import { GraphView } from "./GraphView";
 import { MapView } from "./MapView";
 import { showOnPage } from "./onPage";
 import { ancestors, branches, sides, tally, type Branch } from "./tree";
@@ -21,7 +22,7 @@ export function Results(props: {
   const { thread, onEdits } = props;
   const [edits, setEdits] = useState(props.initial);
   const [semantics, setSemantics] = useState<Semantics>("qe");
-  const [view, setView] = useState<"map" | "list">("map");
+  const [view, setView] = useState<"graph" | "map" | "list">("graph");
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [selected, setSelected] = useState<string | null>(null);
   const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set());
@@ -81,6 +82,13 @@ export function Results(props: {
     if (!next.delete(id)) next.add(id);
     return next;
   });
+
+  const unfoldArgument = (key: string) => setOpen((was) => {
+    const next = new Set(was);
+    if (!next.delete(key)) next.add(key);
+    return next;
+  });
+  const commentOf = (id: string) => comments.get(id) ?? { author: "You", text: byId.get(id)?.node.text ?? "" };
 
   const actions: CardActions = {
     toggle: (id) => setEdits((e) => toggle(e, id)),
@@ -185,20 +193,20 @@ export function Results(props: {
       </section>
 
       <div className="tabs" role="group" aria-label="View">
+        <button aria-pressed={view === "graph"} onClick={() => setView("graph")}>Graph</button>
         <button aria-pressed={view === "map"} onClick={() => setView("map")}>Arguments</button>
         <button aria-pressed={view === "list"} onClick={() => setView("list")}>Comments</button>
       </div>
 
       {problem && <p className="error" role="alert">{problem}</p>}
 
-      {view === "map" ? (
+      {view === "graph" ? (
+        <GraphView graph={graph} semantics={semantics} open={open} onFold={unfoldArgument} onRead={goTo}
+          comment={commentOf} />
+      ) : view === "map" ? (
         <MapView graph={graph} semantics={semantics} open={open} onRead={goTo}
-          onFold={(key) => setOpen((was) => {
-            const next = new Set(was);
-            if (!next.delete(key)) next.add(key);
-            return next;
-          })}
-          comment={(id) => comments.get(id) ?? { author: "You", text: byId.get(id)?.node.text ?? "" }}
+          onFold={unfoldArgument}
+          comment={commentOf}
           onIgnore={(ids, ignore) => setEdits((e) => ids.reduce((now, id) => (now.off.has(id) === ignore ? now : toggle(now, id)), e))} />
       ) : (
         <ol className="arguments">{top.map(render)}</ol>

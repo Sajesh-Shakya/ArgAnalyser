@@ -132,3 +132,36 @@ h4 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 16px 0 6px;
 .sources button:hover strong { text-decoration: underline; }
 .sources strong { display: block; }
 .sources span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); }
+
+.graph { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; row-gap: 8px; }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.graph path { fill: none; stroke: var(--support); opacity: 0.55; }
+.graph path.trunk { stroke: var(--muted); }
+.graph path.against { stroke: var(--attack); }
+.graph path.rest { stroke: var(--muted); stroke-dasharray: 1 4; }
+.graph path.answer { stroke-dasharray: 6 4; }
+.graph path.said { stroke: var(--muted); }
+.graph path.far { opacity: 0.15; }
+.graph path.off { opacity: 0.15; }
+.graph .root { grid-column: 1 / -1; justify-self: center; position: relative; font-weight: 700; padding: 7px 16px;
+  border-radius: 20px; background: var(--marker); color: var(--on-marker); }
+.graph .heads { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px;
+  text-align: center; font-size: 12px; font-weight: 700; }
+.graph .box { position: relative; align-self: start; text-align: left; font-size: 12px; line-height: 1.3; padding: 6px 8px;
+  border: 2px solid var(--support); border-radius: 10px; }
+.graph .box.against { grid-column: 1; border-color: var(--attack); }
+.graph .box.for { grid-column: 2; }
+.graph .box.rest { border: 1px dashed var(--rule); }
+.graph .box:hover { background: var(--marker); color: var(--on-marker); }
+.graph .box small { display: block; margin-top: 3px; color: var(--muted); }
+.graph .box:hover small { color: inherit; }
+.graph .box.off span { opacity: 0.5; text-decoration: line-through; }
+.graph .said { position: relative; align-self: start; text-align: left; font-size: 11px; line-height: 1.3; padding: 4px 7px;
+  border: 1px solid var(--rule); border-radius: 8px; margin-left: 14px; }
+.graph .said.against { grid-column: 1; }
+.graph .said.for { grid-column: 2; }
+.graph .said strong { display: block; }
+.graph .said span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; color: var(--muted); }
+.graph .box[aria-expanded="true"] { border-width: 3px; font-weight: 600; }
+.graph .far { opacity: 0.4; }
+.graph .far:hover, .graph .far:focus-visible { opacity: 1; }
