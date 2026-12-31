@@ -58,7 +58,7 @@ export function ArgumentCard(props: {
           <span className="does">{edge.polarity === "support" ? "backs" : "disputes"}</span> {target}
         </p>
         {argument && <p className="point">{argument}</p>}
-        {point && <p className="text">{point}</p>}
+        {point && <p className="text">{point} <small className="muted">(AI summary)</small></p>}
         {(!point || open) && <p className={`text${point ? " wrote" : long && !open ? " short" : ""}`}>{node.text}</p>}
         {(point || long) && (
           <button className="link" aria-expanded={open} onClick={() => setOpen(!open)}>

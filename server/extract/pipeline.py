@@ -137,7 +137,7 @@ def _each(provider, system, schema, result, shown, ids: list[str], judge: list, 
     def one(batch: list[str]):
         def problem(reply):
             got = sorted(r.id for r in reply.results)
-            usable = got and set(got) <= set(batch) if partial else got == sorted(batch)
+            usable = got and len(set(got)) == len(got) and set(got) <= set(batch) if partial else got == sorted(batch)
             if not usable:
                 return f"expected one result for each of {len(batch)} ids, got {len(got)}"
 

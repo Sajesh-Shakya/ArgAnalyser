@@ -59,6 +59,9 @@ function Argument(props: Props & { block: Block; answers?: Block[]; strengths: M
           {answers.length > 0 && (
             <ul className="points">{answers.map((a) => <Argument key={a.key} {...props} block={a} answers={[]} />)}</ul>
           )}
+          {block.comments.some((id) => graph.points?.[id]) && (
+            <p className="muted">AI summaries. Choose one to see the comment itself.</p>
+          )}
           <ul className="sources">
             {shown.map((id) => (
               <li key={id}>
