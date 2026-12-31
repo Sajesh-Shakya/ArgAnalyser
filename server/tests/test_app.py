@@ -64,7 +64,8 @@ def test_failures_are_reported_not_swallowed(tmp_path):
 
     reply = client(tmp_path, FakeProvider(faults=["invalid", "invalid"])).post("/analyze", json=BODY)
     assert reply.status_code == 502 and "twice" in reply.json()["detail"]
-    assert list(tmp_path.iterdir()) == []
+    # No result is kept. What was learnt about single comments is, and is not asked for again.
+    assert not [f for f in tmp_path.iterdir() if "nodes" in f.read_text()]
 
 
 def test_claim_endpoint(tmp_path):

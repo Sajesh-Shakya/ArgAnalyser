@@ -43,7 +43,7 @@ export function argumentMap(graph: Graph): Point[] {
     const single = left.filter((n) => n.kind === "user")
       .concat(grouped ? [] : left.filter((n) => n.kind !== "user" && direct.has(n.id)).slice(0, MOST_SINGLE));
     for (const n of single) {
-      blocks.push({ key: n.id, side: its, title: n.text, nodes: [n.id], comments: members.get(n.id)!, kind: "single" });
+      blocks.push({ key: n.id, side: its, title: graph.points?.[n.id] ?? n.text, nodes: [n.id], comments: members.get(n.id)!, kind: "single" });
     }
     const rest = left.filter((n) => !single.includes(n));
     if (rest.length) {

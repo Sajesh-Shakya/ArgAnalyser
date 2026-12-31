@@ -103,5 +103,92 @@
     "to_claim": "none"
    }
   ]
+ },
+ "1416280b6c151528e6970e678d1e2d094e378066f421f358401bdfd7cd2e70c2": {
+  "results": [
+   {
+    "id": "1",
+    "point": "This story was already discussed a few days ago in a much larger thread.",
+    "backing": "reason"
+   },
+   {
+    "id": "2",
+    "point": "Merging the duplicate submission and redirecting the discussion is the moderators' standard practice.",
+    "backing": "none"
+   },
+   {
+    "id": "3",
+    "point": "The moderator's apology was unnecessary because nothing wrong was done.",
+    "backing": "none"
+   },
+   {
+    "id": "4",
+    "point": "The apology was warranted because merging threads knocked the story off the front page again.",
+    "backing": "reason"
+   },
+   {
+    "id": "5",
+    "point": "The front page removal is not a problem worth worrying about.",
+    "backing": "none"
+   }
+  ]
+ },
+ "350db58db9c486a711ce1ccbbd1d2032a162b6065fb201078dc3b9f77bf80dff": {
+  "results": [
+   {
+    "id": "6",
+    "point": "This story duplicates a discussion from four days ago.",
+    "backing": "evidence"
+   },
+   {
+    "id": "7",
+    "point": "Posting dupe notices is itself duplicative, which is ironic.",
+    "backing": "none"
+   },
+   {
+    "id": "8",
+    "point": "That account posts little else besides dupe notices, which is odd.",
+    "backing": "reason"
+   },
+   {
+    "id": "9",
+    "point": "The dupe notices seem helpful regardless of motive, so they do no harm.",
+    "backing": "reason"
+   },
+   {
+    "id": "10",
+    "point": "Only the low-quality repeated submissions are surprising; dupe notices should continue.",
+    "backing": "reason"
+   }
+  ]
+ },
+ "9fbc2aab98ac9d1c6e200883e22491021c2ae1c2c841864cb8da9e42b925401c": {
+  "results": [
+   {
+    "id": "11",
+    "point": "I apologize for doubting you, and duplicate-discussion alerts are actually helpful to readers.",
+    "backing": "none"
+   },
+   {
+    "id": "12",
+    "point": "I flagged it properly because nobody noticed yours and duplicate discussion kept piling up.",
+    "backing": "reason"
+   },
+   {
+    "id": "13",
+    "point": "The article fails to say who is behind this initiative.",
+    "backing": "none"
+   },
+   {
+    "id": "14",
+    "point": "Meta is behind Meta's $2B lobbying, which the headline obscures.",
+    "backing": "evidence"
+   },
+   {
+    "id": "15",
+    "point": "Proving you're over 18 without revealing any personal data seems contradictory and implausible.",
+    "backing": "reason"
+   }
+  ]
  }
 }

@@ -540,5 +540,320 @@
     "argument": 7
    }
   ]
+ },
+ "2148e753f12e232e9fb49f1cd6c2f51d2731ae8585379327ab45f55cb964fed5": {
+  "results": [
+   {
+    "id": "1",
+    "point": "GoDaddy is sketchy because of its commercials and its practice of padding carts with upsells, unlike Namecheap.",
+    "backing": "reason"
+   },
+   {
+    "id": "2",
+    "point": "People used GoDaddy because its prominence made them feel safe and out of momentum from it being the registrar they knew first.",
+    "backing": "none"
+   },
+   {
+    "id": "3",
+    "point": "GoDaddy's sponsorships of shows like Diggnation made people trust and choose it.",
+    "backing": "evidence"
+   },
+   {
+    "id": "4",
+    "point": "GoDaddy seemed customer-friendly compared to the monopolist Network Solutions, which charged $70 per domain.",
+    "backing": "evidence"
+   },
+   {
+    "id": "5",
+    "point": "Network Solutions' $70 fee was for a two-year minimum registration at $35 per year, a price it still charges.",
+    "backing": "evidence"
+   }
+  ]
+ },
+ "941b4bf0637661c87a0a7deccaa2a2dcf6392dfc4e2d4e2c59935473034572e8": {
+  "results": [
+   {
+    "id": "36",
+    "point": "GoDaddy's abuse handling is heavy-handed, as shown by a $75 fine over one spam complaint.",
+    "backing": "evidence"
+   },
+   {
+    "id": "37",
+    "point": "SOPA is only a symptom; the real fight is corruption in Congress, as Lessig argues.",
+    "backing": "reason"
+   },
+   {
+    "id": "38",
+    "point": "Weebly-style domain seizures mean I should move off GoDaddy right away.",
+    "backing": "none"
+   }
+  ]
+ },
+ "0192fd8c29b88e1294409642eda51ec6994fe52307746415d3bd683b39768d9b": {
+  "results": [
+   {
+    "id": "16",
+    "point": "GoDaddy was worth using despite flaws because it was cheap.",
+    "backing": "none"
+   },
+   {
+    "id": "17",
+    "point": "GoDaddy's bad behavior is culturally ingrained, so I don't trust its change of heart.",
+    "backing": "evidence"
+   },
+   {
+    "id": "18",
+    "point": "GoDaddy has a history of overreacting, like shutting down seclists.org over one MySpace complaint.",
+    "backing": "evidence"
+   },
+   {
+    "id": "19",
+    "point": "GoDaddy policing registrants' content is disturbing and inexplicable behavior.",
+    "backing": "none"
+   },
+   {
+    "id": "20",
+    "point": "Nobody checks who registers domains anyway, so GoDaddy's content policing is pointless.",
+    "backing": "none"
+   }
+  ]
+ },
+ "ccf667eb210db84772a516dafb6e6fadfaedaf4c0ca396cd2715d0441be755b7": {
+  "results": [
+   {
+    "id": "6",
+    "point": "GoDaddy built its reputation on cheap ~$10 domains and now coasts on brand recognition among small business owners.",
+    "backing": "evidence"
+   },
+   {
+    "id": "7",
+    "point": "GoDaddy's fame through advertising made them the first registrar people heard of, not their quality.",
+    "backing": "evidence"
+   },
+   {
+    "id": "8",
+    "point": "GoDaddy used to be good but its renewal process and marketing degraded until it lost the author's business to Namecheap.",
+    "backing": "evidence"
+   },
+   {
+    "id": "9",
+    "point": "Namecheap and Gandi are both great registrar options.",
+    "backing": "none"
+   },
+   {
+    "id": "10",
+    "point": "Gandi offers a much larger TLD selection than Namecheap, making it useful for the author.",
+    "backing": "evidence"
+   }
+  ]
+ },
+ "17bec51ce6f1a86b5c3150f300d5eead9f3fae498ddc3a242df4fc83485217da": {
+  "results": [
+   {
+    "id": "11",
+    "point": "Non-experts pick GoDaddy because its heavy advertising makes the brand feel safe and convenient.",
+    "backing": "reason"
+   },
+   {
+    "id": "12",
+    "point": "I want book recommendations about the satisficer and maximizer decision modes.",
+    "backing": "none"
+   },
+   {
+    "id": "13",
+    "point": "The Paradox of Choice teaches satisficing, and adopting it changed how I order at restaurants.",
+    "backing": "evidence"
+   },
+   {
+    "id": "14",
+    "point": "I moved to GoDaddy in 2003 after my previous host shut down my site over a video-hosting clause.",
+    "backing": "evidence"
+   },
+   {
+    "id": "15",
+    "point": "I chose GoDaddy twelve years ago when it was a refreshing alternative to Network Solutions.",
+    "backing": "evidence"
+   }
+  ]
+ },
+ "6d4bc951bbb1694110b6acc162e6736645387a0e64b1f8c633f2b74c4a6e3224": {
+  "results": [
+   {
+    "id": "31",
+    "point": "Blocking 4chan would provoke massive retaliation from Anonymous, not quiet compliance.",
+    "backing": "none"
+   },
+   {
+    "id": "32",
+    "point": "SOPA's private right of action lets rightsholders force ad and payment companies to cut off sites without government prosecution.",
+    "backing": "evidence"
+   },
+   {
+    "id": "33",
+    "point": "It's ironic that Go Daddy mocked censorship hearings in a Super Bowl ad years ago.",
+    "backing": "evidence"
+   },
+   {
+    "id": "34",
+    "point": "Companies already shut down websites arbitrarily, so SOPA is unnecessary to harm site owners.",
+    "backing": "evidence"
+   },
+   {
+    "id": "35",
+    "point": "This thread shows Go Daddy's service quality is poor, so he moved his domains elsewhere.",
+    "backing": "evidence"
+   }
+  ]
+ },
+ "ebaa3d77863cfd34228a6dd2a9f55df090f0ec0b29da9f31b4e877f18468a6a4": {
+  "results": [
+   {
+    "id": "21",
+    "point": "The first amendment only restricts Congress, so GoDaddy faces no constitutional liability.",
+    "backing": "reason"
+   },
+   {
+    "id": "22",
+    "point": "GoDaddy supports SOPA because it would create a market for premium protective DNS services.",
+    "backing": "reason"
+   },
+   {
+    "id": "23",
+    "point": "GoDaddy would profit by tacking a paid 'Premium Domain Protection' upsell onto domain purchases.",
+    "backing": "evidence"
+   },
+   {
+    "id": "24",
+    "point": "Sadly, customers would actually buy that premium protection upsell.",
+    "backing": "none"
+   },
+   {
+    "id": "25",
+    "point": "People should build censorship-fighting tools and blacklist .gov sites to resist SOPA.",
+    "backing": "none"
+   }
+  ]
+ },
+ "dc4b8b3d38371db9c88a768833868feb4be5de3870add688cf3d318d710e4476": {
+  "results": [
+   {
+    "id": "26",
+    "point": "If SOPA passes, fighting it by getting many sites shut down will wake people up.",
+    "backing": "reason"
+   },
+   {
+    "id": "27",
+    "point": "Replace every website with a page mocking the law's vague authorization and enforcement threats.",
+    "backing": "none"
+   },
+   {
+    "id": "28",
+    "point": "A linked video illustrates or supports the proposal being discussed.",
+    "backing": "none"
+   },
+   {
+    "id": "29",
+    "point": "Raising awareness after passage is useless, as the patent mess shows entrenched problems are immovable.",
+    "backing": "evidence"
+   },
+   {
+    "id": "30",
+    "point": "Selective enforcement means big sites like Google are safe, so blacklisting .gov sites won't happen.",
+    "backing": "reason"
+   }
+  ]
+ },
+ "96e25852238f5d375112364bd582e99631103b5c547adab964461dd832be0b2f": {
+  "arguments": [
+   "Other hosts and registrars behave just as badly or worse",
+   "Constitutional rights don't apply to private companies, only Congress"
+  ]
+ },
+ "c3c28a38f24ea8dff94d41c5ea025fcc601506fd68eaa7c25950f37c110162b9": {
+  "arguments": [
+   "GoDaddy has a history of overreacting to single complaints.",
+   "GoDaddy polices customers' content, which no registrar should do.",
+   "GoDaddy suspends sites to sell paid 'Premium Domain Protection' upsells.",
+   "This behavior is ingrained in GoDaddy's culture, so it won't change.",
+   "Other companies do it too, so domain registrars can't be trusted.",
+   "GoDaddy's service and checkout quality has degraded over the years.",
+   "Customers should move their domains elsewhere to avoid mishaps."
+  ]
+ },
+ "fc57bb7d52bf9459778f1bbb920823b8dc9f8f4346ddb2ea055ff9eb82509e51": {
+  "results": [
+   {
+    "id": "14",
+    "argument": 1
+   },
+   {
+    "id": "21",
+    "argument": 2
+   }
+  ]
+ },
+ "76ca001cce852c47dbdea233e0ecb177d860aa4904e33d125a82907d071bc8b3": {
+  "results": [
+   {
+    "id": "36",
+    "argument": 1
+   },
+   {
+    "id": "38",
+    "argument": 7
+   }
+  ]
+ },
+ "8a388e6106996a1deb5fff197360adaa9061fcf6dd84e1037257dceb72b9374c": {
+  "results": [
+   {
+    "id": "8",
+    "argument": 6
+   },
+   {
+    "id": "11",
+    "argument": 0
+   },
+   {
+    "id": "17",
+    "argument": 4
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 2
+   },
+   {
+    "id": "20",
+    "argument": 2
+   },
+   {
+    "id": "22",
+    "argument": 3
+   },
+   {
+    "id": "23",
+    "argument": 3
+   },
+   {
+    "id": "24",
+    "argument": 3
+   },
+   {
+    "id": "33",
+    "argument": 0
+   },
+   {
+    "id": "34",
+    "argument": 5
+   },
+   {
+    "id": "35",
+    "argument": 7
+   }
+  ]
  }
 }

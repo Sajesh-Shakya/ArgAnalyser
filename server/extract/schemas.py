@@ -60,3 +60,4 @@ class Graph(BaseModel):
     edges: list[Edge]
     dropped: list[Dropped]
     arguments: list[Argument] | None = None
+    points: dict[str, str] | None = None

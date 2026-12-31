@@ -119,6 +119,9 @@ h4 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 16px 0 6px;
 .point small b { color: var(--support); }
 .point.against small b { color: var(--attack); }
 .point.off .title { opacity: 0.5; text-decoration: line-through; }
+.point .strength { display: flex; align-items: center; gap: 4px; }
+.point meter { width: 46px; height: 8px; }
+.argument .wrote { border-left: 2px solid var(--rule); padding-left: 8px; color: var(--muted); }
 .point .body { padding: 0 10px 8px; }
 .point .body > .points { margin: 0 0 8px; }
 .point .point { background: color-mix(in srgb, var(--muted) 8%, var(--card)); }

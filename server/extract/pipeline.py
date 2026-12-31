@@ -44,6 +44,20 @@ class Classifications(BaseModel):
     results: list[Result]
 
 
+class Reading(BaseModel):
+    id: str
+    point: str
+    backing: Literal["evidence", "reason", "none"]
+
+
+class Readings(BaseModel):
+    results: list[Reading]
+
+
+# A comment's strength before any reply to it.
+TAU = {"evidence": 0.65, "reason": 0.5, "none": 0.35}
+
+
 class Placed(NamedTuple):
     target: str
     polarity: str
@@ -115,34 +129,34 @@ def _ancestors(by_id: dict[str, Comment], comment: Comment) -> list[str]:
     return chain[::-1]
 
 
-def _classify(provider, claim, by_id, ids: list[str], memo=None) -> dict[str, Result]:
-    """Every comment against its parent and against the claim, in one round of calls. With a
-    memo, only comments not judged before are sent: a thread that has grown costs its new ones."""
-    def shown(i: str) -> dict:
-        comment, chain = by_id[i], _ancestors(by_id, by_id[i])
-        return {"id": i,
-                "earlier": [by_id[a].text[:CONTEXT] for a in chain[:-1]],
-                "parent": by_id[comment.parentId].text if comment.parentId else None,
-                "comment": comment.text}
-
+def _each(provider, system, schema, result, shown, ids: list[str], judge: list, extra: dict,
+          memo=None, partial=False) -> dict:
+    """One result for every comment, in one round of calls. With a memo, only comments not seen
+    before are sent: a thread that has grown costs its new ones. With `partial`, a comment the
+    model skips or a batch it garbles goes without, instead of ending the analysis."""
     def one(batch: list[str]):
-        items = [shown(i) for i in batch]
-
         def problem(reply):
             got = sorted(r.id for r in reply.results)
-            if got != sorted(batch):
+            usable = got and set(got) <= set(batch) if partial else got == sorted(batch)
+            if not usable:
                 return f"expected one result for each of {len(batch)} ids, got {len(got)}"
 
-        payload = {"claim": claim, "comments": items}
-        return _ask(provider, prompts.RELATIONS, payload, Classifications, problem).results
+        payload = {**extra, "comments": [shown(i) for i in batch]}
+        try:
+            return _ask(provider, system, payload, schema, problem).results
+        except ExtractionError as error:
+            if not partial:
+                raise
+            log.warning("%d comments go without: %s", len(batch), error)
+            return []
 
     keys, known = {}, {}
     if memo is not None:
         # Everything the judgement depends on, and not the number: that shifts as a thread grows.
-        judge = [provider.name, getattr(provider, "effort", None), prompts.VERSION, claim]
+        judge = [provider.name, getattr(provider, "effort", None), prompts.VERSION, *judge]
         keys = {i: _digest(judge, {k: v for k, v in shown(i).items() if k != "id"}) for i in ids}
         stored = memo.get_many(list(keys.values()))
-        known = {i: Result(id=i, **stored[k]) for i, k in keys.items() if k in stored}
+        known = {i: result(id=i, **stored[k]) for i, k in keys.items() if k in stored}
     new = [i for i in ids if i not in known]
     batches = [new[i : i + BATCH] for i in range(0, len(new), BATCH)]
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -151,6 +165,31 @@ def _classify(provider, claim, by_id, ids: list[str], memo=None) -> dict[str, Re
             if memo is not None:  # kept batch by batch, so a later failure loses nothing
                 memo.put_many({keys[r.id]: r.model_dump(exclude={"id"}) for r in results})
     return known
+
+
+def _classify(provider, claim, by_id, ids: list[str], memo=None) -> dict[str, Result]:
+    """Every comment against its parent and against the claim."""
+    def shown(i: str) -> dict:
+        comment, chain = by_id[i], _ancestors(by_id, by_id[i])
+        return {"id": i,
+                "earlier": [by_id[a].text[:CONTEXT] for a in chain[:-1]],
+                "parent": by_id[comment.parentId].text if comment.parentId else None,
+                "comment": comment.text}
+
+    return _each(provider, prompts.RELATIONS, Classifications, Result, shown, ids, [claim],
+                 {"claim": claim}, memo)
+
+
+def _read(provider, by_id, ids: list[str], memo=None) -> dict[str, Reading]:
+    """What each comment argues and how well. Asked apart from the relations and without the
+    claim, so that taking a side does not colour it."""
+    def shown(i: str) -> dict:
+        parent = by_id[i].parentId
+        return {"id": i, "parent": by_id[parent].text[:CONTEXT] if parent else None,
+                "comment": by_id[i].text}
+
+    # The analysis stands without any of these: such a comment stays as written.
+    return _each(provider, prompts.READINGS, Readings, Reading, shown, ids, ["reading"], {}, memo, partial=True)
 
 
 def _digest(*parts) -> str:
@@ -184,7 +223,7 @@ def _sides(placed: dict[str, Placed]) -> dict[str, str]:
     return {i: side(i) for i in placed}
 
 
-def _arguments(provider, claim, comments, placed: dict[str, Placed]) -> list[Argument]:
+def _arguments(provider, claim, comments, placed: dict[str, Placed], points: dict[str, str]) -> list[Argument]:
     """The general arguments being made, each with its comments. For each side, one call names
     them and small parallel batches match comments to them: asked for both at once, asi1
     often stopped partway through the list."""
@@ -196,7 +235,7 @@ def _arguments(provider, claim, comments, placed: dict[str, Placed]) -> list[Arg
             return []
         reply = _ask(provider, prompts.ARGUMENTS, {
             "claim": claim, "side": "helps the claim" if side == "for" else "hurts the claim",
-            "comments": [{"point": placed[c.id].rationale, "text": c.text[:EXCERPT]} for c in mine],
+            "comments": [{"point": points.get(c.id, placed[c.id].rationale), "text": c.text[:EXCERPT]} for c in mine],
         }, Titles, lambda r: None if any(t.strip() for t in r.arguments) else "no arguments named")
         titles = [t.strip()[:200] for t in reply.arguments if t.strip()][:MOST_ARGUMENTS]
 
@@ -209,7 +248,7 @@ def _arguments(provider, claim, comments, placed: dict[str, Placed]) -> list[Arg
 
             return _ask(provider, prompts.MAKES, {
                 "arguments": [{"number": n, "argument": t} for n, t in enumerate(titles, 1)],
-                "comments": [{"id": c.id, "point": placed[c.id].rationale} for c in batch],
+                "comments": [{"id": c.id, "point": points.get(c.id, placed[c.id].rationale)} for c in batch],
             }, Assignments, problem).results
 
         batches = [mine[i:i + MATCH_BATCH] for i in range(0, len(mine), MATCH_BATCH)]
@@ -258,8 +297,14 @@ def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None 
     number = {c.id: str(n) for n, c in enumerate(thread.comments, 1)}
     comments = [c.model_copy(update={"id": number[c.id], "parentId": number.get(c.parentId)})
                 for c in _subtree(thread, root_id)]
-    placed = _place(provider, claim, comments, memo)
-    arguments = _arguments(provider, claim, comments, placed)
+    by_id = {c.id: c for c in comments}
+    with ThreadPoolExecutor(max_workers=1) as pool:  # alongside the relations, not after them
+        reading = pool.submit(_read, provider, by_id, list(by_id), memo)
+        placed = _place(provider, claim, comments, memo)
+        readings = reading.result()
+    points = {i: r.point.strip()[:300] for i, r in readings.items() if r.point.strip()}
+    tau = {i: TAU[r.backing] for i, r in readings.items()}
+    arguments = _arguments(provider, claim, comments, placed, points)
     merged = _merge(placed, arguments)
     absorbed = {m: kept for kept, members in merged.items() for m in members if m != kept}
 
@@ -272,13 +317,16 @@ def extract(thread: Thread, claim: str, provider: Provider, root_id: str | None 
             target, polarity, rationale = placed[c.id]
             target = absorbed.get(target, target)
             members = [real[m] for m in merged[c.id]] if c.id in merged else None
-            nodes.append(Node(id=real[c.id], kind="comment", text=c.text, tau=0.5, members=members))
+            # An argument made by several is as strong as its best statement.
+            best = max(tau.get(m, 0.5) for m in merged.get(c.id, [c.id]))
+            nodes.append(Node(id=real[c.id], kind="comment", text=c.text, tau=best, members=members))
             edges.append(Edge(from_=real[c.id], to=real.get(target, target),
                               polarity=polarity, w=1.0, rationale=rationale))
     for argument in arguments:
         argument.members = [real[m] for m in argument.members]
     return Graph(claimId=CLAIM_ID, nodes=nodes, edges=edges, dropped=dropped,
-                 arguments=arguments or None)
+                 arguments=arguments or None,
+                 points={real[i]: points[i] for i in placed if i in points} or None)
 
 
 def propose_claim(thread: Thread, provider: Provider, root_id: str | None = None) -> str:

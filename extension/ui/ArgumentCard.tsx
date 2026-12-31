@@ -10,7 +10,9 @@ export type Row = {
   author: string;
   target: string;
   fromThread: boolean;
-  /** The general argument it makes, if it was grouped, and who else made it here. */
+  /** The general argument it makes, if it was grouped, its own in one sentence, and who else
+   * made it here. */
+  argument?: string;
   point?: string;
   others: Comment[];
 };
@@ -25,9 +27,9 @@ export type CardActions = {
 
 const LONG = 220;
 
-/** Every comment starts at 0.5; replies move it from there. */
-const standing = (strength: number) =>
-  strength > 0.55 ? "Strengthened by replies" : strength < 0.45 ? "Weakened by replies" : "";
+/** A comment starts from what backs it; replies move it from there. */
+const standing = (strength: number, tau: number) =>
+  strength > tau + 0.05 ? "Strengthened by replies" : strength < tau - 0.05 ? "Weakened by replies" : "";
 
 export function ArgumentCard(props: {
   row: Row;
@@ -35,7 +37,7 @@ export function ArgumentCard(props: {
   actions: CardActions;
   children?: ReactNode;
 }) {
-  const { node, edge, strength, removalImpact, grae, author, target, fromThread, point, others } = props.row;
+  const { node, edge, strength, removalImpact, grae, author, target, fromThread, argument, point, others } = props.row;
   const { actions } = props;
   const [open, setOpen] = useState(false);
   const [replying, setReplying] = useState(false);
@@ -55,14 +57,15 @@ export function ArgumentCard(props: {
           <strong>{author}</strong>{" "}
           <span className="does">{edge.polarity === "support" ? "backs" : "disputes"}</span> {target}
         </p>
-        {point && <p className="point">{point}</p>}
-        <p className={`text${long && !open ? " short" : ""}`}>{node.text}</p>
-        {long && (
+        {argument && <p className="point">{argument}</p>}
+        {point && <p className="text">{point}</p>}
+        {(!point || open) && <p className={`text${point ? " wrote" : long && !open ? " short" : ""}`}>{node.text}</p>}
+        {(point || long) && (
           <button className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Show less" : "Show all"}
+            {point ? (open ? "Hide the comment" : "Read the comment") : open ? "Show less" : "Show all"}
           </button>
         )}
-        {standing(strength) && <p className="muted">{standing(strength)}</p>}
+        {standing(strength, node.tau) && <p className="muted">{standing(strength, node.tau)}</p>}
         {others.length > 0 && (
           <details>
             <summary>{others.length} more made the same argument</summary>

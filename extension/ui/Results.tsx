@@ -38,7 +38,7 @@ export function Results(props: {
   const rows = useMemo(() => {
     const comments = new Map(thread.comments.map((c) => [c.id, c]));
     const nodes = new Map(graph.nodes.map((n) => [n.id, n]));
-    const points = new Map((graph.arguments ?? []).flatMap((a) => a.members.map((id) => [id, a.title])));
+    const titles = new Map((graph.arguments ?? []).flatMap((a) => a.members.map((id) => [id, a.title])));
     const author = (id: string) => (nodes.get(id)?.kind === "user" ? "You" : comments.get(id)?.author);
     return attributions(graph, semantics)
       .map(({ edge, grae, removalImpact }): Row => ({
@@ -50,8 +50,12 @@ export function Results(props: {
         author: author(edge.from) ?? "unknown",
         target: edge.to === graph.claimId ? "the claim" : (author(edge.to) ?? "unknown"),
         fromThread: comments.has(edge.from),
-        point: points.get(edge.from),
-        others: (nodes.get(edge.from)!.members ?? []).slice(1).map((id) => comments.get(id)!),
+        argument: titles.get(edge.from),
+        point: graph.points?.[edge.from],
+        others: (nodes.get(edge.from)!.members ?? []).slice(1).map((id) => {
+          const c = comments.get(id)!;
+          return { ...c, text: graph.points?.[id] ?? c.text };
+        }),
       }))
       // Strongest first. Unanswered comments all tie, so the one that matters most leads.
       .sort((a, b) => b.strength - a.strength || Math.abs(b.removalImpact) - Math.abs(a.removalImpact));
@@ -114,7 +118,7 @@ export function Results(props: {
   // A merged node speaks for several people, so it goes by its argument.
   const name = (id: string) => {
     const row = byId.get(id);
-    return row?.point && row.others.length ? `“${row.point}” (${row.others.length + 1} comments)` : (row?.author ?? "unknown");
+    return row?.argument && row.others.length ? `“${row.argument}” (${row.others.length + 1} comments)` : (row?.author ?? "unknown");
   };
   const { dropped } = props.graph;
 
@@ -174,7 +178,7 @@ export function Results(props: {
           return row && (
             <button key={polarity} className={polarity} onClick={() => goTo(row.node.id)}>
               <strong>{polarity === "support" ? "Strongest for" : "Strongest against"}</strong>
-              <span>{row.node.text}</span>
+              <span>{row.point ?? row.node.text}</span>
             </button>
           );
         })}
@@ -188,7 +192,7 @@ export function Results(props: {
       {problem && <p className="error" role="alert">{problem}</p>}
 
       {view === "map" ? (
-        <MapView graph={graph} open={open} onRead={goTo}
+        <MapView graph={graph} semantics={semantics} open={open} onRead={goTo}
           onFold={(key) => setOpen((was) => {
             const next = new Set(was);
             if (!next.delete(key)) next.add(key);

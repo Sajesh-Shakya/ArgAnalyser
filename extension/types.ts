@@ -44,4 +44,6 @@ export type Graph = {
   edges: Edge[];
   dropped: { id: string; reason: string }[];
   arguments?: Argument[];
+  /** What each comment argues, in one sentence, by comment id. */
+  points?: Record<string, string>;
 };

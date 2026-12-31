@@ -12,10 +12,12 @@ def payload_of(prompt):
 class FakeProvider:
     name = "fake"
 
-    def __init__(self, parent=None, claim=None, duplicates=(), faults=()):
+    def __init__(self, parent=None, claim=None, duplicates=(), faults=(), backing=None, unread=()):
         self.parent, self.claim = parent or {}, claim or {}
+        self.backing = backing or {}
+        self.unread = set(unread)
         self.duplicates, self.faults = list(duplicates), list(faults)
-        self.calls = []
+        self.calls, self.reading_calls = [], []
         self.silent = False  # answer the matching calls with nothing
         self.real = {}  # number the model sees -> comment id, when a test uses ids
 
@@ -26,6 +28,13 @@ class FakeProvider:
         return [payload_of(p) for _, p, s in self.calls if s == schema_name]
 
     def complete(self, system, prompt, schema):
+        if schema.__name__ == "Readings":  # asked alongside the relations, so faults pass it by
+            self.reading_calls.append((system, prompt, schema.__name__))
+            return schema(results=[
+                {"id": c["id"], "point": f"Point of {c['comment']}",
+                 "backing": self.backing.get(self.real.get(c["id"], c["id"]), "reason")}
+                for c in payload_of(prompt)["comments"]
+                if self.real.get(c["id"], c["id"]) not in self.unread])
         self.calls.append((system, prompt, schema.__name__))
         fault = self.faults.pop(0) if self.faults else None
         if fault == "invalid":

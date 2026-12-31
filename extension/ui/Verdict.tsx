@@ -20,7 +20,7 @@ export function Verdict(props: {
   const live = props.direct.filter((r) => r.node.enabled && r.edge.w > 0);
   const segments = (polarity: "support" | "attack") =>
     live.filter((r) => r.edge.polarity === polarity).map((r) => (
-      <button key={r.node.id} tabIndex={-1} title={`${r.author}: ${r.node.text.slice(0, 80)}`}
+      <button key={r.node.id} tabIndex={-1} title={`${r.author}: ${(r.point ?? r.node.text).slice(0, 120)}`}
         className={`${polarity}${r.node.id === selected ? " selected" : ""}`}
         style={{ flexGrow: r.strength * r.edge.w }} onClick={() => onSelect(r.node.id)} />
     ));
@@ -32,12 +32,13 @@ export function Verdict(props: {
         <div className="pull" aria-hidden="true">{segments("attack")}<i />{segments("support")}</div>
       )}
       <p className="tally">
-        <span className="against"><strong>{tally.against}</strong> against</span>
-        <span className="for"><strong>{tally.for}</strong> for</span>
+        <span className="against"><strong>{tally.against}</strong> comments against</span>
+        <span className="for"><strong>{tally.for}</strong> comments for</span>
       </p>
       {analysis.verdict === "not_enough_debate" && (
         <p>Fewer than three comments argue for or against this claim.</p>
       )}
+      {live.length > 0 && <p className="muted">The bar shows strength, not numbers: evidence counts for more than opinion.</p>}
       <p className="muted">This is how the debate here stands, not whether the claim is true.</p>
     </section>
   );
