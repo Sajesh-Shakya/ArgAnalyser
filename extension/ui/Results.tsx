@@ -22,7 +22,7 @@ export function Results(props: {
   const [edits, setEdits] = useState(props.initial);
   const [semantics, setSemantics] = useState<Semantics>("qe");
   const [view, setView] = useState<"map" | "list">("map");
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [selected, setSelected] = useState<string | null>(null);
   const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set());
   const [flipping, setFlipping] = useState(false);
@@ -181,14 +181,19 @@ export function Results(props: {
       </section>
 
       <div className="tabs" role="group" aria-label="View">
-        <button aria-pressed={view === "map"} onClick={() => { setView("map"); setOpen(null); }}>Arguments</button>
+        <button aria-pressed={view === "map"} onClick={() => setView("map")}>Arguments</button>
         <button aria-pressed={view === "list"} onClick={() => setView("list")}>Comments</button>
       </div>
 
       {problem && <p className="error" role="alert">{problem}</p>}
 
       {view === "map" ? (
-        <MapView graph={graph} open={open} onOpen={setOpen} onRead={goTo}
+        <MapView graph={graph} open={open} onRead={goTo}
+          onFold={(key) => setOpen((was) => {
+            const next = new Set(was);
+            if (!next.delete(key)) next.add(key);
+            return next;
+          })}
           comment={(id) => comments.get(id) ?? { author: "You", text: byId.get(id)?.node.text ?? "" }}
           onIgnore={(ids, ignore) => setEdits((e) => ids.reduce((now, id) => (now.off.has(id) === ignore ? now : toggle(now, id)), e))} />
       ) : (

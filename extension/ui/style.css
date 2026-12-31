@@ -105,34 +105,27 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 h3, h4 { margin: 0; }
 h4 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 16px 0 6px; }
 
-.map { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 52px; margin-top: 10px; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.map section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.map h3 { font-size: 13px; }
-path { fill: none; stroke: var(--support); opacity: 0.4; stroke-linecap: round; }
-path.against { stroke: var(--attack); }
-path.near { opacity: 1; }
-path.far { opacity: 0.08; }
-.block { display: block; width: 100%; text-align: left; padding: 7px 9px; font-size: 13px; line-height: 1.35;
-  color: var(--ink); border: 0; border-radius: 4px; background: color-mix(in srgb, var(--support) 13%, var(--card)); }
-.block.against { background: color-mix(in srgb, var(--attack) 12%, var(--card)); }
-.block:hover { background: var(--marker); color: var(--on-marker); }
-.block:hover small { color: inherit; }
-.block .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; font-weight: 600; }
-.block.single .title { font-weight: 400; -webkit-line-clamp: 4; }
-.block.rest { background: none; box-shadow: inset 0 0 0 1px var(--rule); }
-.block.rest:hover { background: var(--marker); }
-.block small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
-.block.off .title, .focus h3.off { opacity: 0.5; text-decoration: line-through; }
-.block.far { opacity: 0.4; }
-@media (prefers-reduced-motion: no-preference) { path, .block { transition: opacity 0.12s; } }
-
-.focus h3 { font: 700 20px/1.2 "Bricolage Grotesque Variable", system-ui, sans-serif; margin: 12px 0 8px; }
-.focus .block + .block { margin-top: 6px; }
+.points { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.point { color: var(--ink); border-left: 4px solid var(--support); border-radius: 4px 8px 8px 4px; background: var(--card); }
+.point.against { border-left-color: var(--attack); }
+.point.rest { border-left-color: var(--rule); }
+.point .head { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; line-height: 1.35; }
+.point .head:hover .title { text-decoration: underline; }
+.point .title { display: block; font-weight: 600; }
+.point .title::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--muted); }
+.point .head[aria-expanded="true"] .title::before { content: "▾"; }
+.point.single .title { font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.point small { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 3px 0 0 1.1em; font-size: 12px; color: var(--muted); }
+.point small b { color: var(--support); }
+.point.against small b { color: var(--attack); }
+.point.off .title { opacity: 0.5; text-decoration: line-through; }
+.point .body { padding: 0 10px 8px; }
+.point .body > .points { margin: 0 0 8px; }
+.point .point { background: color-mix(in srgb, var(--muted) 8%, var(--card)); }
+.point .actions { justify-content: space-between; margin-top: 4px; }
 .sources { list-style: none; margin: 0; padding: 0; }
 .sources li + li { border-top: 1px solid var(--rule); }
 .sources button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 7px 0; font-size: 13px; }
 .sources button:hover strong { text-decoration: underline; }
 .sources strong { display: block; }
 .sources span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); }
-@media (max-width: 299px) { .map { display: block; } .map svg { display: none; } .map section + section { margin-top: 18px; } }

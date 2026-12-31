@@ -11,13 +11,13 @@ export type Block = {
   comments: string[];
   kind: "argument" | "single" | "rest";
 };
-/** Replies made by one argument's comments to another's. */
-export type Link = { from: string; to: string; polarity: "support" | "attack"; count: number };
+/** An argument with the other side's arguments that clash with it folded inside. */
+export type Point = Block & { answers: Block[] };
 
 const MOST_SINGLE = 6;
 
-/** The debate as a few general arguments and the replies between them. */
-export function argumentMap(graph: Graph): { blocks: Block[]; links: Link[] } {
+/** The debate as a short list of general arguments, each appearing exactly once. */
+export function argumentMap(graph: Graph): Point[] {
   const side = sides(graph);
   const nodes = graph.nodes.filter((n) => side.has(n.id));
   const members = new Map(nodes.map((n) => [n.id, n.members ?? [n.id]]));
@@ -53,20 +53,26 @@ export function argumentMap(graph: Graph): { blocks: Block[]; links: Link[] } {
   }
 
   const home = new Map(blocks.flatMap((b) => b.nodes.map((id) => [id, b.key])));
-  const links = new Map<string, Link>();
+  const clashes = new Map<string, number>(); // replies in either direction between two arguments
   for (const { from, to, polarity } of graph.edges) {
-    const a = home.get(from)!;
-    const b = home.get(to);
-    if (!b || a === b) continue;
-    const key = `${a} ${b} ${polarity}`;
-    const link = links.get(key) ?? { from: a, to: b, polarity, count: 0 };
-    link.count += members.get(from)!.length;
-    links.set(key, link);
+    const [a, b] = [home.get(from)!, home.get(to)];
+    if (polarity !== "attack" || !b) continue;
+    for (const key of [`${a} ${b}`, `${b} ${a}`]) clashes.set(key, (clashes.get(key) ?? 0) + members.get(from)!.length);
   }
-  const rank = { argument: 0, single: 0, rest: 1 };
-  return {
-    blocks: blocks.filter((b) => b.nodes.length)
-      .sort((a, b) => rank[a.kind] - rank[b.kind] || b.comments.length - a.comments.length),
-    links: [...links.values()].sort((a, b) => b.count - a.count),
-  };
+
+  // Biggest first: each argument goes under the bigger one it clashes with most, or stands alone.
+  const points: Point[] = [];
+  const bySize = (a: Block, b: Block) => b.comments.length - a.comments.length;
+  for (const block of blocks.filter((b) => b.nodes.length && b.kind !== "rest").sort(bySize)) {
+    const mine = block.nodes.some((id) => id.startsWith("user:")); // never hidden inside another
+    let under: Point | undefined;
+    let most = 0;
+    for (const point of mine ? [] : points) {
+      const n = point.side === block.side ? 0 : (clashes.get(`${block.key} ${point.key}`) ?? 0);
+      if (n > most) [under, most] = [point, n];
+    }
+    if (under) under.answers.push(block);
+    else points.push({ ...block, answers: [] });
+  }
+  return points.concat(blocks.filter((b) => b.kind === "rest").sort(bySize).map((b) => ({ ...b, answers: [] })));
 }

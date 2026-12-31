@@ -17,29 +17,33 @@ const graph: Graph = {
   ],
 };
 
+const shape = (g: Graph) =>
+  argumentMap(g).map((p) => [p.title, p.comments, p.answers.map((a) => a.title)]);
+
 describe("the argument map", () => {
-  it("gathers comments under their argument, wherever they were made", () => {
-    expect(argumentMap(graph).blocks.map((b) => [b.title, b.side, b.comments])).toEqual([
-      ["It is cheap", "for", ["a", "b"]],
-      ["It breaks", "against", ["c", "d"]],
-      ["Other comments", "for", ["e"]],
+  it("gathers comments under their argument and folds the other side's answer inside", () => {
+    expect(shape(graph)).toEqual([
+      ["It is cheap", ["a", "b"], ["It breaks"]],
+      ["Other comments", ["e"], []],
     ]);
   });
-  it("links arguments through the replies between their comments", () => {
-    expect(argumentMap(graph).links).toEqual([
-      { from: "argument:1", to: "argument:0", polarity: "attack", count: 1 },
-      { from: "rest:for", to: "argument:1", polarity: "attack", count: 1 },
-    ]);
+  it("lists each argument exactly once", () => {
+    const all = argumentMap(graph).flatMap((p) => [p, ...p.answers]);
+    expect(all.flatMap((b) => b.comments).sort()).toEqual(["a", "b", "c", "d", "e"]);
+  });
+  it("keeps arguments that never answer each other side by side", () => {
+    const apart = { ...graph, edges: graph.edges.filter((e) => e.from !== "c") };
+    expect(shape(apart).map(([title]) => title)).toEqual(["It is cheap", "It breaks", "Other comments"]);
   });
   it("shows the comments themselves when nothing was grouped", () => {
-    const { blocks } = argumentMap({ ...graph, arguments: undefined });
-    expect(blocks.map((b) => [b.title, b.kind])).toEqual([
+    const points = argumentMap({ ...graph, arguments: undefined });
+    expect(points.map((b) => [b.title, b.kind])).toEqual([
       ["text a", "single"], ["text d", "single"], ["Other comments", "rest"], ["Other comments", "rest"],
     ]);
   });
-  it("keeps the user's own argument apart from the crowd", () => {
+  it("keeps the user's own argument in sight", () => {
     const mine = { ...node("user:1"), kind: "user" as const };
-    const { blocks } = argumentMap({ ...graph, nodes: [...graph.nodes, mine], edges: [...graph.edges, edge("user:1", "claim", "support")] });
-    expect(blocks.find((b) => b.key === "user:1")?.title).toBe("text user:1");
+    const points = argumentMap({ ...graph, nodes: [...graph.nodes, mine], edges: [...graph.edges, edge("user:1", "a", "attack")] });
+    expect(points.find((b) => b.key === "user:1")?.title).toBe("text user:1");
   });
 });

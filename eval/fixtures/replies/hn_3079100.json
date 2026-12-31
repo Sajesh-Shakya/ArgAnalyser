@@ -439,5 +439,268 @@
     "argument": 5
    }
   ]
+ },
+ "f0d9a37937e17c69ea7e30ba95366b5e3271e527951e03889b5dbef733a22545": {
+  "arguments": [
+   "The design is tacky.",
+   "It resembles the somber POW/MIA flag.",
+   "Apple would sue over it."
+  ]
+ },
+ "fd377f999d18e2e88fe54c5982bf0a19564a73b951473f0ae9f8e8379c513247": {
+  "arguments": [
+   "The design is simple and minimalistic, matching Jobs' design ethic.",
+   "It's a tasteful, fitting tribute to Steve Jobs.",
+   "Its creativity and intelligence make it an iconic image.",
+   "Major media outlets adopting it show its quality and impact.",
+   "Steve Jobs himself would have appreciated and approved it."
+  ]
+ },
+ "e3a9bb99fabcfd0794a2eb6f739e1db54a96e33fbcbb40c2c6d7730dfe014352": {
+  "results": [
+   {
+    "id": "11",
+    "argument": 1
+   },
+   {
+    "id": "21",
+    "argument": 0
+   },
+   {
+    "id": "29",
+    "argument": 2
+   },
+   {
+    "id": "31",
+    "argument": 2
+   }
+  ]
+ },
+ "d6daeaac863623c5befd62a4dff9faaf54e0e3879391598ab4651db730db3973": {
+  "results": [
+   {
+    "id": "2",
+    "argument": 2
+   },
+   {
+    "id": "3",
+    "argument": 2
+   },
+   {
+    "id": "10",
+    "argument": 2
+   },
+   {
+    "id": "12",
+    "argument": 3
+   },
+   {
+    "id": "13",
+    "argument": 3
+   },
+   {
+    "id": "14",
+    "argument": 2
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 2
+   },
+   {
+    "id": "20",
+    "argument": 4
+   },
+   {
+    "id": "22",
+    "argument": 0
+   },
+   {
+    "id": "24",
+    "argument": 2
+   },
+   {
+    "id": "25",
+    "argument": 2
+   }
+  ]
+ },
+ "8b0c61d6dfa6b0a25db77feb4554017e19caf15b3f0f49b2337b3420c4f675b6": {
+  "results": [
+   {
+    "id": "26",
+    "argument": 0
+   },
+   {
+    "id": "30",
+    "argument": 0
+   },
+   {
+    "id": "32",
+    "argument": 0
+   },
+   {
+    "id": "35",
+    "argument": 5
+   },
+   {
+    "id": "36",
+    "argument": 2
+   },
+   {
+    "id": "40",
+    "argument": 2
+   },
+   {
+    "id": "41",
+    "argument": 4
+   },
+   {
+    "id": "42",
+    "argument": 2
+   },
+   {
+    "id": "43",
+    "argument": 4
+   },
+   {
+    "id": "45",
+    "argument": 4
+   }
+  ]
+ },
+ "112190eee5c933ccc0de0a9826a672f32dc619175790bf9d32d9e04e7e22e3d6": {
+  "arguments": [
+   "The logo resembles the POW/MIA flag, making it tasteless",
+   "The design is tacky"
+  ]
+ },
+ "b3a34c12f53e9536a101f8ee1b5a68a4e3eb48c4c847817653931c604f063f8e": {
+  "arguments": [
+   "Its minimalism reflects Jobs' design ethic",
+   "It's a creative, fitting tribute",
+   "It's beautiful and tasteful",
+   "Mainstream media have adopted it",
+   "Jobs himself would have liked it"
+  ]
+ },
+ "a540b8f9362942b3e7b5736ff4cdefabe9308d00903e5790242ded89adefe8c6": {
+  "results": [
+   {
+    "id": "11",
+    "argument": 2
+   },
+   {
+    "id": "21",
+    "argument": 0
+   },
+   {
+    "id": "29",
+    "argument": 1
+   },
+   {
+    "id": "31",
+    "argument": 1
+   }
+  ]
+ },
+ "e39cec133beacbd758dd413751011ee96b409f2ddd122f48b1ef2bf9d50c37cf": {
+  "results": [
+   {
+    "id": "2",
+    "argument": 2
+   },
+   {
+    "id": "3",
+    "argument": 3
+   },
+   {
+    "id": "10",
+    "argument": 2
+   },
+   {
+    "id": "12",
+    "argument": 2
+   },
+   {
+    "id": "13",
+    "argument": 2
+   },
+   {
+    "id": "14",
+    "argument": 3
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 2
+   },
+   {
+    "id": "20",
+    "argument": 4
+   },
+   {
+    "id": "22",
+    "argument": 0
+   },
+   {
+    "id": "24",
+    "argument": 2
+   },
+   {
+    "id": "25",
+    "argument": 3
+   }
+  ]
+ },
+ "a5d8f153ee660b2c0c1a5a449e7d6e245cdc0c9f7b8f007446dc51aaef0e598f": {
+  "results": [
+   {
+    "id": "26",
+    "argument": 0
+   },
+   {
+    "id": "30",
+    "argument": 0
+   },
+   {
+    "id": "32",
+    "argument": 2
+   },
+   {
+    "id": "35",
+    "argument": 5
+   },
+   {
+    "id": "36",
+    "argument": 0
+   },
+   {
+    "id": "40",
+    "argument": 0
+   },
+   {
+    "id": "41",
+    "argument": 4
+   },
+   {
+    "id": "42",
+    "argument": 2
+   },
+   {
+    "id": "43",
+    "argument": 4
+   },
+   {
+    "id": "45",
+    "argument": 4
+   }
+  ]
  }
 }

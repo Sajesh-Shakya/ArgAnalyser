@@ -356,5 +356,189 @@
     "argument": 8
    }
   ]
+ },
+ "c55d3929087da70c094e2c69d8b36a836218f0739efb58afc266fd84ebd7a86b": {
+  "arguments": [
+   "GoDaddy has worked reliably for years of personal experience",
+   "Legal claims against GoDaddy are incorrect"
+  ]
+ },
+ "085b1b60d1e63f4b3205ac09abd3a3b8be0063e979399d96ade852ebdb3f933a": {
+  "arguments": [
+   "Registrars suspend domains over single unverified complaints",
+   "GoDaddy's behavior is systemic, not an isolated incident",
+   "GoDaddy polices customers' content without justification",
+   "GoDaddy profits by manufacturing fear and upselling protection",
+   "GoDaddy's sleazy, untrustworthy reputation makes it hard to believe"
+  ]
+ },
+ "a0dd062cf0979a2797124c47b43a9a696a93366076b7667df64fb643053c8647": {
+  "results": [
+   {
+    "id": "14",
+    "argument": 1
+   },
+   {
+    "id": "21",
+    "argument": 2
+   }
+  ]
+ },
+ "07423c3c41c3a7836325614410ada72924b5bb50869beba53c75a0efec1744bc": {
+  "results": [
+   {
+    "id": "36",
+    "argument": 1
+   },
+   {
+    "id": "38",
+    "argument": 0
+   }
+  ]
+ },
+ "489c010b4124308e6fe4b6b5e25159abdde0afb9a60c0defaa409c07b106b0c1": {
+  "results": [
+   {
+    "id": "8",
+    "argument": 5
+   },
+   {
+    "id": "11",
+    "argument": 5
+   },
+   {
+    "id": "17",
+    "argument": 2
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 3
+   },
+   {
+    "id": "20",
+    "argument": 3
+   },
+   {
+    "id": "22",
+    "argument": 4
+   },
+   {
+    "id": "23",
+    "argument": 4
+   },
+   {
+    "id": "24",
+    "argument": 0
+   },
+   {
+    "id": "33",
+    "argument": 5
+   },
+   {
+    "id": "34",
+    "argument": 1
+   },
+   {
+    "id": "35",
+    "argument": 5
+   }
+  ]
+ },
+ "b6db555c92835f74c50150245400c7a219b97063374c75267eddbd5be0a0f3dd": {
+  "arguments": [
+   "GoDaddy served them trouble-free for years, unlike other registrars",
+   "The First Amendment doesn't apply to private companies like GoDaddy"
+  ]
+ },
+ "5882acbdba14d8f928284cd088e44803dddc5b1f2b6392b7a9fd5045e79dee59": {
+  "arguments": [
+   "GoDaddy suspends domains on a single unverified complaint",
+   "This behavior is a recurring pattern, not isolated incidents",
+   "GoDaddy shouldn't police customers' content at all",
+   "GoDaddy profits by upselling protection from its own suspensions",
+   "SOPA support fits this profit-seeking, self-interested behavior",
+   "GoDaddy's shady culture shows in its sales and marketing practices",
+   "Customers are moving or would move their domains elsewhere"
+  ]
+ },
+ "ade62ede4c4be173537c8f08c302af92bc29c8486d6e20bc3dd1892f196f07ba": {
+  "results": [
+   {
+    "id": "14",
+    "argument": 1
+   },
+   {
+    "id": "21",
+    "argument": 2
+   }
+  ]
+ },
+ "4d10691c2f1468056cfe6263580e6e3c9f4d9025edd12e3d9d91bbf91f37629f": {
+  "results": [
+   {
+    "id": "36",
+    "argument": 1
+   },
+   {
+    "id": "38",
+    "argument": 7
+   }
+  ]
+ },
+ "e68262e927d4058dfe5b5e63a1f835037400438830cbc806c8e352bfbf007520": {
+  "results": [
+   {
+    "id": "8",
+    "argument": 6
+   },
+   {
+    "id": "11",
+    "argument": 6
+   },
+   {
+    "id": "17",
+    "argument": 2
+   },
+   {
+    "id": "18",
+    "argument": 1
+   },
+   {
+    "id": "19",
+    "argument": 3
+   },
+   {
+    "id": "20",
+    "argument": 3
+   },
+   {
+    "id": "22",
+    "argument": 5
+   },
+   {
+    "id": "23",
+    "argument": 4
+   },
+   {
+    "id": "24",
+    "argument": 0
+   },
+   {
+    "id": "33",
+    "argument": 0
+   },
+   {
+    "id": "34",
+    "argument": 2
+   },
+   {
+    "id": "35",
+    "argument": 7
+   }
+  ]
  }
 }
